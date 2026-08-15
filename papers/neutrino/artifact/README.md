@@ -13,8 +13,10 @@ The files are tracked directly by the catalogue's root Git repository. See
 
 - Source preserved: yes
 - Official evaluation notebooks preserved: yes
-- Static evaluation run locally: no
+- Static block-scheduling analysis run locally: yes (`exp-0001`)
+- Remaining static evaluation families run locally: no
 - Dynamic NVIDIA GPU evaluation run locally: no
+- DAS-6 dynamic GPU wrapper implemented: yes; draft `exp-0007`, not executed
 - Paper-identical A100 results reproduced locally: no
 - Licence resolved: no; upstream statements conflict and licence texts are absent
 

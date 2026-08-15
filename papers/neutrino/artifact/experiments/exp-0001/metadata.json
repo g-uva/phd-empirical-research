@@ -2,12 +2,12 @@
   "id": "exp-0001",
   "uid": "41344e86",
   "title": "Block scheduling evaluation",
-  "status": "draft",
+  "status": "validated",
   "parent": null,
-  "created": null,
-  "last_modified": null,
+  "created": "2026-07-31",
+  "last_modified": "2026-07-31",
   "objective": "Reproduce Neutrino's block-scheduling evaluation in Section 4.5.",
-  "description": "Pre-registered from the official artifact branch; not executed in this workspace.",
+  "description": "CPU-only execution of the authors' block-scheduling analysis over their preserved raw trace.",
   "git_commit": null,
   "paper_sections": [
     "Section 4.5"
@@ -16,31 +16,34 @@
     "dataset:neutrino-collected-traces"
   ],
   "software_components": [
-    "software:neutrino",
-    "software:cuda",
-    "software:pytorch"
+    "software:neutrino"
   ],
   "configuration_files": [
     "evaluation/static.ipynb",
-    "evaluation/dynamic.ipynb"
+    "experiments/exp-0001/run_static_block_sched.sh"
   ],
   "configuration_entities": [
     "configuration:neutrino-static-notebook",
-    "configuration:neutrino-dynamic-notebook"
+    "configuration:neutrino-exp-0001-runner"
   ],
   "execution_commands": [
-    "Run the block_sched section of the static or dynamic notebook."
+    "experiments/exp-0001/run_static_block_sched.sh"
   ],
   "expected_outputs": [
     "Block scheduling statistics and plots"
   ],
-  "actual_outputs": [],
-  "result_entities": [],
+  "actual_outputs": [
+    "No.block:32768 Running:606207 Scheduling:139855(cycle)"
+  ],
+  "result_entities": [
+    "result:neutrino-exp-0001-block-scheduling"
+  ],
   "notes": [
-    "The authors state that original traces for some Section 4.5 values were deleted."
+    "The authors state that original traces for some Section 4.5 values were deleted.",
+    "This execution validates the supplied block-scheduling trace, not the dynamic optimization example."
   ],
   "metadata_gaps": [
-    "Hardware/software environment and exact run parameters are not yet recorded."
+    "The original GPU model, CUDA environment, and collection conditions for the supplied trace are not recorded in the archive."
   ],
-  "content_hash": "98e51ef1b3ccc5da50653addbae84283b294de84afbbeb2040ff0c9eed2ffd93"
+  "content_hash": "d1ae45dc3dc8d740ccc3b5153b788b9767e6aaacdaaa972a9c4ed3f0d0542ef1"
 }

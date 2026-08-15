@@ -3,7 +3,7 @@
   "type": "research-artifact",
   "name": "Neutrino",
   "version": "0.1.0",
-  "status": "available-unvalidated",
+  "status": "working",
   "supports_paper": "paper:neutrino",
   "source_path": "../artifact",
   "repository": {
@@ -31,14 +31,15 @@
   ],
   "provenance_path": "provenance.json",
   "software": ["software:neutrino", "software:cuda", "software:pytorch", "software:triton", "software:cutlass"],
-  "datasets": ["dataset:neutrino-collected-traces"],
+  "datasets": ["dataset:neutrino-collected-traces", "dataset:neutrino-dynamic-trace"],
   "experiments": [
     "experiment:neutrino-exp-0001",
     "experiment:neutrino-exp-0002",
     "experiment:neutrino-exp-0003",
     "experiment:neutrino-exp-0004",
     "experiment:neutrino-exp-0005",
-    "experiment:neutrino-exp-0006"
+    "experiment:neutrino-exp-0006",
+    "experiment:neutrino-exp-0007"
   ],
   "environments": ["CPU-only static trace analysis", "NVIDIA CUDA GPU dynamic trace collection"],
   "reproducibility": {
@@ -54,7 +55,7 @@
   "execution": {
     "entry_points": ["evaluation/static.ipynb", "evaluation/dynamic.ipynb", "neutrino/cli.py"],
     "requirements": ["pyproject.toml", "setup.py"],
-    "commands": ["python -m pip install .", "neutrino --help", "jupyter notebook evaluation/static.ipynb"]
+    "commands": ["experiments/exp-0001/run_static_block_sched.sh", "experiments/exp-0007/submit_das6.sh /absolute/shared/path/neutrino-gpu-venv", "python -m pip install .", "neutrino --help", "jupyter notebook evaluation/static.ipynb"]
   },
   "external_repositories": [
     {
@@ -64,8 +65,9 @@
     }
   ],
   "metadata_gaps": [
-    "No Neutrino evaluation has been run in this workspace.",
-    "The collected trace archive and downloaded PyTorch wheel lack author-supplied checksums.",
+    "Only the Section 4.5 block-scheduling static analysis has been run in this workspace.",
+    "A DAS-6 SLURM dynamic GPU smoke test is implemented as draft exp-0007 but has not been submitted.",
+    "The collected trace archive lacks an author-supplied checksum; this catalogue records the SHA-256 of the retrieved archive used for exp-0001.",
     "No licence text is present; the artifact README and setup.py make conflicting Apache-2.0/CC-BY-4.0 and MIT statements.",
     "Exact CUDA, driver, PyTorch build, CUTLASS commit, and runtime environment remain to be captured."
   ]

@@ -12,6 +12,7 @@ venv/
 .DS_Store
 
 papers/neutrino/artifact/evaluation/
+papers/neutrino/artifact/local-runs/
 
 # Large upstream inputs remain recoverable from checksummed original ZIPs
 papers/xprof/artifact/**/*.xplane.pb

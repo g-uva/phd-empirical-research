@@ -11,5 +11,8 @@ paper â€œNeutrino: Fine-grained GPU Kernel Profiling via Programmable Probing.â€
 - Experiment index: [`artifact/experiments/index.json`](artifact/experiments/index.json)
 - Preserved upstream snapshots: [`original/README.md`](original/README.md)
 
-The source and official artifact-evaluation materials are present, but no
-Neutrino experiment has yet been executed in this workspace.
+The source and official artifact-evaluation materials are present. The
+CPU-only block-scheduling analysis has been validated as `exp-0001`; new GPU
+trace collection and the remaining paper-result families are not reproduced.
+Draft `exp-0007` implements a Triton GPU workload and DAS-6 SLURM wrapper for
+the first dynamic probe-injection test; it awaits execution on a compute node.

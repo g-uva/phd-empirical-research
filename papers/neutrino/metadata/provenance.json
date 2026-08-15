@@ -18,11 +18,59 @@
       "experiment": "experiment:neutrino-exp-0001",
       "path": "../artifact/evaluation/prepare_env.py",
       "sha256": "8dd0cdf8157d304b9345afb430c15c9a19776f235b677fa49cfa5e302c3ed5ae"
+    },
+    {
+      "id": "configuration:neutrino-exp-0001-runner",
+      "experiment": "experiment:neutrino-exp-0001",
+      "path": "../artifact/experiments/exp-0001/run_static_block_sched.sh",
+      "sha256": "ab6cb1bf306651825943ee036cc8448d1e82a8c08735dcde88bba34c659e1cb9"
+    },
+    {
+      "id": "configuration:neutrino-exp-0007-workload",
+      "experiment": "experiment:neutrino-exp-0007",
+      "path": "../artifact/experiments/exp-0007/workload.py",
+      "sha256": "f3f6c54bf911790806ddd016cbb12d46187848a29a50d593d1d08d42a2fa825f"
+    },
+    {
+      "id": "configuration:neutrino-exp-0007-prepare",
+      "experiment": "experiment:neutrino-exp-0007",
+      "path": "../artifact/experiments/exp-0007/prepare_gpu_env.sh",
+      "sha256": "c476190aaa9f57e145fbff6ad8b04e4b0a02060564d86e3306c7cd9412b9c956"
+    },
+    {
+      "id": "configuration:neutrino-exp-0007-runner",
+      "experiment": "experiment:neutrino-exp-0007",
+      "path": "../artifact/experiments/exp-0007/run_gpu.sh",
+      "sha256": "3304732f197458e975289c68f99e717413949aeec17387e5321074a267c47b96"
+    },
+    {
+      "id": "configuration:neutrino-exp-0007-sbatch",
+      "experiment": "experiment:neutrino-exp-0007",
+      "path": "../artifact/experiments/exp-0007/das6.sbatch",
+      "sha256": "536839c28e18e82faf3b511b63ea4cb7de8cd8abcca9b7865bf1d8f8a45d1cf0"
+    },
+    {
+      "id": "configuration:neutrino-exp-0007-submit",
+      "experiment": "experiment:neutrino-exp-0007",
+      "path": "../artifact/experiments/exp-0007/submit_das6.sh",
+      "sha256": "40d0484024fb63f2c459d7448eb9becdca5d819927182c291b2fc8ecf9c8c3e6"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "id": "result:neutrino-exp-0001-block-scheduling",
+      "type": "generated-output-bundle",
+      "experiment": "experiment:neutrino-exp-0001",
+      "path": "../artifact/experiments/exp-0001",
+      "manifest_sha256": "019f33d79baed8f71df89958843e9343fd68f7c7ac09f6c419c514d4306e36af",
+      "manifest_algorithm": "SHA-256 over the sorted per-file SHA-256 manifest",
+      "files": [
+        "result.json"
+      ]
+    }
+  ],
   "notes": [
-    "The notebooks are shared configurations for all six draft evaluation families.",
-    "No generated Neutrino results have been captured in this workspace."
+    "The notebooks are shared configurations for the six evaluation families.",
+    "The CPU-only block-scheduling result was captured locally on 2026-07-31; the other families remain unexecuted."
   ]
 }

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-07-31T13:51:29Z",
+  "reason": "Record the validated CPU-only Neutrino block-scheduling trace analysis",
+  "base_git_commit": "1945167b6bfb37acd3fac0138031670d293affdb",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0001",
+      "uid": "41344e86",
+      "previous_content_hash": "98e51ef1b3ccc5da50653addbae84283b294de84afbbeb2040ff0c9eed2ffd93",
+      "content_hash": "d1ae45dc3dc8d740ccc3b5153b788b9767e6aaacdaaa972a9c4ed3f0d0542ef1",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0001/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/neutrino/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/REPRODUCING.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0001/metadata.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0001/result.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0001/run_static_block_sched.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/index.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/artifact.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/entities.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/provenance.json",
+      "status": "M"
+    }
+  ]
+}

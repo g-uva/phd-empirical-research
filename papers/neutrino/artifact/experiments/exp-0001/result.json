@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "experiment": "experiment:neutrino-exp-0001",
+  "executed_at": "2026-07-31T15:52:00+02:00",
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.3",
+    "numpy": "2.5.1",
+    "accelerator_required": false
+  },
+  "inputs": {
+    "trace_archive": {
+      "url": "https://pub-eef24bf0aa5b4950860ea28dfbe39d8c.r2.dev/trace.zip",
+      "sha256": "172d1bc569eb760afa98ccd090a19d9907346fdbd4e5d73b97f46216807a8961"
+    },
+    "analysis_script": {
+      "path_in_archive": "block_sched/block_sched.py",
+      "sha256": "72db142f2ede5e0f1ce05098e5a08856b2fff9ca5ecc303001924f6f529621ae"
+    },
+    "raw_trace": {
+      "path_in_archive": "block_sched/Jan_23_06_27_37_268336/result/0.486795.bin",
+      "sha256": "7880e764ab3f8fb5b6c53189a5e7138cd15ebe6c9748f8e476c98b665acef6af"
+    }
+  },
+  "output": {
+    "blocks": 32768,
+    "mean_running_cycles": 606207,
+    "mean_scheduling_cycles": 139855,
+    "stdout": "No.block:32768 Running:606207 Scheduling:139855(cycle)"
+  },
+  "status": "passed",
+  "limitations": [
+    "This is static analysis of an author-collected trace, not a new GPU trace.",
+    "The optimization example mentioned for Section 4.5 is only in the dynamic GPU notebook.",
+    "The complete static notebook and the paper-identical A100 evaluation have not been reproduced."
+  ]
+}

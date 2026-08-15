@@ -10,6 +10,11 @@
     {"source": "software:neutrino", "predicate": "uses-software", "target": "software:cuda", "evidence": {"source_file": "papers/neutrino/artifact/UPSTREAM_README.md"}},
     {"source": "software:neutrino", "predicate": "uses-software", "target": "software:pytorch", "evidence": {"source_file": "papers/neutrino/artifact/evaluation/prepare_env.py"}},
     {"source": "software:neutrino", "predicate": "uses-software", "target": "software:triton", "evidence": {"source_file": "papers/neutrino/artifact/evaluation/prepare_env.py"}},
-    {"source": "software:neutrino", "predicate": "uses-software", "target": "software:cutlass", "evidence": {"source_file": "papers/neutrino/artifact/evaluation/prepare_env.py"}}
+    {"source": "software:neutrino", "predicate": "uses-software", "target": "software:cutlass", "evidence": {"source_file": "papers/neutrino/artifact/evaluation/prepare_env.py"}},
+    {"source": "experiment:neutrino-exp-0007", "predicate": "uses-software", "target": "software:neutrino", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0007", "predicate": "uses-software", "target": "software:cuda", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0007", "predicate": "uses-software", "target": "software:pytorch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0007", "predicate": "uses-software", "target": "software:triton", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0007", "predicate": "produces-dataset", "target": "dataset:neutrino-dynamic-trace", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}}
   ]
 }

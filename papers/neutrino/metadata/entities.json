@@ -14,7 +14,8 @@
     {"id": "software:cutlass", "name": "CUTLASS", "type": "gpu-kernel-library", "version": "3.5.0", "url": "https://github.com/NVIDIA/cutlass"}
   ],
   "datasets": [
-    {"id": "dataset:neutrino-collected-traces", "name": "Neutrino OSDI 2025 collected traces", "type": "trace-bundle", "version": null, "url": "https://pub-eef24bf0aa5b4950860ea28dfbe39d8c.r2.dev/trace.zip", "tracked_in_git": false}
+    {"id": "dataset:neutrino-collected-traces", "name": "Neutrino OSDI 2025 collected traces", "type": "trace-bundle", "version": "sha256:172d1bc569eb760afa98ccd090a19d9907346fdbd4e5d73b97f46216807a8961", "url": "https://pub-eef24bf0aa5b4950860ea28dfbe39d8c.r2.dev/trace.zip", "tracked_in_git": false},
+    {"id": "dataset:neutrino-dynamic-trace", "name": "Neutrino DAS-6 dynamic block-scheduling trace", "type": "profile-trace", "version": null, "url": null, "tracked_in_git": false}
   ],
   "experiments": [
     {"id": "experiment:neutrino-exp-0001", "name": "exp-0001", "metadata_path": "../artifact/experiments/exp-0001/metadata.json"},
@@ -22,7 +23,8 @@
     {"id": "experiment:neutrino-exp-0003", "name": "exp-0003", "metadata_path": "../artifact/experiments/exp-0003/metadata.json"},
     {"id": "experiment:neutrino-exp-0004", "name": "exp-0004", "metadata_path": "../artifact/experiments/exp-0004/metadata.json"},
     {"id": "experiment:neutrino-exp-0005", "name": "exp-0005", "metadata_path": "../artifact/experiments/exp-0005/metadata.json"},
-    {"id": "experiment:neutrino-exp-0006", "name": "exp-0006", "metadata_path": "../artifact/experiments/exp-0006/metadata.json"}
+    {"id": "experiment:neutrino-exp-0006", "name": "exp-0006", "metadata_path": "../artifact/experiments/exp-0006/metadata.json"},
+    {"id": "experiment:neutrino-exp-0007", "name": "exp-0007", "metadata_path": "../artifact/experiments/exp-0007/metadata.json"}
   ],
   "venues": [
     {"id": "venue:osdi", "name": "USENIX Symposium on Operating Systems Design and Implementation", "type": "conference", "url": "https://www.usenix.org/conference/osdi25"}

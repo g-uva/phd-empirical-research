@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-07-31T14:09:12Z",
+  "reason": "Register the unexecuted DAS-6 Neutrino dynamic GPU probe and SLURM integration",
+  "base_git_commit": "1945167b6bfb37acd3fac0138031670d293affdb",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0007",
+      "uid": "0fae3d41",
+      "previous_content_hash": null,
+      "content_hash": "ba0f0d66ed9e7e2d9b456496b8fcf6ddbcc53c0e3a168ad747052714a3796008",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/neutrino/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/REPRODUCING.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/changes/20260731T135129Z-exp-0001.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0001/metadata.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0001/result.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0001/run_static_block_sched.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/das6.sbatch",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/prepare_gpu_env.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/run_gpu.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/submit_das6.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/workload.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/index.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/artifact.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/entities.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/provenance.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/relationships.json",
+      "status": "M"
+    }
+  ]
+}

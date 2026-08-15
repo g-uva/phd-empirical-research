@@ -1,8 +1,11 @@
 # Neutrino experiment catalogue
 
-Each evaluation family starts as a draft experiment. A real execution must get
-a new immutable `exp-####` ID and derived UID; do not overwrite a draft with
-results from multiple machines or runs.
+`exp-0001` is the validated CPU-only block-scheduling analysis. Experiments
+`exp-0002`--`exp-0006` remain paper-result drafts. `exp-0007` implements the
+DAS-6 dynamic GPU smoke test and remains draft until it is executed in SLURM.
+A later execution must get a new immutable
+`exp-####` ID and derived UID; do not combine results from multiple machines or
+runs in one experiment.
 
 Create metadata, add it to `index.json`, increment `next_experiment_number`,
 register configuration/result checksums in `../../metadata/provenance.json`,
