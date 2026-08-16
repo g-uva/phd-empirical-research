@@ -60,6 +60,49 @@ def check_path(path: Path, label: str, errors: list[str]) -> None:
         errors.append(f"missing path referenced by {label}: {path}")
 
 
+def check_evidence_paths(
+    paths: list[str], label: str, errors: list[str]
+) -> None:
+    for relative in paths:
+        path = ROOT / str(relative).split("#", 1)[0]
+        check_path(path, label, errors)
+
+
+def validate_schema_document(
+    path: Path,
+    schema_validator: Any,
+    errors: list[str],
+) -> dict[str, Any]:
+    document = load(path, errors)
+    if not isinstance(document, dict):
+        return {}
+    schema_reference = document.get("$schema")
+    if not isinstance(schema_reference, str):
+        errors.append(f"{path.relative_to(ROOT)} has no $schema reference")
+        return document
+    schema_path = (path.parent / schema_reference).resolve()
+    try:
+        schema_path.relative_to(ROOT)
+    except ValueError:
+        errors.append(
+            f"{path.relative_to(ROOT)} references a schema outside the repository"
+        )
+        return document
+    schema = load(schema_path, errors) if schema_path.exists() else None
+    if schema is None:
+        check_path(schema_path, f"schema for {path.relative_to(ROOT)}", errors)
+        return document
+    if schema_validator is not None:
+        try:
+            schema_validator.validate(document, schema)
+        except schema_validator.exceptions.ValidationError as exc:
+            errors.append(
+                f"{path.relative_to(ROOT)} schema failure at "
+                f"{list(exc.path)}: {exc.message}"
+            )
+    return document
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -70,17 +113,22 @@ def main() -> int:
     if catalogue is None or schema is None:
         return report(errors, warnings)
 
+    schema_validator = None
     try:
         import jsonschema
     except ImportError:
         warnings.append("jsonschema is unavailable; using built-in root structural checks")
-        required = {"$schema", "catalogue_version", "project", "papers", "artifacts"}
+        required = {
+            "$schema", "catalogue_version", "project", "papers", "artifacts",
+            "evaluation",
+        }
         missing = required - set(catalogue)
         if missing:
             errors.append(f"catalog.json lacks required fields: {sorted(missing)}")
         if not SEMVER_RE.fullmatch(str(catalogue.get("catalogue_version", ""))):
             errors.append("catalogue_version is not semantic x.y.z form")
     else:
+        schema_validator = jsonschema
         try:
             jsonschema.Draft202012Validator.check_schema(schema)
             jsonschema.validate(catalogue, schema)
@@ -88,6 +136,17 @@ def main() -> int:
             errors.append(f"invalid JSON Schema: {exc.message}")
         except jsonschema.exceptions.ValidationError as exc:
             errors.append(f"catalog.json schema failure at {list(exc.path)}: {exc.message}")
+
+        for candidate in sorted((ROOT / "schemas").glob("*.schema.json")):
+            candidate_schema = load(candidate, errors)
+            if candidate_schema is None:
+                continue
+            try:
+                jsonschema.Draft202012Validator.check_schema(candidate_schema)
+            except jsonschema.exceptions.SchemaError as exc:
+                errors.append(
+                    f"invalid JSON Schema {candidate.relative_to(ROOT)}: {exc.message}"
+                )
 
     references = catalogue.get("papers", []) + catalogue.get("artifacts", [])
     reference_ids = [ref.get("id") for ref in references]
@@ -109,6 +168,45 @@ def main() -> int:
             document_paths[ref_id] = path
             if doc.get("id") != ref_id:
                 errors.append(f"{relpath} ID does not match catalogue reference {ref_id}")
+
+    evaluation = catalogue.get("evaluation", {})
+    evaluation_documents: dict[str, dict[str, Any]] = {}
+    evaluation_paths = {
+        "protocol": evaluation.get("protocol"),
+        "selection_log": evaluation.get("selection_log"),
+        "capability_matrix": evaluation.get("capability_matrix"),
+    }
+    for label, relpath in evaluation_paths.items():
+        if not relpath:
+            errors.append(f"catalogue evaluation lacks {label}")
+            continue
+        path = ROOT / str(relpath)
+        check_path(path, f"catalogue evaluation {label}", errors)
+        if path.exists():
+            evaluation_documents[label] = validate_schema_document(
+                path, schema_validator, errors
+            )
+
+    profile_references = evaluation.get("profiles", [])
+    profile_ids = [reference.get("id") for reference in profile_references]
+    for value, count in Counter(profile_ids).items():
+        if count > 1:
+            errors.append(f"duplicate evaluation profile ID: {value}")
+    profiles: dict[str, dict[str, Any]] = {}
+    for reference in profile_references:
+        profile_id, relpath = reference.get("id"), reference.get("path")
+        if not ID_RE.fullmatch(str(profile_id)):
+            errors.append(f"invalid evaluation profile ID: {profile_id}")
+        path = ROOT / str(relpath)
+        check_path(path, f"evaluation profile {profile_id}", errors)
+        if not path.exists():
+            continue
+        profile = validate_schema_document(path, schema_validator, errors)
+        profiles[str(profile_id)] = profile
+        if profile.get("id") != profile_id:
+            errors.append(
+                f"{relpath} ID does not match catalogue reference {profile_id}"
+            )
 
     work_slugs = {
         Path(str(ref.get("path"))).parts[1]
@@ -345,6 +443,105 @@ def main() -> int:
                     )
             else:
                 errors.append(f"missing original source snapshot: {snapshot_path}")
+
+    paper_ids = {identifier for identifier in documents if identifier.startswith("paper:")}
+    artifact_ids = {
+        identifier for identifier in documents if identifier.startswith("artifact:")
+    }
+    expected_quality_codes = {f"Q{number}" for number in range(1, 19)}
+    expected_initial_phases = {"P1", "P2", "P3"}
+    profiled_artifacts: set[str] = set()
+    for profile_id, profile in profiles.items():
+        paper_id = profile.get("paper")
+        artifact_id = profile.get("artifact")
+        if paper_id not in paper_ids:
+            errors.append(f"{profile_id} references unknown paper: {paper_id}")
+        if artifact_id not in artifact_ids:
+            errors.append(f"{profile_id} references unknown artifact: {artifact_id}")
+        profiled_artifacts.add(str(artifact_id))
+        phases = profile.get("phases", [])
+        phase_codes = [phase.get("code") for phase in phases]
+        if not expected_initial_phases.issubset(set(phase_codes)):
+            errors.append(f"{profile_id} does not cover P1-P3")
+        for value, count in Counter(phase_codes).items():
+            if count > 1:
+                errors.append(f"{profile_id} repeats phase {value}")
+        for phase in phases:
+            check_evidence_paths(
+                phase.get("evidence", []), f"{profile_id}.{phase.get('code')}", errors
+            )
+
+        dimensions = profile.get("quality_dimensions", [])
+        dimension_codes = [dimension.get("code") for dimension in dimensions]
+        if profile.get("profile_scope") == "quality-pilot":
+            if set(dimension_codes) != expected_quality_codes or len(dimension_codes) != 18:
+                errors.append(f"{profile_id} quality pilot must cover Q1-Q18 exactly once")
+        elif dimensions:
+            errors.append(f"{profile_id} phase-status profile must not publish scores")
+        for dimension in dimensions:
+            status = dimension.get("assessment_status")
+            score = dimension.get("score")
+            if status == "assessed" and score not in {0, 1, 2, 3}:
+                errors.append(
+                    f"{profile_id}.{dimension.get('code')} assessed score is invalid"
+                )
+            if status == "not-assessed" and score is not None:
+                errors.append(
+                    f"{profile_id}.{dimension.get('code')} must use null when unassessed"
+                )
+            if status == "not-applicable" and score != "N/A":
+                errors.append(
+                    f"{profile_id}.{dimension.get('code')} must use N/A"
+                )
+            check_evidence_paths(
+                dimension.get("evidence", []),
+                f"{profile_id}.{dimension.get('code')}",
+                errors,
+            )
+    if profiled_artifacts != artifact_ids:
+        errors.append(
+            "evaluation profiles must cover every catalogue artifact; "
+            f"missing={sorted(artifact_ids - profiled_artifacts)}, "
+            f"extra={sorted(profiled_artifacts - artifact_ids)}"
+        )
+
+    selection = evaluation_documents.get("selection_log", {})
+    selection_records = selection.get("records", [])
+    selected_artifacts = [record.get("artifact") for record in selection_records]
+    if set(selected_artifacts) != artifact_ids or len(selected_artifacts) != len(artifact_ids):
+        errors.append("selection log must cover every catalogue artifact exactly once")
+    for record in selection_records:
+        if record.get("paper") not in paper_ids:
+            errors.append(f"selection log references unknown paper: {record.get('paper')}")
+        check_evidence_paths(
+            record.get("evidence", []),
+            f"selection record {record.get('artifact')}",
+            errors,
+        )
+
+    matrix = evaluation_documents.get("capability_matrix", {})
+    matrix_records = matrix.get("studies", [])
+    matrix_artifacts = [record.get("artifact") for record in matrix_records]
+    if set(matrix_artifacts) != artifact_ids or len(matrix_artifacts) != len(artifact_ids):
+        errors.append("capability matrix must cover every catalogue artifact exactly once")
+    for record in matrix_records:
+        if record.get("paper") not in paper_ids:
+            errors.append(f"capability matrix references unknown paper: {record.get('paper')}")
+        check_evidence_paths(
+            record.get("evidence", []),
+            f"capability record {record.get('artifact')}",
+            errors,
+        )
+
+    protocol = evaluation_documents.get("protocol", {})
+    for collection, expected in (
+        (protocol.get("phases", []), {f"P{number}" for number in range(1, 11)}),
+        (protocol.get("quality_dimensions", []), expected_quality_codes),
+        (protocol.get("scenarios", []), {f"B{number}" for number in range(1, 8)}),
+    ):
+        codes = [record.get("code") for record in collection]
+        if set(codes) != expected or len(codes) != len(expected):
+            errors.append(f"evaluation protocol code set is incomplete: {sorted(codes)}")
 
     known_ids = set(definition_ids)
     allowed_predicates = {

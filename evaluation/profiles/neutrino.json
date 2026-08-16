@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/evaluation-profile.schema.json",
+  "schema_version": "0.1.0",
+  "id": "evaluation:neutrino-exploratory",
+  "paper": "paper:neutrino",
+  "artifact": "artifact:neutrino",
+  "profile_scope": "quality-pilot",
+  "evaluated_revision": "4a82cd22f474",
+  "evaluation_date": "2026-08-16",
+  "phases": [
+    {"code": "P1", "status": "completed", "finding": "The paper, canonical repository, main and artefact revisions, source snapshots and feasible reproduction targets are registered.", "evidence": ["papers/neutrino/metadata/paper.json", "papers/neutrino/metadata/artifact.json", "papers/neutrino/original/README.md"], "limitations": ["The artefact licence remains unresolved because statements conflict and no covering text is present."]},
+    {"code": "P2", "status": "partial", "finding": "The CPU-only static path installs in an isolated environment and passes; the dynamic GPU environment is prepared as a SLURM workflow but not yet executed.", "evidence": ["papers/neutrino/artifact/REPRODUCING.md", "papers/neutrino/artifact/experiments/exp-0001/run_static_block_sched.sh", "papers/neutrino/artifact/experiments/exp-0001/result.json"], "limitations": ["Dynamic CUDA, PTX and driver compatibility remains unverified."]},
+    {"code": "P3", "status": "completed", "finding": "The reduced static smoke test produces a structurally interpretable block-scheduling result over a checksummed author trace.", "evidence": ["papers/neutrino/artifact/experiments/exp-0001/metadata.json", "papers/neutrino/artifact/experiments/exp-0001/result.json", "papers/neutrino/metadata/provenance.json"], "limitations": ["This does not exercise probe injection or collect a new GPU trace."]}
+  ],
+  "quality_dimensions": [
+    {"code": "Q1", "assessment_status": "assessed", "score": 2, "finding": "Canonical source, two immutable revisions and checksummed snapshots are recorded.", "evidence": ["papers/neutrino/metadata/artifact.json", "papers/neutrino/original/README.md"]},
+    {"code": "Q2", "assessment_status": "assessed", "score": 1, "finding": "Citation is available, but licence statements conflict and no covering licence text is present.", "evidence": ["papers/neutrino/metadata/artifact.json", "papers/neutrino/artifact/README.md"]},
+    {"code": "Q3", "assessment_status": "assessed", "score": 2, "finding": "The catalogue documents architecture, prerequisites, validated static execution, dynamic steps and explicit limitations.", "evidence": ["papers/neutrino/artifact/README.md", "papers/neutrino/artifact/REPRODUCING.md"]},
+    {"code": "Q4", "assessment_status": "assessed", "score": 1, "finding": "A clean CPU analysis path passes, while the principal dynamic GPU build and collection path is unvalidated.", "evidence": ["papers/neutrino/artifact/experiments/exp-0001/result.json", "papers/neutrino/artifact/experiments/exp-0007/metadata.json"]},
+    {"code": "Q5", "assessment_status": "assessed", "score": 1, "finding": "The static path is non-intrusive; dynamic profiling requires GPU binary instrumentation and tightly specified software versions.", "evidence": ["papers/neutrino/artifact/REPRODUCING.md", "papers/neutrino/artifact/experiments/exp-0007/metadata.json"]},
+    {"code": "Q6", "assessment_status": "not-assessed", "score": null, "finding": "Source maintainability has not yet been evaluated through structured inspection or change history.", "evidence": []},
+    {"code": "Q7", "assessment_status": "not-assessed", "score": null, "finding": "No standard extension task has been completed.", "evidence": []},
+    {"code": "Q8", "assessment_status": "assessed", "score": 1, "finding": "CUDA and ROCm support is reported, but the catalogue has validated only CPU trace analysis and no cross-version GPU matrix.", "evidence": ["papers/neutrino/metadata/paper.json", "papers/neutrino/artifact/REPRODUCING.md"]},
+    {"code": "Q9", "assessment_status": "assessed", "score": 1, "finding": "The supplied trace yields the expected aggregate, but original collection conditions and an independent event-level reference are absent.", "evidence": ["papers/neutrino/artifact/experiments/exp-0001/result.json"]},
+    {"code": "Q10", "assessment_status": "not-applicable", "score": "N/A", "finding": "Request and operator correlation is outside the demonstrated fine-grained device-probe scope; external correlation would be required.", "evidence": ["papers/neutrino/metadata/paper.json"]},
+    {"code": "Q11", "assessment_status": "assessed", "score": 1, "finding": "Catalogue provenance and checksums are explicit, but the upstream trace omits its original GPU environment, clock and uncertainty information.", "evidence": ["papers/neutrino/metadata/provenance.json", "papers/neutrino/artifact/experiments/exp-0001/metadata.json"]},
+    {"code": "Q12", "assessment_status": "not-assessed", "score": null, "finding": "No paired observer-effect curve has been measured.", "evidence": []},
+    {"code": "Q13", "assessment_status": "not-assessed", "score": null, "finding": "Failure and recovery behavior has not been exercised beyond wrapper preflight checks.", "evidence": ["papers/neutrino/artifact/experiments/exp-0007/metadata.json"]},
+    {"code": "Q14", "assessment_status": "not-assessed", "score": null, "finding": "GPU instrumentation privilege, payload exposure and tenant isolation require an allocated test environment.", "evidence": []},
+    {"code": "Q15", "assessment_status": "not-assessed", "score": null, "finding": "No concurrency or trace-volume curve has been measured.", "evidence": []},
+    {"code": "Q16", "assessment_status": "not-applicable", "score": "N/A", "finding": "Adaptive fidelity is not part of the demonstrated artefact scope.", "evidence": ["papers/neutrino/metadata/artifact.json"]},
+    {"code": "Q17", "assessment_status": "assessed", "score": 2, "finding": "A new evaluator can reproduce the static block-scheduling result through one documented command with checksum enforcement.", "evidence": ["papers/neutrino/artifact/REPRODUCING.md", "papers/neutrino/artifact/experiments/exp-0001/run_static_block_sched.sh"]},
+    {"code": "Q18", "assessment_status": "assessed", "score": 2, "finding": "The validated subset includes scripts, pinned inputs, result metadata, hashes and provenance, but not the complete dynamic evaluation.", "evidence": ["papers/neutrino/artifact/experiments/exp-0001/result.json", "papers/neutrino/metadata/provenance.json", "papers/neutrino/artifact/experiments/index.json"]}
+  ],
+  "no_total_score": true,
+  "limitations": ["Scores apply only to evidence available through P1-P3 and must be revised after dynamic GPU, validity, cost and extension phases.", "No total score is calculated."]
+}

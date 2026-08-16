@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/evaluation-profile.schema.json",
+  "schema_version": "0.1.0",
+  "id": "evaluation:profinfer-exploratory",
+  "paper": "paper:profinfer",
+  "artifact": "artifact:profinfer",
+  "profile_scope": "phase-status",
+  "evaluated_revision": "210890a1f06cc837179d83e96fa0ea5327f9bf9d",
+  "evaluation_date": "2026-08-16",
+  "phases": [
+    {"code": "P1", "status": "completed", "finding": "The manuscript, upstream directory, pinned revision, imported source and reproduction targets are registered.", "evidence": ["papers/profinfer/metadata/paper.json", "papers/profinfer/metadata/artifact.json", "papers/profinfer/original/README.md"], "limitations": ["The covering licence and final publication status remain unresolved."]},
+    {"code": "P2", "status": "partial", "finding": "The Linux CPU path has recorded configurations and outputs, but the historical environment and full clean-room decision log are incomplete.", "evidence": ["papers/profinfer/artifact/REPRODUCING.md", "papers/profinfer/metadata/provenance.json"], "limitations": ["Accelerator and OpenHarmony paths are unvalidated."]},
+    {"code": "P3", "status": "partial", "finding": "Existing Linux traces and result manifests are registered, but they have not yet been promoted to independently validated experiment records.", "evidence": ["papers/profinfer/artifact/experiments/index.json", "papers/profinfer/metadata/provenance.json"], "limitations": ["The Git revision and complete environment at execution time are unknown."]}
+  ],
+  "quality_dimensions": [],
+  "no_total_score": true,
+  "limitations": ["This phase-status record is not a Q1-Q18 pilot and makes no aggregate quality claim."]
+}

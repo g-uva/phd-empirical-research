@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/evaluation-profile.schema.json",
+  "schema_version": "0.1.0",
+  "id": "evaluation:egpu-exploratory",
+  "paper": "paper:egpu",
+  "artifact": "artifact:egpu",
+  "profile_scope": "phase-status",
+  "evaluated_revision": "166c175bdc6c",
+  "evaluation_date": "2026-08-16",
+  "phases": [
+    {"code": "P1", "status": "completed", "finding": "Paper identity, canonical source, revision, licence, citation and source snapshot are registered.", "evidence": ["papers/egpu/metadata/paper.json", "papers/egpu/metadata/artifact.json", "papers/egpu/original/README.md"], "limitations": ["The mapping from hard-coded plot values to raw paper measurements is absent."]},
+    {"code": "P2", "status": "blocked", "finding": "The documented build requires a compatible CUDA/eBPF and container or privilege environment that has not been validated on DAS-6.", "evidence": ["papers/egpu/artifact/REPRODUCING.md", "papers/egpu/metadata/artifact.json"], "limitations": ["The mutable upstream container tag lacks a recorded digest."]},
+    {"code": "P3", "status": "blocked", "finding": "No generated GPU instrumentation trace or equivalent inspectable smoke-test output has been produced locally.", "evidence": ["papers/egpu/artifact/experiments/index.json", "papers/egpu/metadata/provenance.json"], "limitations": ["Running a plotting script over hard-coded values does not constitute a functional artefact test."]}
+  ],
+  "quality_dimensions": [],
+  "no_total_score": true,
+  "limitations": ["This phase-status record is not a Q1-Q18 pilot; execution depends on cluster-policy and GPU compatibility checks."]
+}

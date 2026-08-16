@@ -66,6 +66,19 @@ repeatable contributor and Agent/LLM workflow is documented in
 [`AGENTS.md`](AGENTS.md) and
 [`docs/adding-research-work.md`](docs/adding-research-work.md).
 
+## Exploratory evaluation programme
+
+The first artefact-evaluation pass is registered under
+[`evaluation/`](evaluation/README.md). It implements the paper-to-artefact
+audit, clean-room installation and functional smoke-test phases, together with
+the repository-selection log, E0–E5 capability matrix and preliminary Q1–Q18
+profiles for the XProf cross-layer and Neutrino fine-grained pilots.
+
+These records distinguish completed, partial, blocked and not-applicable
+phases. They do not imply that controlled validity, representative workloads,
+observer-effect curves, extension tasks or independent review have been
+completed. No aggregate quality score is calculated.
+
 ### Reproducibility completeness checklist
 
 | Item | ProfInfer | Evidence or remaining work |

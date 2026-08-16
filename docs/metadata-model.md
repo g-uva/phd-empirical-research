@@ -52,6 +52,24 @@ Paper classification is multi-label across independent axes: research function, 
 
 The current JSON can later map to JSON-LD by assigning contexts to IDs and predicates. Paper, software, dataset, execution, and result entities can also become RO-Crate contextual and data entities. Those mappings should be additive and must retain the stable IDs already issued here.
 
+## Evaluation records
+
+`catalog.json` also points to the versioned evaluation protocol, repository
+selection log, E0–E5 capability matrix, and per-artefact exploratory profiles.
+The associated JSON Schemas are stored under `schemas/`.
+
+The capability matrix separates the entity being observed from the mechanism
+used to observe it. Every layer and plane statement records whether its
+relationship is direct, reconstructed, inferred, allocated, absent, or
+unknown. Profile scores are evidence-bound ordinal assessments; a profile
+never contains a total score, and an unassessed dimension remains `null`.
+
+The canonical observation schema is intentionally additive. Raw artefact
+outputs remain authoritative; conversion to the common record must retain
+source revision, configuration, clock domain, relation status, uncertainty,
+loss and completeness. Fields that an artefact cannot support remain explicit
+rather than being guessed.
+
 ## Evidence and uncertainty
 
 Titles, authors, versions, repository URLs, affiliations, licences, hardware, commands, datasets, and results must come from a manuscript, repository file, Git metadata, or observed output. Unknown values remain `null` or empty, and unresolved questions belong in `metadata_gaps`. A plausible value is not evidence.

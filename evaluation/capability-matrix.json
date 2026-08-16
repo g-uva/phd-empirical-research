@@ -1,0 +1,124 @@
+{
+  "$schema": "../schemas/capability-matrix.schema.json",
+  "schema_version": "0.1.0",
+  "layers": [
+    {"code": "E0", "name": "Workload and semantic", "principal_entities": ["model", "prompt", "request", "batch", "step", "phase", "operator meaning"]},
+    {"code": "E1", "name": "Service and control", "principal_entities": ["inference server", "scheduler", "queue", "replica", "router", "placement decision"]},
+    {"code": "E2", "name": "Framework and compiler", "principal_entities": ["framework operation", "graph", "IR node", "compiler pass"]},
+    {"code": "E3", "name": "Runtime, library and communication", "principal_entities": ["runtime call", "library operation", "collective", "stream", "kernel launch"]},
+    {"code": "E4", "name": "Host execution and operating environment", "principal_entities": ["process", "thread", "container", "VM", "driver", "host scheduler", "system call"]},
+    {"code": "E5", "name": "Device and physical execution", "principal_entities": ["kernel", "block", "warp", "thread", "instruction", "counter", "power rail", "thermal state"]}
+  ],
+  "studies": [
+    {
+      "paper": "paper:profinfer",
+      "artifact": "artifact:profinfer",
+      "evidence_basis": "paper-and-artifact",
+      "coverage": {
+        "E0": {"status": "partial", "relation": "reconstructed", "finding": "LLM model and operator context is reconstructed around traced inference execution."},
+        "E1": {"status": "not-covered", "relation": "none", "finding": "No service scheduler, queue or routing evidence is registered."},
+        "E2": {"status": "partial", "relation": "reconstructed", "finding": "Operator-level context is exposed, but a general framework or compiler graph mapping is not registered."},
+        "E3": {"status": "covered", "relation": "direct", "finding": "Runtime functions and library execution are explicit observation targets."},
+        "E4": {"status": "covered", "relation": "direct", "finding": "eBPF uprobes, processes, threads and CPU performance events provide host evidence."},
+        "E5": {"status": "partial", "relation": "reconstructed", "finding": "Accelerator activity is related to host/runtime context; complete device-path validation is outstanding."}
+      },
+      "planes": {
+        "observation": {"status": "covered", "relation": "direct", "finding": "Host probes and performance events produce execution evidence."},
+        "correlation": {"status": "partial", "relation": "reconstructed", "finding": "Operator/runtime/device relations are reconstructed but not yet independently validated across backends."}
+      },
+      "observation_targets": ["LLM operator", "runtime function", "process", "CPU performance event", "accelerator activity"],
+      "probe_mechanisms": ["eBPF uprobe", "perf event", "tool-specific runtime reconstruction"],
+      "semantic_attribution": ["model", "operator", "process", "runtime function"],
+      "evidence": ["papers/profinfer/metadata/paper.json", "papers/profinfer/artifact/README.md", "papers/profinfer/metadata/artifact.json"],
+      "metadata_gaps": ["The accelerator path and cross-layer link accuracy have not been validated in a controlled workload."]
+    },
+    {
+      "paper": "paper:neutrino",
+      "artifact": "artifact:neutrino",
+      "evidence_basis": "artifact-observed",
+      "coverage": {
+        "E0": {"status": "not-covered", "relation": "none", "finding": "Workload meaning is not natively attached to device events."},
+        "E1": {"status": "not-covered", "relation": "none", "finding": "Service and control entities are outside the observed scope."},
+        "E2": {"status": "not-covered", "relation": "none", "finding": "Framework and compiler entities are not emitted by the probe output."},
+        "E3": {"status": "partial", "relation": "reconstructed", "finding": "Runtime launch context is required to reach device code, but it is not the principal observation target."},
+        "E4": {"status": "not-covered", "relation": "none", "finding": "Host process and operating-system events are not the fine-grained output."},
+        "E5": {"status": "covered", "relation": "direct", "finding": "Kernel, block, warp, instruction and device timing are the principal observation targets."}
+      },
+      "planes": {
+        "observation": {"status": "covered", "relation": "direct", "finding": "Programmable device-code probes produce fine-grained trace evidence."},
+        "correlation": {"status": "partial", "relation": "reconstructed", "finding": "Kernel and probe identities are available; request and operator semantics require external correlation."}
+      },
+      "observation_targets": ["GPU kernel", "block", "warp", "thread", "instruction", "device memory and timing"],
+      "probe_mechanisms": ["assembly or ISA instrumentation", "PTX probe injection", "callback analysis"],
+      "semantic_attribution": ["kernel", "block", "warp", "instruction"],
+      "evidence": ["papers/neutrino/metadata/paper.json", "papers/neutrino/artifact/README.md", "papers/neutrino/artifact/experiments/exp-0001/result.json"],
+      "metadata_gaps": ["Dynamic GPU trace collection and cross-layer semantic correlation remain unvalidated on DAS-6."]
+    },
+    {
+      "paper": "paper:xprof",
+      "artifact": "artifact:xprof",
+      "evidence_basis": "artifact-observed",
+      "coverage": {
+        "E0": {"status": "partial", "relation": "reconstructed", "finding": "Model and high-level profile views provide workload context without request-level serving identity."},
+        "E1": {"status": "not-covered", "relation": "none", "finding": "Queue, routing and serving-control entities are not represented in the registered demo."},
+        "E2": {"status": "covered", "relation": "direct", "finding": "Framework operations, HLO graphs and compiler representations are exposed."},
+        "E3": {"status": "covered", "relation": "direct", "finding": "Runtime and library activity is represented in processed profiles."},
+        "E4": {"status": "partial", "relation": "direct", "finding": "Host activity is present, while container and operating-environment ownership are not established in the demo."},
+        "E5": {"status": "covered", "relation": "reconstructed", "finding": "Device operations, traces and memory views are related to upper-stack profile entities."}
+      },
+      "planes": {
+        "observation": {"status": "covered", "relation": "direct", "finding": "XPlane inputs preserve multi-level profile evidence."},
+        "correlation": {"status": "covered", "relation": "reconstructed", "finding": "The demo exposes graph, operation, trace and memory views derived from shared profile data."}
+      },
+      "observation_targets": ["framework operation", "HLO graph", "runtime event", "host trace", "device trace", "memory profile"],
+      "probe_mechanisms": ["framework and runtime instrumentation", "XPlane profile processing"],
+      "semantic_attribution": ["model", "framework operation", "HLO operation", "device event"],
+      "evidence": ["papers/xprof/metadata/paper.json", "papers/xprof/artifact/README.md", "papers/xprof/artifact/experiments/exp-0001/result.json"],
+      "metadata_gaps": ["No new profile has been collected and paper-scale distributed processing is not reproduced."]
+    },
+    {
+      "paper": "paper:egpu",
+      "artifact": "artifact:egpu",
+      "evidence_basis": "paper-and-artifact",
+      "coverage": {
+        "E0": {"status": "not-covered", "relation": "none", "finding": "Application and request semantics must be supplied externally."},
+        "E1": {"status": "not-covered", "relation": "none", "finding": "Service control is outside the registered scope."},
+        "E2": {"status": "not-covered", "relation": "none", "finding": "Framework and compiler entities are not the emitted semantic target."},
+        "E3": {"status": "partial", "relation": "reconstructed", "finding": "Runtime interception enables injection but does not itself provide complete runtime semantics."},
+        "E4": {"status": "partial", "relation": "direct", "finding": "The eBPF runtime and attachment machinery operate at host/runtime boundaries."},
+        "E5": {"status": "covered", "relation": "direct", "finding": "Injected GPU instrumentation and shared maps target kernel and device execution."}
+      },
+      "planes": {
+        "observation": {"status": "covered", "relation": "direct", "finding": "Programmable eBPF-derived GPU probes produce device evidence."},
+        "correlation": {"status": "partial", "relation": "reconstructed", "finding": "Host and GPU mechanisms share infrastructure, but request and operator relationships are not registered."}
+      },
+      "observation_targets": ["GPU kernel", "device memory", "GPU scheduling and execution state"],
+      "probe_mechanisms": ["eBPF-to-PTX translation", "runtime injection", "shared maps"],
+      "semantic_attribution": ["kernel", "probe-defined event"],
+      "evidence": ["papers/egpu/metadata/paper.json", "papers/egpu/artifact/README.md", "papers/egpu/metadata/artifact.json"],
+      "metadata_gaps": ["No local build or dynamic trace has confirmed the reported device path or host-device linkage."]
+    },
+    {
+      "paper": "paper:einfer",
+      "artifact": "artifact:einfer",
+      "evidence_basis": "paper-only",
+      "coverage": {
+        "E0": {"status": "covered", "relation": "reconstructed", "finding": "The paper reports request-centred LLM inference context."},
+        "E1": {"status": "partial", "relation": "reconstructed", "finding": "Distributed pipeline and node relationships are reported, while full service-control coverage is not verified."},
+        "E2": {"status": "partial", "relation": "reconstructed", "finding": "Operator context is reported without an independently inspected framework/compiler artefact."},
+        "E3": {"status": "covered", "relation": "reconstructed", "finding": "Runtime and GPU launch relationships are described by the paper."},
+        "E4": {"status": "covered", "relation": "direct", "finding": "eBPF traces CPU, process and node activity according to the paper."},
+        "E5": {"status": "partial", "relation": "reconstructed", "finding": "GPU activity is related to requests, but fine-grained device evidence cannot be inspected without an artefact."}
+      },
+      "planes": {
+        "observation": {"status": "covered", "relation": "direct", "finding": "The paper reports distributed eBPF observation."},
+        "correlation": {"status": "covered", "relation": "reconstructed", "finding": "Request, process, node and GPU associations are a central reported contribution."}
+      },
+      "observation_targets": ["LLM request", "process", "node", "runtime event", "GPU activity"],
+      "probe_mechanisms": ["eBPF tracing", "request-context reconstruction", "runtime-adaptive collection"],
+      "semantic_attribution": ["request", "process", "node", "runtime stage"],
+      "evidence": ["papers/einfer/metadata/paper.json", "papers/einfer/metadata/artifact.json"],
+      "metadata_gaps": ["No official public artefact is available; every implementation relationship remains paper-reported rather than repository-validated."]
+    }
+  ]
+}

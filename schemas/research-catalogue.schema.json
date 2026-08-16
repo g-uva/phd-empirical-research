@@ -3,7 +3,7 @@
   "$id": "research-catalogue.schema.json",
   "title": "Research catalogue",
   "type": "object",
-  "required": ["$schema", "catalogue_version", "project", "papers", "artifacts"],
+  "required": ["$schema", "catalogue_version", "project", "papers", "artifacts", "evaluation"],
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string", "pattern": "^\\./schemas/[^/]+\\.json$" },
@@ -24,6 +24,21 @@
     "artifacts": {
       "type": "array",
       "items": { "$ref": "#/$defs/reference" }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": ["protocol", "selection_log", "capability_matrix", "profiles"],
+      "additionalProperties": false,
+      "properties": {
+        "protocol": { "$ref": "#/$defs/relativePath" },
+        "selection_log": { "$ref": "#/$defs/relativePath" },
+        "capability_matrix": { "$ref": "#/$defs/relativePath" },
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/reference" }
+        }
+      }
     }
   },
   "$defs": {
@@ -46,4 +61,3 @@
     }
   }
 }
-

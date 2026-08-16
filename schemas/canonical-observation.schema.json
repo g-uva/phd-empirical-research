@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "canonical-observation.schema.json",
+  "title": "Canonical cross-layer observation",
+  "type": "object",
+  "required": ["schema_version", "observation_id", "time", "execution_layer", "event_kind", "resource_domain", "subject", "links", "relation_status", "collector", "provenance", "evidence_quality"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "observation_id": { "type": "string", "minLength": 1 },
+    "time": {
+      "type": "object",
+      "required": ["timestamp", "clock_domain"],
+      "additionalProperties": false,
+      "properties": {
+        "timestamp": { "type": ["number", "string"] },
+        "duration": { "type": ["number", "null"], "minimum": 0 },
+        "unit": { "type": ["string", "null"] },
+        "clock_domain": { "type": "string", "minLength": 1 },
+        "alignment_method": { "type": ["string", "null"] },
+        "alignment_uncertainty": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "execution_layer": { "enum": ["E0", "E1", "E2", "E3", "E4", "E5"] },
+    "event_kind": { "type": "string", "minLength": 1 },
+    "resource_domain": { "enum": ["cpu", "gpu", "accelerator", "memory", "storage", "network", "io", "energy", "power", "thermal", "time", "other"] },
+    "subject": {
+      "type": "object",
+      "required": ["entity_id", "entity_type"],
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": { "type": "string", "minLength": 1 },
+        "entity_type": { "type": "string", "minLength": 1 },
+        "context_ids": { "type": "object", "additionalProperties": { "type": "string" } },
+        "ownership_boundary": { "enum": ["request", "process", "tenant", "container", "device", "node", "site", "unknown"] }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "target", "cardinality"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["parent", "causal", "correlative", "derived-from"] },
+          "target": { "type": "string", "minLength": 1 },
+          "cardinality": { "enum": ["one-to-one", "one-to-many", "many-to-one", "many-to-many"] }
+        }
+      }
+    },
+    "relation_status": { "enum": ["direct", "reconstructed", "inferred", "allocated"] },
+    "measurement": {
+      "type": ["object", "null"],
+      "required": ["value", "unit", "dimension", "boundary"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": ["number", "string", "boolean", "null"] },
+        "unit": { "type": ["string", "null"] },
+        "dimension": { "type": ["string", "null"] },
+        "boundary": { "enum": ["request", "process", "tenant", "container", "device", "node", "site", "facility", "unknown"] }
+      }
+    },
+    "collector": {
+      "type": "object",
+      "required": ["probe_mechanism", "collector_id"],
+      "additionalProperties": false,
+      "properties": {
+        "probe_mechanism": { "type": "string", "minLength": 1 },
+        "collector_id": { "type": "string", "minLength": 1 },
+        "probe_location": { "type": ["string", "null"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_artifact", "source_revision", "configuration"],
+      "additionalProperties": false,
+      "properties": {
+        "source_artifact": { "type": "string", "minLength": 1 },
+        "source_revision": { "type": ["string", "null"] },
+        "configuration": { "type": ["string", "null"] },
+        "derivation": { "type": ["string", "null"] }
+      }
+    },
+    "evidence_quality": {
+      "type": "object",
+      "required": ["confidence", "uncertainty", "loss", "completeness"],
+      "additionalProperties": false,
+      "properties": {
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "uncertainty": { "type": ["number", "string", "null"] },
+        "loss": { "type": ["number", "null"], "minimum": 0 },
+        "completeness": { "enum": ["complete", "partial", "unknown"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

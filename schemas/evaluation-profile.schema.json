@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation-profile.schema.json",
+  "title": "Evidence-backed artefact evaluation profile",
+  "type": "object",
+  "required": ["$schema", "schema_version", "id", "paper", "artifact", "profile_scope", "evaluated_revision", "evaluation_date", "phases", "quality_dimensions", "no_total_score", "limitations"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "id": { "$ref": "#/$defs/id" },
+    "paper": { "$ref": "#/$defs/id" },
+    "artifact": { "$ref": "#/$defs/id" },
+    "profile_scope": { "enum": ["phase-status", "quality-pilot"] },
+    "evaluated_revision": { "type": ["string", "null"] },
+    "evaluation_date": { "type": "string", "format": "date" },
+    "phases": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["code", "status", "finding", "evidence", "limitations"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "enum": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"] },
+          "status": { "enum": ["completed", "partial", "blocked", "not-started", "not-applicable"] },
+          "finding": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+          "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "quality_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "assessment_status", "score", "finding", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^Q(?:[1-9]|1[0-8])$" },
+          "assessment_status": { "enum": ["assessed", "not-assessed", "not-applicable"] },
+          "score": { "type": ["integer", "string", "null"], "enum": [0, 1, 2, 3, "N/A", null] },
+          "finding": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "array", "items": { "$ref": "#/$defs/path" } }
+        }
+      }
+    },
+    "no_total_score": { "const": true },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9.-]*$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" }
+  }
+}

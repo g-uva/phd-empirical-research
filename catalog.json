@@ -1,6 +1,6 @@
 {
   "$schema": "./schemas/research-catalogue.schema.json",
-  "catalogue_version": "0.3.0",
+  "catalogue_version": "0.4.0",
   "project": {
     "id": "project:phd-research",
     "title": "PhD Research Papers and Reproducibility Artifacts"
@@ -48,5 +48,32 @@
       "id": "artifact:einfer",
       "path": "papers/einfer/metadata/artifact.json"
     }
-  ]
+  ],
+  "evaluation": {
+    "protocol": "evaluation/protocol.json",
+    "selection_log": "evaluation/selection-log.json",
+    "capability_matrix": "evaluation/capability-matrix.json",
+    "profiles": [
+      {
+        "id": "evaluation:profinfer-exploratory",
+        "path": "evaluation/profiles/profinfer.json"
+      },
+      {
+        "id": "evaluation:neutrino-exploratory",
+        "path": "evaluation/profiles/neutrino.json"
+      },
+      {
+        "id": "evaluation:xprof-exploratory",
+        "path": "evaluation/profiles/xprof.json"
+      },
+      {
+        "id": "evaluation:egpu-exploratory",
+        "path": "evaluation/profiles/egpu.json"
+      },
+      {
+        "id": "evaluation:einfer-exploratory",
+        "path": "evaluation/profiles/einfer.json"
+      }
+    ]
+  }
 }

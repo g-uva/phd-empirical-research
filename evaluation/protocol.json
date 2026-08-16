@@ -1,0 +1,58 @@
+{
+  "$schema": "../schemas/evaluation-protocol.schema.json",
+  "schema_version": "0.1.0",
+  "id": "protocol:artifact-evaluation-v0.1",
+  "title": "AI observability artefact evaluation protocol",
+  "scope": "Evidence-backed evaluation of implementation quality, reproducibility, observational capability, semantic correlation and observer cost without collapsing results into a league-table score.",
+  "phases": [
+    {"code": "P1", "name": "Paper-to-artefact audit", "purpose": "Resolve claims, architecture, canonical source, revisions and feasible reproduction targets.", "completion_evidence": ["Pinned source identity", "Claim-to-evidence notes", "Explicit unavailable or inaccessible targets"]},
+    {"code": "P2", "name": "Clean-room installation", "purpose": "Follow documented installation in a fresh recorded environment and retain decisions, failures and patches.", "completion_evidence": ["Environment manifest", "Command log", "Installation outcome"]},
+    {"code": "P3", "name": "Functional smoke test", "purpose": "Run the smallest example and inspect structurally meaningful output rather than relying on process exit alone.", "completion_evidence": ["Inspectable output", "Expected-versus-observed check", "Failure or limitation record"]},
+    {"code": "P4", "name": "Controlled validity workload", "purpose": "Test event presence, order, identity, clock alignment, loss and relation status against controlled references.", "completion_evidence": ["Known workload identifiers", "Independent reference", "Validity measures"]},
+    {"code": "P5", "name": "Representative AI workload", "purpose": "Exercise the artefact with a fixed contemporary inference, training or distributed workload appropriate to scope.", "completion_evidence": ["Workload specification", "Pinned inputs and software", "Observed outputs"]},
+    {"code": "P6", "name": "Stress and sharing", "purpose": "Evaluate volume, concurrency, attribution, back-pressure and isolation under stress or co-location.", "completion_evidence": ["Stress configuration", "Loss and ambiguity measures", "Isolation findings"]},
+    {"code": "P7", "name": "Observer-effect curve", "purpose": "Compare an unobserved baseline with multiple observation configurations.", "completion_evidence": ["Paired baseline", "Fidelity levels", "Runtime and data-cost curve"]},
+    {"code": "P8", "name": "Extension task", "purpose": "Add one pre-specified probe, attribute, event or exporter and record effort and regressions.", "completion_evidence": ["Extension specification", "Changed files and effort", "Regression checks"]},
+    {"code": "P9", "name": "Fault and compatibility tests", "purpose": "Exercise version, privilege, buffer, process-exit and incomplete-trace failures.", "completion_evidence": ["Fault cases", "Diagnostics", "Recovery and partial-output findings"]},
+    {"code": "P10", "name": "Reproduction package and independent review", "purpose": "Publish exact revisions, environments, protocols, evidence and reviewer agreement.", "completion_evidence": ["Reproduction package", "Checksums and provenance", "Independent review record"]}
+  ],
+  "quality_dimensions": [
+    {"code": "Q1", "name": "Availability and provenance", "question": "Can the exact paper artefact be found and fixed to an immutable revision?"},
+    {"code": "Q2", "name": "Licensing and governance", "question": "Are research use, modification, redistribution, ownership and contribution terms clear?"},
+    {"code": "Q3", "name": "Documentation and completeness", "question": "Are architecture, prerequisites, installation, examples and limitations sufficient?"},
+    {"code": "Q4", "name": "Build and installation reproducibility", "question": "Does a clean environment produce expected binaries and smoke-test output?"},
+    {"code": "Q5", "name": "Deployability and intrusiveness", "question": "Which changes, recompilation, restarts, privileges or kernel and device modifications are required?"},
+    {"code": "Q6", "name": "Maintainability", "question": "Is the implementation modular, readable, tested and versioned?"},
+    {"code": "Q7", "name": "Extensibility", "question": "Can a new event, probe, semantic attribute or exporter be added through a defined interface?"},
+    {"code": "Q8", "name": "Compatibility and portability", "question": "Does the artefact detect and handle framework, driver, hardware and operating-system variation?"},
+    {"code": "Q9", "name": "Observational validity", "question": "Are events, values and boundaries correct against an independent controlled reference?"},
+    {"code": "Q10", "name": "Semantic and correlation integrity", "question": "Are identities propagated or reconstructed without ambiguity, with inspectable mappings?"},
+    {"code": "Q11", "name": "Data model, provenance and uncertainty", "question": "Are units, boundaries, clocks, derivations, loss and uncertainty explicit?"},
+    {"code": "Q12", "name": "Observer effect and data cost", "question": "How does observation alter latency, throughput, resource use, volume and energy?"},
+    {"code": "Q13", "name": "Robustness and recoverability", "question": "Does the artefact fail visibly and recover from event loss, pressure, exit or unsupported versions?"},
+    {"code": "Q14", "name": "Security, privacy and isolation", "question": "Does it use least privilege and avoid exposing payloads or cross-tenant data?"},
+    {"code": "Q15", "name": "Scalability", "question": "Do collection, correlation, storage and query remain usable as concurrency and volume rise?"},
+    {"code": "Q16", "name": "Adaptive operation", "question": "Can fidelity change safely according to anomaly, peak, uncertainty or budget?"},
+    {"code": "Q17", "name": "Usability", "question": "Can a new researcher obtain and interpret a valid trace without author assistance?"},
+    {"code": "Q18", "name": "Reproducibility package", "question": "Can another evaluator repeat the protocol and regenerate derived results?"}
+  ],
+  "scenarios": [
+    {"code": "B1", "name": "Deterministic micro-workload", "purpose": "Validate event identity, ordering, timing and loss.", "initial_requirement": "required"},
+    {"code": "B2", "name": "Representative single-tenant inference", "purpose": "Test semantic mapping and practical usability.", "initial_requirement": "required"},
+    {"code": "B3", "name": "High-concurrency inference", "purpose": "Test scale, volume and observer effect.", "initial_requirement": "required"},
+    {"code": "B4", "name": "Shared-resource co-runner", "purpose": "Test tenant or job attribution and isolation.", "initial_requirement": "conditional"},
+    {"code": "B5", "name": "Induced power or thermal peak", "purpose": "Test temporal resolution, attribution and adaptive escalation.", "initial_requirement": "conditional"},
+    {"code": "B6", "name": "Communication-intensive distributed run", "purpose": "Test collective and interconnect correlation.", "initial_requirement": "conditional"},
+    {"code": "B7", "name": "Extension and version change", "purpose": "Test maintainability, extensibility and drift.", "initial_requirement": "required"}
+  ],
+  "scoring": {
+    "scale": {
+      "0": "Absent, unusable or contradicted by evaluation.",
+      "1": "Claimed or partially present, with undocumented intervention or weak evidence.",
+      "2": "Documented and demonstrated in the supplied environment with inspectable evidence.",
+      "3": "Independently verified across prescribed conditions and reusable without material undocumented repair.",
+      "N/A": "Outside the declared design scope, with an explicit justification."
+    },
+    "publish_total_score": false
+  }
+}

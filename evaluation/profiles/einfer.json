@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/evaluation-profile.schema.json",
+  "schema_version": "0.1.0",
+  "id": "evaluation:einfer-exploratory",
+  "paper": "paper:einfer",
+  "artifact": "artifact:einfer",
+  "profile_scope": "phase-status",
+  "evaluated_revision": null,
+  "evaluation_date": "2026-08-16",
+  "phases": [
+    {"code": "P1", "status": "completed", "finding": "The paper-to-artefact audit concludes that no official public implementation is currently verifiable and records a dated recheck.", "evidence": ["papers/einfer/metadata/paper.json", "papers/einfer/metadata/artifact.json", "papers/einfer/original/README.md"], "limitations": ["Implementation claims cannot be checked against source."]},
+    {"code": "P2", "status": "not-applicable", "finding": "Clean-room installation cannot begin without an artefact.", "evidence": ["papers/einfer/artifact/REPRODUCING.md"], "limitations": ["The status must be revisited if an official release appears."]},
+    {"code": "P3", "status": "not-applicable", "finding": "No functional smoke test is possible without source, dependencies or expected outputs.", "evidence": ["papers/einfer/artifact/experiments/index.json"], "limitations": ["Paper-reported behavior remains contextual evidence only."]}
+  ],
+  "quality_dimensions": [],
+  "no_total_score": true,
+  "limitations": ["The paper remains in the literature map and is excluded only from the implementation-reproduction arm."]
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation-protocol.schema.json",
+  "title": "Artefact evaluation protocol",
+  "type": "object",
+  "required": ["$schema", "schema_version", "id", "title", "scope", "phases", "quality_dimensions", "scenarios", "scoring"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "$ref": "#/$defs/semver" },
+    "id": { "$ref": "#/$defs/id" },
+    "title": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "phases": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "purpose", "completion_evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "enum": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"] },
+          "name": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "completion_evidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "quality_dimensions": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "question"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "$ref": "#/$defs/qualityCode" },
+          "name": { "type": "string", "minLength": 1 },
+          "question": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "purpose", "initial_requirement"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "enum": ["B1", "B2", "B3", "B4", "B5", "B6", "B7"] },
+          "name": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "initial_requirement": { "enum": ["required", "conditional"] }
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["scale", "publish_total_score"],
+      "additionalProperties": false,
+      "properties": {
+        "scale": {
+          "type": "object",
+          "required": ["0", "1", "2", "3", "N/A"],
+          "additionalProperties": false,
+          "properties": {
+            "0": { "type": "string" },
+            "1": { "type": "string" },
+            "2": { "type": "string" },
+            "3": { "type": "string" },
+            "N/A": { "type": "string" }
+          }
+        },
+        "publish_total_score": { "const": false }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9.-]*$" },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "qualityCode": { "type": "string", "pattern": "^Q(?:[1-9]|1[0-8])$" }
+  }
+}

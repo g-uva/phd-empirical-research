@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/evaluation-profile.schema.json",
+  "schema_version": "0.1.0",
+  "id": "evaluation:xprof-exploratory",
+  "paper": "paper:xprof",
+  "artifact": "artifact:xprof",
+  "profile_scope": "quality-pilot",
+  "evaluated_revision": "713b05f09e30",
+  "evaluation_date": "2026-08-16",
+  "phases": [
+    {"code": "P1", "status": "completed", "finding": "The paper, canonical repository, immutable revision, licence, snapshot and feasible demo target are registered.", "evidence": ["papers/xprof/metadata/paper.json", "papers/xprof/metadata/artifact.json", "papers/xprof/original/README.md"], "limitations": ["Paper-scale raw data and exact result-reproduction commands were not identified."]},
+    {"code": "P2", "status": "partial", "finding": "The stable xprof package installs and serves preserved demo profiles in an isolated environment; the pinned source revision has not been built.", "evidence": ["papers/xprof/artifact/REPRODUCING.md", "papers/xprof/artifact/experiments/exp-0001/run_demo.sh", "papers/xprof/artifact/experiments/exp-0001/result.json"], "limitations": ["A stable package is not evidence that the pinned source builds."]},
+    {"code": "P3", "status": "completed", "finding": "The demo returns HTTP 200, exposes two sessions and ten tools per session, and renders graph views during manual inspection.", "evidence": ["papers/xprof/artifact/experiments/exp-0001/metadata.json", "papers/xprof/artifact/experiments/exp-0001/result.json", "papers/xprof/metadata/provenance.json"], "limitations": ["No new workload profile was captured."]}
+  ],
+  "quality_dimensions": [
+    {"code": "Q1", "assessment_status": "assessed", "score": 2, "finding": "The canonical repository, immutable revision and checksummed source snapshot are recorded.", "evidence": ["papers/xprof/metadata/artifact.json", "papers/xprof/original/README.md"]},
+    {"code": "Q2", "assessment_status": "assessed", "score": 3, "finding": "Apache-2.0 licence and citation guidance are present in the preserved source.", "evidence": ["papers/xprof/metadata/artifact.json", "papers/xprof/artifact/README.md"]},
+    {"code": "Q3", "assessment_status": "assessed", "score": 2, "finding": "Installation, demo execution, expected views and limitations are documented for the reduced path.", "evidence": ["papers/xprof/artifact/README.md", "papers/xprof/artifact/REPRODUCING.md"]},
+    {"code": "Q4", "assessment_status": "assessed", "score": 2, "finding": "A clean stable-package installation processes preserved profiles, but the pinned source build is outstanding.", "evidence": ["papers/xprof/artifact/experiments/exp-0001/result.json", "papers/xprof/metadata/artifact.json"]},
+    {"code": "Q5", "assessment_status": "assessed", "score": 2, "finding": "The demonstrated profile-processing path is unprivileged and does not require target-application modification.", "evidence": ["papers/xprof/artifact/experiments/exp-0001/run_demo.sh"]},
+    {"code": "Q6", "assessment_status": "not-assessed", "score": null, "finding": "The preserved tests and component boundaries have not been evaluated systematically.", "evidence": []},
+    {"code": "Q7", "assessment_status": "not-assessed", "score": null, "finding": "No exporter, tool or event extension task has been performed.", "evidence": []},
+    {"code": "Q8", "assessment_status": "assessed", "score": 1, "finding": "The demo processes two preserved sessions, but source, runtime and accelerator compatibility matrices remain untested.", "evidence": ["papers/xprof/artifact/experiments/exp-0001/result.json", "papers/xprof/metadata/artifact.json"]},
+    {"code": "Q9", "assessment_status": "assessed", "score": 1, "finding": "Profiles are structurally parsed and rendered, but no independent ground truth establishes event or value accuracy.", "evidence": ["papers/xprof/artifact/experiments/exp-0001/result.json"]},
+    {"code": "Q10", "assessment_status": "assessed", "score": 1, "finding": "Multiple correlated views are inspectable, but link completeness and ambiguity have not been measured.", "evidence": ["papers/xprof/artifact/experiments/exp-0001/result.json"]},
+    {"code": "Q11", "assessment_status": "assessed", "score": 1, "finding": "Input and output checksums are explicit; clock domains, loss and uncertainty are not evaluated in the demo record.", "evidence": ["papers/xprof/metadata/provenance.json", "papers/xprof/artifact/experiments/exp-0001/result.json"]},
+    {"code": "Q12", "assessment_status": "not-assessed", "score": null, "finding": "No paired observer-effect or data-volume curve has been measured.", "evidence": []},
+    {"code": "Q13", "assessment_status": "not-assessed", "score": null, "finding": "Buffer, malformed-profile and process-exit failures have not been exercised.", "evidence": []},
+    {"code": "Q14", "assessment_status": "not-assessed", "score": null, "finding": "Payload, tenant and profile-serving exposure require a dedicated review.", "evidence": []},
+    {"code": "Q15", "assessment_status": "not-assessed", "score": null, "finding": "The paper reports scalable processing, but no local volume or concurrency curve exists.", "evidence": ["papers/xprof/metadata/paper.json"]},
+    {"code": "Q16", "assessment_status": "not-applicable", "score": "N/A", "finding": "Adaptive fidelity is outside the demonstrated demo-processing scope.", "evidence": ["papers/xprof/metadata/artifact.json"]},
+    {"code": "Q17", "assessment_status": "assessed", "score": 2, "finding": "A new evaluator can serve the preserved demo through one documented script and inspect multiple analysis views.", "evidence": ["papers/xprof/artifact/REPRODUCING.md", "papers/xprof/artifact/experiments/exp-0001/run_demo.sh"]},
+    {"code": "Q18", "assessment_status": "assessed", "score": 1, "finding": "The reduced demo includes script, snapshot and result provenance, while source-build, live-capture and paper-scale packages are incomplete.", "evidence": ["papers/xprof/artifact/experiments/exp-0001/result.json", "papers/xprof/metadata/provenance.json", "papers/xprof/artifact/experiments/index.json"]}
+  ],
+  "no_total_score": true,
+  "limitations": ["Scores apply only to evidence available through P1-P3 and must be revised after live capture, validity, cost and extension phases.", "No total score is calculated."]
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "../schemas/selection-log.schema.json",
+  "schema_version": "0.1.0",
+  "as_of": "2026-08-16",
+  "records": [
+    {
+      "paper": "paper:profinfer",
+      "artifact": "artifact:profinfer",
+      "stratum": "bridge",
+      "disposition": "conditional-empirical",
+      "gates": {
+        "identity": {"status": "passed", "finding": "The imported directory is linked to a pinned upstream revision and manuscript."},
+        "access": {"status": "passed", "finding": "Source is present in the catalogue and its upstream location is recorded."},
+        "licence": {"status": "unresolved", "finding": "No licence covering the ProfInfer directory has been identified."},
+        "execution": {"status": "conditional", "finding": "A Linux CPU subset has outputs, while accelerator and OpenHarmony paths remain unvalidated."},
+        "evidence": {"status": "passed", "finding": "Configuration and result manifests are registered for existing runs."},
+        "safety": {"status": "conditional", "finding": "eBPF and performance-event paths require explicit privilege containment."},
+        "documentation": {"status": "passed", "finding": "Installation, execution and known limitations are documented."}
+      },
+      "rationale": "Retain as a bridge candidate, but do not treat the full artefact as reproducible until licence, privilege and accelerator-path questions are resolved.",
+      "evidence": ["papers/profinfer/metadata/artifact.json", "papers/profinfer/original/README.md", "papers/profinfer/artifact/REPRODUCING.md"],
+      "metadata_gaps": ["Covering licence", "Exact historical execution environments", "Validated accelerator output"]
+    },
+    {
+      "paper": "paper:neutrino",
+      "artifact": "artifact:neutrino",
+      "stratum": "fine-grained",
+      "disposition": "conditional-empirical",
+      "gates": {
+        "identity": {"status": "passed", "finding": "Main and artefact-evaluation revisions are pinned and checksummed."},
+        "access": {"status": "passed", "finding": "Source, evaluation material and snapshots are present."},
+        "licence": {"status": "unresolved", "finding": "Licence statements conflict and no covering licence text is present."},
+        "execution": {"status": "conditional", "finding": "The CPU static block-scheduling path passes; dynamic GPU execution is pending."},
+        "evidence": {"status": "passed", "finding": "The static output is inspectable and its input archive is checksummed."},
+        "safety": {"status": "conditional", "finding": "GPU binary rewriting and probe injection require an allocated, policy-compatible node."},
+        "documentation": {"status": "passed", "finding": "Static and dynamic procedures, expected outputs and limitations are explicit."}
+      },
+      "rationale": "Continue as the fine-grained pilot using the validated static subset and an explicitly conditional dynamic GPU path.",
+      "evidence": ["papers/neutrino/metadata/artifact.json", "papers/neutrino/original/README.md", "papers/neutrino/artifact/REPRODUCING.md", "papers/neutrino/artifact/experiments/exp-0001/result.json"],
+      "metadata_gaps": ["Covering licence", "Dynamic GPU compatibility", "Original trace collection environment"]
+    },
+    {
+      "paper": "paper:xprof",
+      "artifact": "artifact:xprof",
+      "stratum": "cross-layer",
+      "disposition": "empirical-core",
+      "gates": {
+        "identity": {"status": "passed", "finding": "The canonical repository and immutable source revision are recorded."},
+        "access": {"status": "passed", "finding": "The source snapshot and runnable stable package are obtainable."},
+        "licence": {"status": "passed", "finding": "Apache-2.0 licence text is present."},
+        "execution": {"status": "passed", "finding": "The stable-package demo path serves and processes preserved profiles."},
+        "evidence": {"status": "passed", "finding": "HTTP, session, tool-list and manual UI observations are registered."},
+        "safety": {"status": "passed", "finding": "The demonstrated profile-processing path runs unprivileged."},
+        "documentation": {"status": "passed", "finding": "Installation, demo execution and limitations are documented."}
+      },
+      "rationale": "Use as the cross-layer empirical pilot; distinguish the validated stable-package demo from the unbuilt pinned source and unreproduced fleet-scale claims.",
+      "evidence": ["papers/xprof/metadata/artifact.json", "papers/xprof/original/README.md", "papers/xprof/artifact/REPRODUCING.md", "papers/xprof/artifact/experiments/exp-0001/result.json"],
+      "metadata_gaps": ["Pinned source build", "New profile capture", "Paper-scale distributed inputs"]
+    },
+    {
+      "paper": "paper:egpu",
+      "artifact": "artifact:egpu",
+      "stratum": "fine-grained",
+      "disposition": "conditional-empirical",
+      "gates": {
+        "identity": {"status": "passed", "finding": "The paper artefact, canonical repository and revision are pinned."},
+        "access": {"status": "passed", "finding": "Flattened source and a deterministic snapshot are available."},
+        "licence": {"status": "passed", "finding": "MIT licence and citation metadata are present."},
+        "execution": {"status": "conditional", "finding": "No CUDA/eBPF build or smoke test has passed in the catalogue environment."},
+        "evidence": {"status": "conditional", "finding": "Plot scripts are inspectable, but raw measurements and full commands are absent."},
+        "safety": {"status": "conditional", "finding": "Container, attachment and GPU instrumentation privileges require cluster-policy validation."},
+        "documentation": {"status": "passed", "finding": "Upstream and catalogue reproduction guidance is available."}
+      },
+      "rationale": "Retain as a second fine-grained candidate, with execution conditional on a contained CUDA/eBPF environment and inspectable generated traces.",
+      "evidence": ["papers/egpu/metadata/artifact.json", "papers/egpu/original/README.md", "papers/egpu/artifact/REPRODUCING.md"],
+      "metadata_gaps": ["Container image digest", "DAS-6 privilege compatibility", "Raw paper measurements"]
+    },
+    {
+      "paper": "paper:einfer",
+      "artifact": "artifact:einfer",
+      "stratum": "paper-only",
+      "disposition": "paper-only",
+      "gates": {
+        "identity": {"status": "failed", "finding": "No official public implementation source has been verified."},
+        "access": {"status": "failed", "finding": "No executable artefact is available."},
+        "licence": {"status": "unresolved", "finding": "Artefact licensing cannot be established without a release."},
+        "execution": {"status": "failed", "finding": "There is no implementation to install or run."},
+        "evidence": {"status": "failed", "finding": "No generated artefact output can be inspected."},
+        "safety": {"status": "not-applicable", "finding": "Implementation safety cannot be assessed before release."},
+        "documentation": {"status": "failed", "finding": "Artefact installation documentation is unavailable."}
+      },
+      "rationale": "Retain for architectural and vocabulary comparison, and recheck availability on the recorded review date; exclude it only from the implementation-reproduction arm.",
+      "evidence": ["papers/einfer/metadata/paper.json", "papers/einfer/metadata/artifact.json", "papers/einfer/original/README.md"],
+      "metadata_gaps": ["Official source", "Revision", "Licence", "Installation instructions", "Inspectable outputs"]
+    }
+  ]
+}
