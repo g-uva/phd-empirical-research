@@ -28,6 +28,9 @@ phase is a result when its evidence and boundary are explicit.
   coverage, observation targets, probe mechanisms and semantic attribution.
 - [`profiles/`](profiles/) contains one P1–P3 status profile per artefact and
   preliminary Q1–Q18 pilots for XProf and Neutrino.
+- [`exploratory-summary.md`](exploratory-summary.md) provides a concise,
+  presentation-ready synthesis of the first exploratory phases, their
+  evidence boundaries and the next evaluation decisions.
 - [`../schemas/canonical-observation.schema.json`](../schemas/canonical-observation.schema.json)
   defines the common E0–E5 observation record, correlation status, clock,
   ownership, provenance and evidence-quality fields.
