@@ -1,0 +1,11 @@
+{
+  "trace_event": {
+    "ops_file": "jsons/ggml_ops_new.json",
+    "kernel_file": "../experiments/exp-0015/fixtures/unused-kernel-trace.txt",
+    "func_file": "../experiments/exp-0015/fixtures/function-trace.txt",
+    "output_dir": "/var/scratch/gferreir/phd/profinfer-viz-exp-0015",
+    "pid_file": "../experiments/exp-0015/fixtures/process.pid",
+    "clblast": false,
+    "output_sched_switch": false
+  }
+}

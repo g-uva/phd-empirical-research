@@ -1,0 +1,52 @@
+{
+  "id": "exp-0015",
+  "uid": "496abe7e",
+  "title": "DAS-6 synthetic ProfInfer visualisation smoke test",
+  "status": "validated",
+  "parent": null,
+  "created": "2026-08-16",
+  "last_modified": "2026-08-16",
+  "objective": "Test ProfInfer's ProfDAG-style PNG and Perfetto timeline rendering paths without privileged trace collection.",
+  "description": "A deterministic four-operator synthetic fixture exercises the imported user-space renderer and trace-event converter in a DAS-6 Slurm CPU allocation.",
+  "git_commit": "235daa1ef38dce7c5d57df220874ef1e26145c77",
+  "paper_sections": [
+    "Sections 4.4-4.6"
+  ],
+  "datasets": [],
+  "software_components": [
+    "software:profinfer"
+  ],
+  "configuration_files": [
+    "experiments/exp-0015/config/dag.json",
+    "experiments/exp-0015/config/timeline.json",
+    "experiments/exp-0015/fixtures/dag.csv",
+    "experiments/exp-0015/fixtures/function-trace.txt",
+    "experiments/exp-0015/run_visualisation.sh",
+    "experiments/exp-0015/validate_outputs.py"
+  ],
+  "configuration_entities": [],
+  "execution_commands": [
+    "srun -p defq -t 00:05:00 --mem=4G --cpus-per-task=2 papers/profinfer/artifact/experiments/exp-0015/run_visualisation.sh"
+  ],
+  "expected_outputs": [
+    "A valid ProfDAG-style PNG",
+    "A Perfetto-compatible JSON trace with ten matched begin/end events",
+    "A checksum-bearing run manifest"
+  ],
+  "actual_outputs": [
+    "Slurm job 39487 produced a 24,432-byte DAG PNG with a valid signature.",
+    "Slurm job 39487 produced a 2,004-byte Perfetto trace with ten matched begin/end events.",
+    "The output validator confirmed the four expected operator names."
+  ],
+  "result_entities": [],
+  "notes": [
+    "The fixture is synthetic and tests only the user-space visualisation pipeline.",
+    "A passing result must not be described as reproduction of the paper's figures, trace fidelity, overhead or case-study findings.",
+    "The generated PNG and trace remain in /var/scratch; run.json preserves their checksums and validation result."
+  ],
+  "metadata_gaps": [
+    "The paper's original raw traces and model-specific configurations are unavailable on DAS-6.",
+    "Fresh ProfInfer trace collection still requires privileges absent from the shared Slurm environment."
+  ],
+  "content_hash": "aa99b6485f22154a3cac78d37f95e8d13a29f6e192dc7a11cf69d118d3b562db"
+}

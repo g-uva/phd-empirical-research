@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-08-16T13:46:36Z",
+  "reason": "Register the synthetic ProfInfer visualisation smoke test",
+  "base_git_commit": "235daa1ef38dce7c5d57df220874ef1e26145c77",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0015",
+      "uid": "496abe7e",
+      "previous_content_hash": "",
+      "content_hash": "7c8b16634143f9a14016bfe2decec53f04d4761f3040f9c0b2a7dadc4389149b",
+      "metadata_path": "papers/profinfer/artifact/experiments/exp-0015/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/config/dag.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/config/timeline.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/fixtures/dag.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/fixtures/function-trace.txt",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/fixtures/process.pid",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/run_visualisation.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0015/validate_outputs.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/index.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/metadata/entities.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/metadata/relationships.json",
+      "status": "M"
+    }
+  ]
+}

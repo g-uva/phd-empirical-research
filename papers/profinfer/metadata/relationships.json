@@ -716,7 +716,15 @@
         "source_file": "papers/profinfer/metadata/provenance.json",
         "description": "The output bundle was generated using this captured configuration."
       }
+    },
+    {
+      "source": "experiment:profinfer-exp-0015",
+      "predicate": "uses-software",
+      "target": "software:profinfer",
+      "evidence": {
+        "source_file": "papers/profinfer/artifact/experiments/exp-0015/metadata.json",
+        "description": "The synthetic fixture exercises the imported ProfInfer user-space visualisation scripts."
+      }
     }
   ]
 }
-

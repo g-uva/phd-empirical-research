@@ -34,10 +34,17 @@ experiment runs and evidence findings. Every catalogue artefact has one
 selection record, one E0–E5 capability record and one P1–P3 profile. XProf and
 Neutrino additionally have preliminary Q1–Q18 profiles.
 
-The validators enforce identifier integrity, complete profile coverage,
-evidence-path resolution, the exact P/Q/B code sets and the prohibition on a
-total quality score. All 33 registered experiment content hashes and the full
-metadata catalogue pass validation.
+The claim-to-evidence matrix covers 29 material contribution, functionality and
+empirical claim families. It records two reproduced, five partially reproduced,
+nine not reproduced, seven currently unreproducible and six paper-only claims.
+Four claim families are eligible for controlled next-phase work; twelve remain
+pending prerequisites, seven are environment-deferred and six are excluded from
+the implementation arm while retained as literature evidence.
+
+The validators enforce identifier integrity, complete profile and paper-claim
+coverage, evidence-path resolution, the exact P/Q/B code sets and the
+prohibition on a total quality score. All 34 registered experiment content
+hashes and the full metadata catalogue pass validation.
 
 ## 3. P1–P3 status
 
@@ -102,6 +109,14 @@ and lower-layer execution. Existing Linux CPU outputs are registered, but the
 historical execution environment and revision are incomplete. Accelerator and
 OpenHarmony paths remain unvalidated, and no covering licence has been
 identified.
+
+An additional unprivileged smoke test was completed in Slurm job `39487`. A
+deterministic synthetic fixture exercised the imported ProfDAG-style renderer
+and Perfetto trace converter, producing a valid 24,432-byte PNG and a
+ten-event JSON timeline with registered checksums. This establishes that the
+user-space visualisation code path can execute on DAS-6. It does not reproduce
+the paper's figures: the original trace bundles are absent, and fresh eBPF
+collection still requires privileges unavailable in the shared environment.
 
 ### eGPU: conceptually relevant, empirically blocked
 

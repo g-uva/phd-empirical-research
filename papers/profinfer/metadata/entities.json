@@ -36,7 +36,8 @@
     { "id": "experiment:profinfer-exp-0011", "name": "exp-0011", "metadata_path": "../artifact/experiments/exp-0011/metadata.json" },
     { "id": "experiment:profinfer-exp-0012", "name": "exp-0012", "metadata_path": "../artifact/experiments/exp-0012/metadata.json" },
     { "id": "experiment:profinfer-exp-0013", "name": "exp-0013", "metadata_path": "../artifact/experiments/exp-0013/metadata.json" },
-    { "id": "experiment:profinfer-exp-0014", "name": "exp-0014", "metadata_path": "../artifact/experiments/exp-0014/metadata.json" }
+    { "id": "experiment:profinfer-exp-0014", "name": "exp-0014", "metadata_path": "../artifact/experiments/exp-0014/metadata.json" },
+    { "id": "experiment:profinfer-exp-0015", "name": "exp-0015", "metadata_path": "../artifact/experiments/exp-0015/metadata.json" }
   ],
   "venues": [
     { "id": "venue:mlsys", "name": "MLSys", "type": "conference", "url": null }

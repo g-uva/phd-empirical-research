@@ -1,0 +1,20 @@
+{
+  "ops": {
+    "start_node_id": 0,
+    "end_node_id": 3,
+    "ops_file": "jsons/ggml_ops_new.json",
+    "trace_file": "../experiments/exp-0015/fixtures/dag.csv",
+    "target_iter": 4,
+    "figsize": [12, 4],
+    "cmap": "viridis",
+    "output_dir": "/var/scratch/gferreir/phd/profinfer-viz-exp-0015",
+    "model_name": "synthetic-four-op",
+    "with_data_tensor": true,
+    "with_order": true,
+    "is_prefill": false,
+    "metric": "runtime_ms",
+    "metric_name": "Synthetic runtime (ms)",
+    "fig_format": ".png",
+    "with_edge_attr": true
+  }
+}

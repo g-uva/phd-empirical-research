@@ -96,6 +96,29 @@ cd "$CATALOG_ROOT/papers/profinfer/artifact/Linux"
 
 The helper derives `CATALOG_ROOT` from its own location, updates the selected model in `jsons/config.json`, and executes each trace with system Python and `sudo`.
 
+### Unprivileged visualisation smoke test
+
+The ProfDAG-style graph renderer and Perfetto trace converter can be tested
+without BCC, root access, a model or a GPU. Experiment `exp-0015` uses an
+explicitly synthetic four-operator fixture and must therefore be interpreted
+as a renderer test rather than a reproduction of the paper's figures:
+
+```bash
+cd "$CATALOG_ROOT"
+srun -p defq -t 00:05:00 --mem=4G --cpus-per-task=2 \
+  papers/profinfer/artifact/experiments/exp-0015/run_visualisation.sh
+```
+
+The default DAS-6 runner expects its Python dependencies under
+`/var/scratch/gferreir/phd/profinfer-viz-libs`. Override
+`PROFINFER_PYTHON` and `PROFINFER_VIZ_LIBS` for another environment. A valid
+run produces a DAG PNG, a Perfetto-compatible JSON trace and `run.json` under
+`/var/scratch/gferreir/phd/profinfer-viz-exp-0015`.
+
+Job 39487 passed this test. Fresh eBPF collection and paper-figure reproduction
+remain pending because the historical trace bundles are absent and DAS-6 does
+not grant the required tracing privileges.
+
 ## 5. Capture the environment for every new reproduction
 
 Before running a missing platform, save enough information to identify the

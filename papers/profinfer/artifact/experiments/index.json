@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2.0",
   "artifact": "artifact:profinfer",
-  "next_experiment_number": 15,
+  "next_experiment_number": 16,
   "experiments": [
     {
       "id": "exp-0001",
@@ -114,6 +114,14 @@
       "status": "working",
       "source_run": "Linux/experiments/2026-06-25-14-37-49_trace_gemma2-2B",
       "content_hash": "4d9a556d80e312aff1712dd73a263697af938d735d4975a3d180a3f96ba740d7"
+    },
+    {
+      "id": "exp-0015",
+      "uid": "496abe7e",
+      "path": "exp-0015/metadata.json",
+      "status": "validated",
+      "source_run": "synthetic ProfInfer visualisation fixture on DAS-6",
+      "content_hash": "aa99b6485f22154a3cac78d37f95e8d13a29f6e192dc7a11cf69d118d3b562db"
     }
   ]
 }

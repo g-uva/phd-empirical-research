@@ -24,10 +24,10 @@
       "id": "claim:profinfer-02", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "functionality",
       "claim": "ProfDAG, ProfTime and ProfStat visualise model graphs, Perfetto timelines and operator, token and expert statistics.",
       "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 6-7, Sections 4.4-4.6 and Figures 3-5"}],
-      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite",
-      "evidence": ["papers/profinfer/artifact/Linux/scripts/draw_dag.py", "papers/profinfer/artifact/Linux/scripts/gen_trace_events.py"],
-      "boundary": "The rendering source exists, but the registered historical trace bundles are absent from DAS-6; source inspection alone is not visual reproduction.",
-      "next_action": "Validate the renderer with an explicitly synthetic fixture, then repeat with recovered or newly collected paper-compatible traces."
+      "reproduction_status": "partially-reproduced", "decision": "pending-prerequisite",
+      "evidence": ["papers/profinfer/artifact/Linux/scripts/draw_dag.py", "papers/profinfer/artifact/Linux/scripts/gen_trace_events.py", "papers/profinfer/artifact/experiments/exp-0015/run.json"],
+      "boundary": "The DAG and Perfetto rendering paths passed with synthetic data, but the registered historical trace bundles are absent from DAS-6 and the paper's actual views were not reproduced.",
+      "next_action": "Repeat the validated renderer workflow with recovered or newly collected paper-compatible traces."
     },
     {
       "id": "claim:profinfer-03", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "overhead",
