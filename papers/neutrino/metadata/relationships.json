@@ -15,6 +15,42 @@
     {"source": "experiment:neutrino-exp-0007", "predicate": "uses-software", "target": "software:cuda", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}},
     {"source": "experiment:neutrino-exp-0007", "predicate": "uses-software", "target": "software:pytorch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}},
     {"source": "experiment:neutrino-exp-0007", "predicate": "uses-software", "target": "software:triton", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}},
-    {"source": "experiment:neutrino-exp-0007", "predicate": "produces-dataset", "target": "dataset:neutrino-dynamic-trace", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"}}
+
+    {"source": "experiment:neutrino-exp-0008", "predicate": "derived-from", "target": "experiment:neutrino-exp-0007", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0008/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0008", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-sbatch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0008/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0008", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-submit", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0008/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0008", "predicate": "produces-result", "target": "result:neutrino-exp-0008-slurm-39463", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0008/run.json"}},
+
+    {"source": "experiment:neutrino-exp-0009", "predicate": "derived-from", "target": "experiment:neutrino-exp-0007", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0009/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0009", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-workload", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0009/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0009", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-runner", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0009/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0009", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-sbatch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0009/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0009", "predicate": "produces-result", "target": "result:neutrino-exp-0009-slurm-39464", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0009/run.json"}},
+
+    {"source": "experiment:neutrino-exp-0010", "predicate": "derived-from", "target": "experiment:neutrino-exp-0007", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0010/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0010", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-workload", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0010/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0010", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-runner", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0010/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0010", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-sbatch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0010/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0010", "predicate": "produces-result", "target": "result:neutrino-exp-0010-slurm-39470", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0010/run.json"}},
+
+    {"source": "experiment:neutrino-exp-0011", "predicate": "derived-from", "target": "experiment:neutrino-exp-0007", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0011/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0011", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-workload", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0011/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0011", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-runner", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0011/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0011", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-sbatch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0011/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0011", "predicate": "produces-result", "target": "result:neutrino-exp-0011-slurm-39473", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0011/run.json"}},
+
+    {"source": "experiment:neutrino-exp-0012", "predicate": "derived-from", "target": "experiment:neutrino-exp-0007", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0012/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0012", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-workload", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0012/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0012", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-runner", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0012/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0012", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-sbatch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0012/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0012", "predicate": "produces-result", "target": "result:neutrino-exp-0012-slurm-39474", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0012/run.json"}},
+
+    {"source": "experiment:neutrino-exp-0013", "predicate": "derived-from", "target": "experiment:neutrino-exp-0007", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0013/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0013", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-workload", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0013/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0013", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-runner", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0013/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0013", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-sbatch", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0013/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0013", "predicate": "uses-configuration", "target": "configuration:neutrino-exp-0007-submit", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0013/metadata.json"}},
+    {"source": "experiment:neutrino-exp-0013", "predicate": "produces-dataset", "target": "dataset:neutrino-dynamic-trace", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0013/run.json"}},
+    {"source": "experiment:neutrino-exp-0013", "predicate": "produces-result", "target": "result:neutrino-exp-0013-slurm-39475", "evidence": {"source_file": "papers/neutrino/artifact/experiments/exp-0013/run.json"}}
   ]
 }
