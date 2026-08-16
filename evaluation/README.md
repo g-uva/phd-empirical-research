@@ -26,6 +26,11 @@ phase is a result when its evidence and boundary are explicit.
   gates without removing paper-only studies from the literature map.
 - [`capability-matrix.json`](capability-matrix.json) separates execution-layer
   coverage, observation targets, probe mechanisms and semantic attribution.
+- [`claim-evidence-matrix.json`](claim-evidence-matrix.json) maps every
+  material paper claim to its source, reproduction status, evidence boundary
+  and next-phase decision.
+- [`claim-scope.md`](claim-scope.md) defines which claims proceed, remain
+  pending, are deferred for environmental reasons or remain paper-only.
 - [`profiles/`](profiles/) contains one P1–P3 status profile per artefact and
   preliminary Q1–Q18 pilots for XProf and Neutrino.
 - [`exploratory-summary.md`](exploratory-summary.md) provides a concise,

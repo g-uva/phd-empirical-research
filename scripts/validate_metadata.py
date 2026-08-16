@@ -175,6 +175,7 @@ def main() -> int:
         "protocol": evaluation.get("protocol"),
         "selection_log": evaluation.get("selection_log"),
         "capability_matrix": evaluation.get("capability_matrix"),
+        "claim_evidence_matrix": evaluation.get("claim_evidence_matrix"),
     }
     for label, relpath in evaluation_paths.items():
         if not relpath:
@@ -532,6 +533,49 @@ def main() -> int:
             f"capability record {record.get('artifact')}",
             errors,
         )
+
+    claim_matrix = evaluation_documents.get("claim_evidence_matrix", {})
+    claims = claim_matrix.get("claims", [])
+    claim_ids = [claim.get("id") for claim in claims]
+    for value, count in Counter(claim_ids).items():
+        if count > 1:
+            errors.append(f"duplicate claim ID: {value}")
+    claim_papers = {claim.get("paper") for claim in claims}
+    if claim_papers != paper_ids:
+        errors.append(
+            "claim evidence matrix must cover every catalogue paper; "
+            f"missing={sorted(paper_ids - claim_papers)}, "
+            f"extra={sorted(claim_papers - paper_ids)}"
+        )
+    for claim in claims:
+        claim_id = claim.get("id")
+        paper_id = claim.get("paper")
+        artifact_id = claim.get("artifact")
+        if not ID_RE.fullmatch(str(claim_id)):
+            errors.append(f"invalid claim ID: {claim_id}")
+        if paper_id not in paper_ids:
+            errors.append(f"{claim_id} references unknown paper: {paper_id}")
+        if artifact_id not in artifact_ids:
+            errors.append(f"{claim_id} references unknown artifact: {artifact_id}")
+        for source in claim.get("source_evidence", []):
+            check_evidence_paths(
+                [source.get("path", "")],
+                f"{claim_id}.source_evidence",
+                errors,
+            )
+        check_evidence_paths(
+            claim.get("evidence", []), f"{claim_id}.evidence", errors
+        )
+        status = claim.get("reproduction_status")
+        decision = claim.get("decision")
+        if status == "reproduced" and not claim.get("evidence"):
+            errors.append(f"{claim_id} is reproduced but has no execution evidence")
+        if status == "paper-only" and decision not in {
+            "retain-paper-only", "excluded-implementation-arm"
+        }:
+            errors.append(f"{claim_id} paper-only status has an inconsistent decision")
+        if decision == "excluded-implementation-arm" and status != "paper-only":
+            errors.append(f"{claim_id} exclusion must remain paper-only")
 
     protocol = evaluation_documents.get("protocol", {})
     for collection, expected in (

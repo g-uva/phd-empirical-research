@@ -1,0 +1,253 @@
+{
+  "$schema": "../schemas/claim-evidence-matrix.schema.json",
+  "schema_version": "0.1.0",
+  "scope": {
+    "definition": "The matrix covers every material contribution, functionality and empirical claim used to motivate or evaluate the five included studies. Closely coupled numerical results from one figure or table are grouped as one claim family.",
+    "exclusions": [
+      "Background statements and claims attributed only to cited prior work.",
+      "Future-work proposals and speculative applications that the paper does not evaluate.",
+      "Repeated restatements of a claim already represented by a contribution or result entry."
+    ],
+    "decision_rule": "A claim is reproduced only when repository-registered execution evidence tests the same mechanism, workload class and result family. Installation, source inspection, synthetic fixtures and reduced workloads can establish only partial reproduction."
+  },
+  "claims": [
+    {
+      "id": "claim:profinfer-01", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "contribution",
+      "claim": "ProfInfer provides fine-grained, non-intrusive and lightweight eBPF profiling for mobile and edge inference without source modification.",
+      "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 1-2, abstract and contributions"}],
+      "reproduction_status": "partially-reproduced", "decision": "pending-prerequisite",
+      "evidence": ["papers/profinfer/artifact/REPRODUCING.md", "papers/profinfer/metadata/provenance.json"],
+      "boundary": "Historical Linux CPU traces support a subset, but the execution revision, complete environment and fresh privileged trace collection are unavailable.",
+      "next_action": "Recover a complete historical run or collect a new Linux CPU trace in an authorised privileged environment."
+    },
+    {
+      "id": "claim:profinfer-02", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "functionality",
+      "claim": "ProfDAG, ProfTime and ProfStat visualise model graphs, Perfetto timelines and operator, token and expert statistics.",
+      "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 6-7, Sections 4.4-4.6 and Figures 3-5"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite",
+      "evidence": ["papers/profinfer/artifact/Linux/scripts/draw_dag.py", "papers/profinfer/artifact/Linux/scripts/gen_trace_events.py"],
+      "boundary": "The rendering source exists, but the registered historical trace bundles are absent from DAS-6; source inspection alone is not visual reproduction.",
+      "next_action": "Validate the renderer with an explicitly synthetic fixture, then repeat with recovered or newly collected paper-compatible traces."
+    },
+    {
+      "id": "claim:profinfer-03", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "overhead",
+      "claim": "Tracing overhead remains below five per cent, including approximately 1.19-1.46 per cent with libbpf and 1.63-3.67 per cent with BCC for the reported workloads.",
+      "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 7-8, Section 5.2"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "No paired baseline/instrumented runs matching the reported devices, models and backends are registered.",
+      "next_action": "Run P7 paired observer-effect measurements after fresh trace collection is available."
+    },
+    {
+      "id": "claim:profinfer-04", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "accuracy",
+      "claim": "ProfInfer has high timing fidelity, with microsecond-scale differences from instrumented ground truth and low reported event loss.",
+      "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF p. 8, Section 5.3"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "No ground-truth comparison or loss measurement has been executed in the repository.",
+      "next_action": "Implement P4 event-identity, timing and loss controls."
+    },
+    {
+      "id": "claim:profinfer-05", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "case-study",
+      "claim": "The profiler reveals backend divergence, interference, KV-cache effects, operator complexity, CPU/GPU differences and MoE expert behaviour.",
+      "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 8-11, Figures 6-13"}],
+      "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment", "evidence": [],
+      "boundary": "The corresponding raw traces, model files and several mobile/accelerator platforms are not available in the current environment.",
+      "next_action": "Recover the paper trace corpus and prioritise the Linux CPU-compatible case studies before platform-specific cases."
+    },
+    {
+      "id": "claim:profinfer-06", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "portability",
+      "claim": "ProfInfer supports Linux CPU, OpenHarmony, ARM PMU and accelerator-related profiling paths across mobile and edge platforms.",
+      "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 3-7, design and implementation"}],
+      "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment", "evidence": ["papers/profinfer/artifact/REPRODUCING.md"],
+      "boundary": "Only historical Linux CPU evidence is registered; the required OpenHarmony, RKNN, Mali/OpenCL and ARM PMU environments are unavailable.",
+      "next_action": "Retain as a compatibility claim for P9 rather than treating it as complete."
+    },
+
+    {
+      "id": "claim:xprof-01", "paper": "paper:xprof", "artifact": "artifact:xprof", "category": "functionality",
+      "claim": "XProf can process profiles and populate its Overview, Trace Viewer and supplementary analysis views in a web interface.",
+      "source_evidence": [{"path": "papers/xprof/paper/2026-xprof-mlsys.pdf", "locator": "PDF pp. 17-19, Artifact Appendix A.1 and A.5-A.6"}],
+      "reproduction_status": "reproduced", "decision": "eligible-next-phase",
+      "evidence": ["papers/xprof/artifact/REPRODUCING.md", "evaluation/profiles/xprof.json"],
+      "boundary": "Validated with preserved demonstration profiles and the stable package; this does not establish fresh capture or source-build reproducibility.",
+      "next_action": "Use the validated UI path in P4/P5 while separately testing fresh capture."
+    },
+    {
+      "id": "claim:xprof-02", "paper": "paper:xprof", "artifact": "artifact:xprof", "category": "contribution",
+      "claim": "XProf provides a unified full-stack host/device view that links model-level operations to compiler, runtime and hardware evidence.",
+      "source_evidence": [{"path": "papers/xprof/paper/2026-xprof-mlsys.pdf", "locator": "PDF pp. 1-2, contributions"}],
+      "reproduction_status": "partially-reproduced", "decision": "eligible-next-phase",
+      "evidence": ["evaluation/capability-matrix.json", "evaluation/profiles/xprof.json"],
+      "boundary": "The demo exposes processed cross-layer views, but a controlled request-to-device correlation test has not been performed.",
+      "next_action": "Test event identity and cross-layer correlation in P4."
+    },
+    {
+      "id": "claim:xprof-03", "paper": "paper:xprof", "artifact": "artifact:xprof", "category": "overhead",
+      "claim": "XProf collection overhead is below 0.3 per cent on the reported TPU workloads and reaches approximately 2.3 per cent for the reported H100 workload.",
+      "source_evidence": [{"path": "papers/xprof/paper/2026-xprof-mlsys.pdf", "locator": "PDF pp. 8-9, Figures 4-5"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "No paired baseline/profile collection runs on the reported TPU or H100 workloads are registered.",
+      "next_action": "Measure observer effect in P7 on an accessible fixed workload and label hardware differences."
+    },
+    {
+      "id": "claim:xprof-04", "paper": "paper:xprof", "artifact": "artifact:xprof", "category": "scalability",
+      "claim": "Overview and Trace Viewer processing remains interactive for profile sessions ranging from 100 MB to 1 GB.",
+      "source_evidence": [{"path": "papers/xprof/paper/2026-xprof-mlsys.pdf", "locator": "PDF p. 9, Tables 2-3"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "Current smoke profiles are small and do not test the paper's size series or latency statistics.",
+      "next_action": "Construct the fixed 100 MB-1 GB corpus and repeat the processing-time measurements."
+    },
+    {
+      "id": "claim:xprof-05", "paper": "paper:xprof", "artifact": "artifact:xprof", "category": "scalability",
+      "claim": "The distributed architecture monitors thousands of accelerator chips with minimal workload overhead.",
+      "source_evidence": [{"path": "papers/xprof/paper/2026-xprof-mlsys.pdf", "locator": "PDF pp. 1-2, abstract and contributions"}],
+      "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment", "evidence": [],
+      "boundary": "DAS-6 cannot provide the reported fleet scale or Google-internal TPU infrastructure.",
+      "next_action": "Retain as paper-reported evidence and evaluate only bounded scaling that the available cluster supports."
+    },
+    {
+      "id": "claim:xprof-06", "paper": "paper:xprof", "artifact": "artifact:xprof", "category": "portability",
+      "claim": "The PJRT Profiler C API supports pluggable accelerator-vendor integration and a device-agnostic profiling ecosystem.",
+      "source_evidence": [{"path": "papers/xprof/paper/2026-xprof-mlsys.pdf", "locator": "PDF p. 8, Figure 3 and Section 5"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "Package execution does not test implementation of a third-party profiler plugin.",
+      "next_action": "Treat vendor integration as a P9 compatibility test if a feasible plugin target is selected."
+    },
+
+    {
+      "id": "claim:neutrino-01", "paper": "paper:neutrino", "artifact": "artifact:neutrino", "category": "contribution",
+      "claim": "Neutrino dynamically injects assembly probes into GPU kernels and returns fine-grained runtime results through callbacks.",
+      "source_evidence": [{"path": "papers/neutrino/paper/2025-neutrino-osdi.pdf", "locator": "PDF pp. 2-3, contributions and design overview"}],
+      "reproduction_status": "partially-reproduced", "decision": "eligible-next-phase",
+      "evidence": ["papers/neutrino/artifact/experiments/exp-0013/metadata.json", "evaluation/profiles/neutrino.json"],
+      "boundary": "Injection and callbacks passed for a reduced zero-kernel workload on RTX A6000, not for the complete A100 evaluation suite.",
+      "next_action": "Use the validated reduced path for P4 validity controls."
+    },
+    {
+      "id": "claim:neutrino-02", "paper": "paper:neutrino", "artifact": "artifact:neutrino", "category": "functionality",
+      "claim": "The block-scheduling probe exposes GPU block running and scheduling cycles.",
+      "source_evidence": [{"path": "papers/neutrino/paper/2025-neutrino-osdi.pdf", "locator": "PDF pp. 10-11, Figure 10 and evaluation"}],
+      "reproduction_status": "reproduced", "decision": "eligible-next-phase",
+      "evidence": ["papers/neutrino/artifact/REPRODUCING.md", "papers/neutrino/artifact/experiments/exp-0013/metadata.json"],
+      "boundary": "Static supplied-trace analysis and reduced dynamic output were reproduced; paper-identical A100 distributions were not.",
+      "next_action": "Verify event identity and ordering against a controlled kernel in P4."
+    },
+    {
+      "id": "claim:neutrino-03", "paper": "paper:neutrino", "artifact": "artifact:neutrino", "category": "overhead",
+      "claim": "Lightweight probes average approximately 1.04x kernel slowdown and 3.78 additional physical registers, while DMAT is substantially heavier.",
+      "source_evidence": [{"path": "papers/neutrino/paper/2025-neutrino-osdi.pdf", "locator": "PDF p. 12, Table 3 and Section 6.2"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "The repository has no paired kernel suite or assembler-register analysis matching Table 3.",
+      "next_action": "Reproduce the artifact's kernel_overhead evaluation before making an overhead claim."
+    },
+    {
+      "id": "claim:neutrino-04", "paper": "paper:neutrino", "artifact": "artifact:neutrino", "category": "scalability",
+      "claim": "Probe memory grows more slowly than model size and remains practical for the reported end-to-end model profiles.",
+      "source_evidence": [{"path": "papers/neutrino/paper/2025-neutrino-osdi.pdf", "locator": "PDF pp. 12-13, Figure 12"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "The max_mem evaluation across ResNet, Stable Diffusion, Mamba and Llama variants has not been run.",
+      "next_action": "Run the static max_mem notebook first; dynamic collection remains hardware-sensitive."
+    },
+    {
+      "id": "claim:neutrino-05", "paper": "paper:neutrino", "artifact": "artifact:neutrino", "category": "overhead",
+      "claim": "Neutrino reduces profiler-exposed latency compared with Nsight Compute for overlapping metrics.",
+      "source_evidence": [{"path": "papers/neutrino/paper/2025-neutrino-osdi.pdf", "locator": "PDF pp. 12-13, Figure 13"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "The exposed_latency evaluation and Nsight comparison are absent from registered runs.",
+      "next_action": "Run the supplied static analysis, then assess whether an A6000 comparison is methodologically valid."
+    },
+    {
+      "id": "claim:neutrino-06", "paper": "paper:neutrino", "artifact": "artifact:neutrino", "category": "case-study",
+      "claim": "DMAT and scheduling probes reveal shared-block tailing and an implicit FIFO-like prioritisation effect in FlashAttention and GEMM.",
+      "source_evidence": [{"path": "papers/neutrino/paper/2025-neutrino-osdi.pdf", "locator": "PDF pp. 13-14, Figures 11 and 14 and Table 4"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "The registered reduced smoke test does not reproduce the supplied DMAT or warp-scheduling analyses.",
+      "next_action": "Execute the static dmat and warp_sched artifact sections before considering dynamic repetition."
+    },
+    {
+      "id": "claim:neutrino-07", "paper": "paper:neutrino", "artifact": "artifact:neutrino", "category": "artifact-reproducibility",
+      "claim": "The released traces and analysis code can reproduce all major paper results represented by the six artifact evaluations.",
+      "source_evidence": [{"path": "papers/neutrino/paper/2025-neutrino-osdi.pdf", "locator": "PDF p. 21, Artifact Appendix A.1-A.3"}],
+      "reproduction_status": "partially-reproduced", "decision": "pending-prerequisite",
+      "evidence": ["papers/neutrino/artifact/REPRODUCING.md", "evaluation/profiles/neutrino.json"],
+      "boundary": "Only block_sched and a reduced dynamic injection path have been validated; dmat, kernel_overhead, max_mem, exposed_latency and warp_sched remain outstanding.",
+      "next_action": "Complete the five remaining static artifact sections before describing the artifact as fully reproduced."
+    },
+
+    {
+      "id": "claim:egpu-01", "paper": "paper:egpu", "artifact": "artifact:egpu", "category": "contribution",
+      "claim": "eGPU dynamically translates eBPF bytecode to PTX and injects it into GPU kernels at runtime.",
+      "source_evidence": [{"path": "papers/egpu/paper/2025-egpu-hcds.pdf", "locator": "PDF pp. 1-2, abstract and contributions"}],
+      "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment",
+      "evidence": ["papers/egpu/artifact/REPRODUCING.md", "evaluation/profiles/egpu.json"],
+      "boundary": "Source inspection is complete, but runtime build, attachment and injection have not passed on DAS-6.",
+      "next_action": "Revisit only after documenting whether bpftime's user-space mode removes every privileged operation required by this exact artifact."
+    },
+    {
+      "id": "claim:egpu-02", "paper": "paper:egpu", "artifact": "artifact:egpu", "category": "overhead",
+      "claim": "Runtime PTX instrumentation has low overhead relative to the uninstrumented GPU microbenchmark.",
+      "source_evidence": [{"path": "papers/egpu/paper/2025-egpu-hcds.pdf", "locator": "PDF pp. 5-6, Section 7 and Figure 2"}],
+      "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment", "evidence": [],
+      "boundary": "No valid instrumented execution has been produced; fixed plotting values are not execution evidence.",
+      "next_action": "Measure paired baseline/instrumented runs only after runtime injection succeeds."
+    },
+    {
+      "id": "claim:egpu-03", "paper": "paper:egpu", "artifact": "artifact:egpu", "category": "functionality",
+      "claim": "The microbenchmark provides high-resolution GPU memory-access telemetry without interrupting active kernels.",
+      "source_evidence": [{"path": "papers/egpu/paper/2025-egpu-hcds.pdf", "locator": "PDF pp. 1-2 and 5-6"}],
+      "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment", "evidence": [],
+      "boundary": "The current environment has not produced telemetry from an attached eGPU program.",
+      "next_action": "Retain as a P3/P4 target after the privilege and runtime prerequisites are resolved."
+    },
+    {
+      "id": "claim:egpu-04", "paper": "paper:egpu", "artifact": "artifact:egpu", "category": "portability",
+      "claim": "eGPU integrates dynamically with existing eBPF ecosystems through user-space uprobes and shared-memory maps.",
+      "source_evidence": [{"path": "papers/egpu/paper/2025-egpu-hcds.pdf", "locator": "PDF pp. 1-4, architecture"}],
+      "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment", "evidence": ["papers/egpu/artifact/REPRODUCING.md"],
+      "boundary": "The repository has not demonstrated an end-to-end toolchain integration on the cluster.",
+      "next_action": "Separate user-space compilation feasibility from runtime attachment privileges in a future environment audit."
+    },
+
+    {
+      "id": "claim:einfer-01", "paper": "paper:einfer", "artifact": "artifact:einfer", "category": "contribution",
+      "claim": "eInfer transparently correlates per-request events across CPUs, GPUs, interconnects, processes and distributed nodes.",
+      "source_evidence": [{"path": "papers/einfer/paper/2025-einfer.pdf", "locator": "PDF pp. 4-5, Sections 3.1-3.3"}],
+      "reproduction_status": "paper-only", "decision": "excluded-implementation-arm", "evidence": ["papers/einfer/artifact/REPRODUCING.md", "evaluation/profiles/einfer.json"],
+      "boundary": "No official public implementation has been verified.", "next_action": "Review availability at the recorded date; do not enter the implementation arm without a source release."
+    },
+    {
+      "id": "claim:einfer-02", "paper": "paper:einfer", "artifact": "artifact:einfer", "category": "accuracy",
+      "claim": "eInfer memory-copy and multi-hook measurements closely match CUPTI.",
+      "source_evidence": [{"path": "papers/einfer/paper/2025-einfer.pdf", "locator": "PDF pp. 5-6, Figures 4-5"}],
+      "reproduction_status": "paper-only", "decision": "excluded-implementation-arm", "evidence": [],
+      "boundary": "The reported A6000 experiment cannot be independently executed without the implementation.", "next_action": "Retain the reported result as literature evidence only."
+    },
+    {
+      "id": "claim:einfer-03", "paper": "paper:einfer", "artifact": "artifact:einfer", "category": "overhead",
+      "claim": "eInfer maintains minimal tracing overhead and performance near the uninstrumented baseline.",
+      "source_evidence": [{"path": "papers/einfer/paper/2025-einfer.pdf", "locator": "PDF pp. 5-6, Figures 4-5"}],
+      "reproduction_status": "paper-only", "decision": "excluded-implementation-arm", "evidence": [],
+      "boundary": "No executable artifact or raw measurement corpus is available.", "next_action": "Do not use this value as reproduced evidence."
+    },
+    {
+      "id": "claim:einfer-04", "paper": "paper:einfer", "artifact": "artifact:einfer", "category": "scalability",
+      "claim": "Adaptive hierarchical telemetry maintains real-time visibility while controlling data volume and overhead across distributed environments.",
+      "source_evidence": [{"path": "papers/einfer/paper/2025-einfer.pdf", "locator": "PDF p. 5, Section 3.3"}],
+      "reproduction_status": "paper-only", "decision": "excluded-implementation-arm", "evidence": [],
+      "boundary": "The paper states that the system remains under development and does not provide a released distributed implementation.", "next_action": "Treat as a design claim, not an empirically reproduced scalability result."
+    },
+    {
+      "id": "claim:einfer-05", "paper": "paper:einfer", "artifact": "artifact:einfer", "category": "functionality",
+      "claim": "eInfer decomposes LLM inference latency across host networking, CPU-GPU transfer, kernel execution and other components.",
+      "source_evidence": [{"path": "papers/einfer/paper/2025-einfer.pdf", "locator": "PDF p. 6, Figure 6"}],
+      "reproduction_status": "paper-only", "decision": "excluded-implementation-arm", "evidence": [],
+      "boundary": "The published breakdown is preliminary and the implementation is unavailable.", "next_action": "Retain for architectural comparison only."
+    },
+    {
+      "id": "claim:einfer-06", "paper": "paper:einfer", "artifact": "artifact:einfer", "category": "portability",
+      "claim": "Cooperative Kernel Proxies provide a common event interface for GPUs and other accelerator types without vendor-specific changes to the core tracing infrastructure.",
+      "source_evidence": [{"path": "papers/einfer/paper/2025-einfer.pdf", "locator": "PDF p. 5, Section 3.2"}],
+      "reproduction_status": "paper-only", "decision": "excluded-implementation-arm", "evidence": [],
+      "boundary": "No implementation or heterogeneous-platform evaluation is available.", "next_action": "Retain as an unverified design claim."
+    }
+  ]
+}

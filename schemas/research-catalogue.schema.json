@@ -27,12 +27,13 @@
     },
     "evaluation": {
       "type": "object",
-      "required": ["protocol", "selection_log", "capability_matrix", "profiles"],
+      "required": ["protocol", "selection_log", "capability_matrix", "claim_evidence_matrix", "profiles"],
       "additionalProperties": false,
       "properties": {
         "protocol": { "$ref": "#/$defs/relativePath" },
         "selection_log": { "$ref": "#/$defs/relativePath" },
         "capability_matrix": { "$ref": "#/$defs/relativePath" },
+        "claim_evidence_matrix": { "$ref": "#/$defs/relativePath" },
         "profiles": {
           "type": "array",
           "minItems": 1,

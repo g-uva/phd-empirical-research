@@ -1,6 +1,6 @@
 {
   "$schema": "./schemas/research-catalogue.schema.json",
-  "catalogue_version": "0.4.0",
+  "catalogue_version": "0.5.0",
   "project": {
     "id": "project:phd-research",
     "title": "PhD Research Papers and Reproducibility Artifacts"
@@ -53,6 +53,7 @@
     "protocol": "evaluation/protocol.json",
     "selection_log": "evaluation/selection-log.json",
     "capability_matrix": "evaluation/capability-matrix.json",
+    "claim_evidence_matrix": "evaluation/claim-evidence-matrix.json",
     "profiles": [
       {
         "id": "evaluation:profinfer-exploratory",

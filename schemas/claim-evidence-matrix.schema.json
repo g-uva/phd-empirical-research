@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim-evidence-matrix.schema.json",
+  "title": "Paper claim-to-evidence matrix",
+  "type": "object",
+  "required": ["$schema", "schema_version", "scope", "claims"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "scope": {
+      "type": "object",
+      "required": ["definition", "exclusions", "decision_rule"],
+      "additionalProperties": false,
+      "properties": {
+        "definition": { "type": "string", "minLength": 1 },
+        "exclusions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "decision_rule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "paper", "artifact", "category", "claim", "source_evidence", "reproduction_status", "decision", "evidence", "boundary", "next_action"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "paper": { "$ref": "#/$defs/id" },
+          "artifact": { "$ref": "#/$defs/id" },
+          "category": { "enum": ["contribution", "functionality", "accuracy", "overhead", "scalability", "portability", "case-study", "artifact-reproducibility"] },
+          "claim": { "type": "string", "minLength": 1 },
+          "source_evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["path", "locator"],
+              "additionalProperties": false,
+              "properties": {
+                "path": { "$ref": "#/$defs/path" },
+                "locator": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "reproduction_status": { "enum": ["reproduced", "partially-reproduced", "not-reproduced", "not-reproducible-currently", "paper-only"] },
+          "decision": { "enum": ["eligible-next-phase", "pending-prerequisite", "deferred-environment", "excluded-implementation-arm", "retain-paper-only"] },
+          "evidence": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+          "boundary": { "type": "string", "minLength": 1 },
+          "next_action": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9.-]*$" },
+    "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" }
+  }
+}
