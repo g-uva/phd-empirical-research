@@ -12,7 +12,8 @@ paper “Neutrino: Fine-grained GPU Kernel Profiling via Programmable Probing.�
 - Preserved upstream snapshots: [`original/README.md`](original/README.md)
 
 The source and official artifact-evaluation materials are present. The
-CPU-only block-scheduling analysis has been validated as `exp-0001`; new GPU
-trace collection and the remaining paper-result families are not reproduced.
-Draft `exp-0007` implements a Triton GPU workload and DAS-6 SLURM wrapper for
-the first dynamic probe-injection test; it awaits execution on a compute node.
+CPU-only block-scheduling analysis is validated as `exp-0001`. `exp-0007`
+defines a Triton GPU workload and DAS-6 Slurm workflow; immutable executions
+`exp-0008`–`exp-0013` preserve the failure and validation sequence, and the
+final RTX A6000/CUDA 12.6 target probe passed. The remaining paper-result
+families and paper-identical A100 evaluation are not reproduced.

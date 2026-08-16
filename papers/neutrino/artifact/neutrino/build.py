@@ -35,7 +35,21 @@ elif check_command("nvidia-smi"):
     NEUTRINO_DRIVER_HEADER_NAME = "cuda.h"
     NEUTRINO_IMPL_SRC = "cuda.c"
     NEUTRINO_HOOK_DRIVER_LIB_NAME = "libcuda.so.1"
+    cuda_roots = [
+        value for value in (
+            os.getenv("CUDA_HOME"),
+            os.getenv("CUDA_PATH"),
+            os.getenv("CUDA_ROOT"),
+            os.getenv("CUDA_INSTALL_PATH"),
+        )
+        if value
+    ]
     NEUTRINO_DRIVER_HEADER_SEARCH_PATH = [
+        os.path.join(root, "targets", f"{os.uname().machine}-linux", "include")
+        for root in cuda_roots
+    ] + [
+        os.path.join(root, "include") for root in cuda_roots
+    ] + [
         "/usr/local/cuda/targets/x86_64-linux/include/", # for x86
         "/usr/local/cuda/targets/aarch64-linux/include/", # for ARM
         # add if missed
@@ -49,15 +63,17 @@ SRC_DIR = os.path.join(CURDIR, "src")
 BUILD_DIR = os.path.join(CURDIR, "build")
 CC = "cc" # NOTE don't use nvcc or hipcc, need gcc or clang
 PY = sys.executable
+os.makedirs(BUILD_DIR, exist_ok=True)
 
-for dir_ in NEUTRINO_DRIVER_HEADER_SEARCH_PATH:
-    try:
-        if NEUTRINO_DRIVER_HEADER_NAME in os.listdir(dir_):
-          break
-    except:
-        pass
-# NOTE this will be written in config.toml
-NEUTRINO_DRIVER_HEADER_DIR = dir_
+NEUTRINO_DRIVER_HEADER_DIR = next((
+    dir_ for dir_ in NEUTRINO_DRIVER_HEADER_SEARCH_PATH
+    if os.path.isfile(os.path.join(dir_, NEUTRINO_DRIVER_HEADER_NAME))
+), None)
+if NEUTRINO_DRIVER_HEADER_DIR is None:
+    raise FileNotFoundError(
+        f"Could not locate {NEUTRINO_DRIVER_HEADER_NAME}; searched "
+        f"{NEUTRINO_DRIVER_HEADER_SEARCH_PATH}"
+    )
 
 # NOTE Locate Driver Shared Library
 # inspired by: https://github.com/triton-lang/triton/commit/58c54455ffa691be64f90f4e856501162373572c#diff-3d1f29795218f61553ab953426c15fa1e4162b224405b85529022293054da57aR25

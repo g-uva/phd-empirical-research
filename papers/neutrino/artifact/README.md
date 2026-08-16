@@ -15,8 +15,8 @@ The files are tracked directly by the catalogue's root Git repository. See
 - Official evaluation notebooks preserved: yes
 - Static block-scheduling analysis run locally: yes (`exp-0001`)
 - Remaining static evaluation families run locally: no
-- Dynamic NVIDIA GPU evaluation run locally: no
-- DAS-6 dynamic GPU wrapper implemented: yes; draft `exp-0007`, not executed
+- Reduced dynamic NVIDIA GPU smoke test run on DAS-6: yes (`exp-0013`)
+- DAS-6 dynamic GPU wrapper implemented and validated: yes (`exp-0007`)
 - Paper-identical A100 results reproduced locally: no
 - Licence resolved: no; upstream statements conflict and licence texts are absent
 

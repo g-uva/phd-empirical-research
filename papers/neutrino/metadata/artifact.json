@@ -39,7 +39,13 @@
     "experiment:neutrino-exp-0004",
     "experiment:neutrino-exp-0005",
     "experiment:neutrino-exp-0006",
-    "experiment:neutrino-exp-0007"
+    "experiment:neutrino-exp-0007",
+    "experiment:neutrino-exp-0008",
+    "experiment:neutrino-exp-0009",
+    "experiment:neutrino-exp-0010",
+    "experiment:neutrino-exp-0011",
+    "experiment:neutrino-exp-0012",
+    "experiment:neutrino-exp-0013"
   ],
   "environments": ["CPU-only static trace analysis", "NVIDIA CUDA GPU dynamic trace collection"],
   "reproducibility": {
@@ -65,10 +71,10 @@
     }
   ],
   "metadata_gaps": [
-    "Only the Section 4.5 block-scheduling static analysis has been run in this workspace.",
-    "A DAS-6 SLURM dynamic GPU smoke test is implemented as draft exp-0007 but has not been submitted.",
+    "Only the Section 4.5 block-scheduling static analysis and a reduced dynamic zero_kernel smoke test have been run; the other evaluation families remain unexecuted.",
+    "The reduced DAS-6 GPU path passed on an RTX A6000 with CUDA 12.6, but the paper-identical A100 and custom PTX-included PyTorch environment remains unvalidated.",
     "The collected trace archive lacks an author-supplied checksum; this catalogue records the SHA-256 of the retrieved archive used for exp-0001.",
     "No licence text is present; the artifact README and setup.py make conflicting Apache-2.0/CC-BY-4.0 and MIT statements.",
-    "Exact CUDA, driver, PyTorch build, CUTLASS commit, and runtime environment remain to be captured."
+    "The exact CUTLASS revision and paper collection environment remain to be captured."
   ]
 }

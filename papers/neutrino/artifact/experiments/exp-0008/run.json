@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "das6-slurm-39463",
+  "experiment": "experiment:neutrino-exp-0008",
+  "workload": {"task": "dynamic block-scheduling probe smoke test", "model": null, "inputs": "Triton zero_kernel workload", "precision": "float32", "request_pattern": "one allocation", "concurrency": 1, "stopping_conditions": "one submitted batch job"},
+  "environment": {"cluster": "DAS-6", "slurm_job_id": "39463", "partition": "defq", "gpu_constraint": "A6000", "node": null, "cuda_toolkit_requested": "12.3"},
+  "software_revisions": {"catalogue_base_git_commit": "a0e6af189d0fcee6b4ee85bd9b1e10e3afd9b44a", "catalogue_worktree": "modified; workflow files committed after execution", "neutrino_upstream": "4a82cd22f474c31ac2fecfa174d381a19bb3f469", "python": "3.11.9", "torch": "2.5.0", "triton": "3.1.0"},
+  "commands": ["experiments/exp-0007/submit_das6.sh /var/scratch/gferreir/phd/neutrino-gpu-py311-torch250-r6"],
+  "inputs": [{"type": "batch-wrapper", "path": "papers/neutrino/artifact/experiments/exp-0007/das6.sbatch"}],
+  "outputs": [{"type": "slurm-stdout", "path": "/var/scratch/gferreir/phd/neutrino-runs/slurm-39463.out", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"type": "slurm-stderr", "path": "/var/scratch/gferreir/phd/neutrino-runs/slurm-39463.err", "sha256": "1bd60eef05d37f1183d00186186db0f93487da9751237617961a11aa045d8858"}],
+  "timing": {"started_at": "2026-08-16T14:32:49+02:00", "ended_at": "2026-08-16T14:32:49+02:00", "clock_domains": ["scratch filesystem mtime"]},
+  "observer_configuration": {"probe": "block_sched", "kernel_filter": "zero_kernel", "gpu_allocation_reached": false},
+  "validation": {"criterion": "batch wrapper reaches run_gpu.sh", "passed": false, "finding": "The copied batch script resolved the experiment path from the Slurm spool directory."},
+  "status": "failed"
+}

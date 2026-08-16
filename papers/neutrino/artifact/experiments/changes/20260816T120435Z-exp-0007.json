@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-08-16T12:04:35Z",
+  "reason": "Correct the DAS-6 GPU environment lock and resource defaults.",
+  "base_git_commit": "a0e6af189d0fcee6b4ee85bd9b1e10e3afd9b44a",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0007",
+      "uid": "0fae3d41",
+      "previous_content_hash": "ba0f0d66ed9e7e2d9b456496b8fcf6ddbcc53c0e3a168ad747052714a3796008",
+      "content_hash": "e7313ce480ef32bd8a671bdaa46f4f27c1cf2bb1529cbc761344b97e178328d8",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/neutrino/artifact/REPRODUCING.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/das6.sbatch",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/metadata.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/preparation-notes.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/prepare_gpu_env.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/submit_das6.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/index.json",
+      "status": "M"
+    }
+  ]
+}

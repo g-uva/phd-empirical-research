@@ -35,25 +35,25 @@
       "id": "configuration:neutrino-exp-0007-prepare",
       "experiment": "experiment:neutrino-exp-0007",
       "path": "../artifact/experiments/exp-0007/prepare_gpu_env.sh",
-      "sha256": "c476190aaa9f57e145fbff6ad8b04e4b0a02060564d86e3306c7cd9412b9c956"
+      "sha256": "3251117a4eb57b7e7979eafb127f362c9a50774a7095f7924de39f883b865263"
     },
     {
       "id": "configuration:neutrino-exp-0007-runner",
       "experiment": "experiment:neutrino-exp-0007",
       "path": "../artifact/experiments/exp-0007/run_gpu.sh",
-      "sha256": "3304732f197458e975289c68f99e717413949aeec17387e5321074a267c47b96"
+      "sha256": "82f6e7fa96fe8ba11a00808322cfc989ddb83d2cb0561e3ce5fdb2697f09ea75"
     },
     {
       "id": "configuration:neutrino-exp-0007-sbatch",
       "experiment": "experiment:neutrino-exp-0007",
       "path": "../artifact/experiments/exp-0007/das6.sbatch",
-      "sha256": "536839c28e18e82faf3b511b63ea4cb7de8cd8abcca9b7865bf1d8f8a45d1cf0"
+      "sha256": "8102855b44b9efd0889755d3a7877897dd60af6ba036d4dee2e8d44b029d1c6f"
     },
     {
       "id": "configuration:neutrino-exp-0007-submit",
       "experiment": "experiment:neutrino-exp-0007",
       "path": "../artifact/experiments/exp-0007/submit_das6.sh",
-      "sha256": "40d0484024fb63f2c459d7448eb9becdca5d819927182c291b2fc8ecf9c8c3e6"
+      "sha256": "95b86ef0188a433ee293d28835889a6745466fa2c50aba43d5d5c03cd126a791"
     }
   ],
   "results": [
@@ -67,10 +67,66 @@
       "files": [
         "result.json"
       ]
+    },
+    {
+      "id": "result:neutrino-exp-0008-slurm-39463",
+      "type": "registered-external-run",
+      "experiment": "experiment:neutrino-exp-0008",
+      "path": "../artifact/experiments/exp-0008",
+      "manifest_sha256": "fc578344b8251f06b52f9ec80d8e425d5b21c18590b7488fc599424a3fdae1d6",
+      "manifest_algorithm": "SHA-256 over the sorted per-file SHA-256 manifest",
+      "files": ["run.json"]
+    },
+    {
+      "id": "result:neutrino-exp-0009-slurm-39464",
+      "type": "registered-external-run",
+      "experiment": "experiment:neutrino-exp-0009",
+      "path": "../artifact/experiments/exp-0009",
+      "manifest_sha256": "fc18fd01d6f36c055b46196454174a33d49638fd6ff4c68b12f6c56daacf9405",
+      "manifest_algorithm": "SHA-256 over the sorted per-file SHA-256 manifest",
+      "files": ["run.json"]
+    },
+    {
+      "id": "result:neutrino-exp-0010-slurm-39470",
+      "type": "registered-external-run",
+      "experiment": "experiment:neutrino-exp-0010",
+      "path": "../artifact/experiments/exp-0010",
+      "manifest_sha256": "e76b090fbd3ff7463a806b022daac89beb72f82c002bdab1e1b683646b587020",
+      "manifest_algorithm": "SHA-256 over the sorted per-file SHA-256 manifest",
+      "files": ["run.json"]
+    },
+    {
+      "id": "result:neutrino-exp-0011-slurm-39473",
+      "type": "registered-external-run",
+      "experiment": "experiment:neutrino-exp-0011",
+      "path": "../artifact/experiments/exp-0011",
+      "manifest_sha256": "63612e3eed90cf00bf394058acf7d18a16c21ba53c27c4ccc99c5cc5c3c4d95e",
+      "manifest_algorithm": "SHA-256 over the sorted per-file SHA-256 manifest",
+      "files": ["run.json"]
+    },
+    {
+      "id": "result:neutrino-exp-0012-slurm-39474",
+      "type": "registered-external-run",
+      "experiment": "experiment:neutrino-exp-0012",
+      "path": "../artifact/experiments/exp-0012",
+      "manifest_sha256": "d13db7f8fbe448be4ce36f6e4705b0e80bc50d9986fec34252e71e9ac1fadfe5",
+      "manifest_algorithm": "SHA-256 over the sorted per-file SHA-256 manifest",
+      "files": ["run.json"]
+    },
+    {
+      "id": "result:neutrino-exp-0013-slurm-39475",
+      "type": "registered-external-run",
+      "experiment": "experiment:neutrino-exp-0013",
+      "path": "../artifact/experiments/exp-0013",
+      "manifest_sha256": "2aa95c89c8ff3b8b8ae0e90c8a66ecbe13d1af507ceef3403ceaafc72bb467d4",
+      "manifest_algorithm": "SHA-256 over the sorted per-file SHA-256 manifest",
+      "files": ["run.json"]
     }
   ],
   "notes": [
     "The notebooks are shared configurations for the six evaluation families.",
-    "The CPU-only block-scheduling result was captured locally on 2026-07-31; the other families remain unexecuted."
+    "The CPU-only block-scheduling result was captured locally on 2026-07-31.",
+    "DAS-6 Slurm jobs 39463, 39464, 39470, 39473, 39474 and 39475 are registered as immutable exp-0008 through exp-0013 records; large generated traces remain in checksummed scratch bundles.",
+    "The final zero_kernel dynamic smoke test passed in exp-0013; the other evaluation families remain unexecuted."
   ]
 }

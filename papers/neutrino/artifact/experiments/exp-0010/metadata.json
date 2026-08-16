@@ -1,0 +1,56 @@
+{
+  "id": "exp-0010",
+  "uid": "4f154468",
+  "title": "DAS-6 target probe with broad validation failure (Slurm 39470)",
+  "status": "validated",
+  "parent": "exp-0007",
+  "created": "2026-08-16",
+  "last_modified": "2026-08-16",
+  "objective": "Execute and validate the Neutrino zero_kernel block-scheduling probe with CUDA 12.6.",
+  "description": "Immutable partial result for Slurm job 39470: zero_kernel produced eleven results and callbacks, while three unrelated PyTorch kernels failed and the wrapper's global search returned failure.",
+  "git_commit": null,
+  "paper_sections": [
+    "Section 4.5"
+  ],
+  "datasets": [
+    "dataset:neutrino-dynamic-trace"
+  ],
+  "software_components": [
+    "software:neutrino",
+    "software:cuda",
+    "software:pytorch",
+    "software:triton"
+  ],
+  "configuration_files": [
+    "experiments/exp-0007/workload.py",
+    "experiments/exp-0007/run_gpu.sh",
+    "experiments/exp-0007/das6.sbatch"
+  ],
+  "configuration_entities": [
+    "configuration:neutrino-exp-0007-workload",
+    "configuration:neutrino-exp-0007-runner",
+    "configuration:neutrino-exp-0007-sbatch"
+  ],
+  "execution_commands": [
+    "neutrino -p block_sched --kernel zero_kernel ... workload.py"
+  ],
+  "expected_outputs": [
+    "Eleven instrumented result binaries and callback summaries"
+  ],
+  "actual_outputs": [
+    "Eleven 4194352-byte result binaries",
+    "Eleven successful callbacks and scheduling summaries",
+    "Three failed non-target PyTorch probes",
+    "Wrapper validation status 1"
+  ],
+  "result_entities": [
+    "result:neutrino-exp-0010-slurm-39470"
+  ],
+  "notes": [
+    "The target scientific smoke test succeeded, but the wrapper criterion was too broad; the run is therefore partial rather than passed."
+  ],
+  "metadata_gaps": [
+    "The exact checksum of the uncommitted runner version used for this intermediate job was not captured."
+  ],
+  "content_hash": "31cf7524ef37a857a7cd3a8b9a56acb94ce4aba5ee8ad14490bc8b4d5e6e29fb"
+}

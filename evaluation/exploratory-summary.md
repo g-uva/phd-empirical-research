@@ -36,7 +36,7 @@ Neutrino additionally have preliminary Q1–Q18 profiles.
 
 The validators enforce identifier integrity, complete profile coverage,
 evidence-path resolution, the exact P/Q/B code sets and the prohibition on a
-total quality score. All 27 registered experiment content hashes and the full
+total quality score. All 33 registered experiment content hashes and the full
 metadata catalogue pass validation.
 
 ## 3. P1–P3 status
@@ -44,7 +44,7 @@ metadata catalogue pass validation.
 | Artefact | P1 audit | P2 installation | P3 smoke test | Exploratory disposition |
 |---|---|---|---|---|
 | XProf | Completed | Partial | Completed | Empirical cross-layer core |
-| Neutrino | Completed | Partial | Completed | Conditional fine-grained pilot |
+| Neutrino | Completed | Completed | Completed | Conditional fine-grained pilot |
 | ProfInfer | Completed | Partial | Partial | Conditional bridge candidate |
 | eGPU | Completed | Blocked | Blocked | Conditional GPU candidate |
 | eInfer | Completed | Not applicable | Not applicable | Paper-only comparator |
@@ -71,7 +71,7 @@ reproduced. Preliminary strengths are licensing, documentation, deployability
 and usability. Validity, observer effect, robustness, privacy and scalability
 remain unassessed.
 
-### Neutrino: validated static subset, dynamic GPU path pending
+### Neutrino: validated static and dynamic fine-grained subsets
 
 The static block-scheduling analysis is reproducible from a pinned input and
 produces inspectable output. The observed result was:
@@ -80,11 +80,19 @@ produces inspectable output. The observed result was:
 No.block:32768 Running:606207 Scheduling:139855(cycle)
 ```
 
-This supports a fine-grained E5 pilot, but it does not validate dynamic probe
-injection or trace collection. The DAS-6 Slurm workflow is prepared for an
-allocated A4000 GPU node; its result must be registered as a new immutable
-experiment. Licensing remains unresolved, and cross-layer request or operator
-correlation is outside the demonstrated static path.
+The dynamic workflow was then executed through six immutable DAS-6 Slurm
+records. Early runs exposed batch-path and PTX-version incompatibilities, and
+later runs separated the requested target from unrelated packaged PyTorch
+kernels. The final run, job `39475` (`exp-0013`), passed on an RTX A6000 with
+CUDA 12.6. It produced eleven 4,194,352-byte instrumented binaries, eleven
+successful callback events and eleven matching scheduling summaries. Their
+rounded means were 1,031,283 running cycles and 178,648 scheduling cycles.
+
+This validates dynamic probe injection and callback execution for the reduced
+`zero_kernel` workload. It does not reproduce the paper-identical A100
+evaluation, independently establish event-level validity or provide
+cross-layer request or operator correlation. Three later non-target PyTorch
+kernels lacked embedded PTX, and licensing remains unresolved.
 
 ### ProfInfer: useful bridge, incomplete provenance
 
@@ -144,11 +152,8 @@ The first phases reveal four requirements for the later evaluation:
 
 ## 7. Next empirical decisions
 
-The immediate next step is to execute Neutrino's dynamic GPU workflow through
-Slurm on DAS-6 and register the result as a new experiment with exact node,
-GPU, driver, software, command, input, output and checksum provenance.
-
-After that gate, the next protocol stages should prioritise:
+With the Neutrino dynamic P3 gate completed, the next protocol stages should
+prioritise:
 
 - P4 controlled validity workloads for event identity, order, timing and loss;
 - P5 a fixed representative inference workload for XProf and the viable
@@ -168,12 +173,12 @@ scalability claim or a claim of end-to-end semantic correctness.
 2. Evaluation design: P1–P10, Q1–Q18 and B1–B7 without a league table.
 3. Evidence model: E0–E5 plus observation and correlation planes.
 4. First-phase status: the five-artefact P1–P3 table.
-5. Empirical anchors: XProf's cross-layer demo and Neutrino's static E5 result.
+5. Empirical anchors: XProf's cross-layer demo and Neutrino's static and dynamic E5 results.
 6. Boundary cases: ProfInfer's provenance gaps, eGPU's environment gate and
    eInfer's paper-only status.
 7. Main conclusion: no single artefact yet establishes validated end-to-end
    observability; compositional evaluation is required.
-8. Next work: DAS-6 GPU execution followed by validity, cost, failure and
+8. Next work: controlled validity, cost, failure, compatibility and
    independent-review phases.
 
 ## 9. Reproducibility references
@@ -185,5 +190,5 @@ scalability claim or a claim of end-to-end semantic correctness.
 - Validation procedure: [`README.md`](README.md)
 
 This summary reports only repository-registered evidence available on the
-evaluation date. It should be updated when the pending DAS-6 result or later
-protocol phases are registered.
+evaluation date. It should be updated when later protocol phases are
+registered.

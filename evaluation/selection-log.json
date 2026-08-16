@@ -30,14 +30,14 @@
         "identity": {"status": "passed", "finding": "Main and artefact-evaluation revisions are pinned and checksummed."},
         "access": {"status": "passed", "finding": "Source, evaluation material and snapshots are present."},
         "licence": {"status": "unresolved", "finding": "Licence statements conflict and no covering licence text is present."},
-        "execution": {"status": "conditional", "finding": "The CPU static block-scheduling path passes; dynamic GPU execution is pending."},
-        "evidence": {"status": "passed", "finding": "The static output is inspectable and its input archive is checksummed."},
-        "safety": {"status": "conditional", "finding": "GPU binary rewriting and probe injection require an allocated, policy-compatible node."},
+        "execution": {"status": "passed", "finding": "The CPU static path and a reduced CUDA 12.6 dynamic probe pass with inspectable results."},
+        "evidence": {"status": "passed", "finding": "Static and dynamic outputs, environments, commands, counts and external trace manifests are registered and checksummed."},
+        "safety": {"status": "passed", "finding": "The demonstrated GPU binary rewriting and probe injection ran as the user inside an allocated DAS-6 node; broader deployment contexts remain untested."},
         "documentation": {"status": "passed", "finding": "Static and dynamic procedures, expected outputs and limitations are explicit."}
       },
-      "rationale": "Continue as the fine-grained pilot using the validated static subset and an explicitly conditional dynamic GPU path.",
-      "evidence": ["papers/neutrino/metadata/artifact.json", "papers/neutrino/original/README.md", "papers/neutrino/artifact/REPRODUCING.md", "papers/neutrino/artifact/experiments/exp-0001/result.json"],
-      "metadata_gaps": ["Covering licence", "Dynamic GPU compatibility", "Original trace collection environment"]
+      "rationale": "Continue as the fine-grained empirical pilot using the validated static and reduced dynamic subsets; retain a conditional disposition because licensing and paper-identical generality remain unresolved.",
+      "evidence": ["papers/neutrino/metadata/artifact.json", "papers/neutrino/original/README.md", "papers/neutrino/artifact/REPRODUCING.md", "papers/neutrino/artifact/experiments/exp-0001/result.json", "papers/neutrino/artifact/experiments/exp-0013/run.json"],
+      "metadata_gaps": ["Covering licence", "Paper-identical A100 and PTX-included PyTorch compatibility", "Original trace collection environment"]
     },
     {
       "paper": "paper:xprof",

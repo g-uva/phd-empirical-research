@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "das6-slurm-39464",
+  "experiment": "experiment:neutrino-exp-0009",
+  "workload": {"task": "dynamic block-scheduling probe smoke test", "model": null, "inputs": {"elements": 16777216, "launches": 10}, "precision": "float32", "request_pattern": "one synthetic Triton workload", "concurrency": 1, "stopping_conditions": "ten measured launches after one warm-up"},
+  "environment": {"cluster": "DAS-6", "slurm_job_id": "39464", "node": "node411", "gpu": "NVIDIA RTX A6000", "compute_capability": "8.6", "driver": "580.95.05", "cuda_toolkit": "12.3", "cuda_driver_api_maximum": "13.0"},
+  "software_revisions": {"catalogue_base_git_commit": "a0e6af189d0fcee6b4ee85bd9b1e10e3afd9b44a", "catalogue_worktree": "modified; workflow files committed after execution", "neutrino_upstream": "4a82cd22f474c31ac2fecfa174d381a19bb3f469", "python": "3.11.9", "numpy": "2.1.2", "torch": "2.5.0+cu124", "triton": "3.1.0"},
+  "commands": ["neutrino -p block_sched --callback neutrino/tools/block_sched_callback.py --kernel zero_kernel --tracedir <run>/trace <venv>/bin/python workload.py"],
+  "inputs": [{"type": "workload", "path": "papers/neutrino/artifact/experiments/exp-0007/workload.py", "sha256": "f3f6c54bf911790806ddd016cbb12d46187848a29a50d593d1d08d42a2fa825f"}],
+  "outputs": [{"type": "scratch-run-manifest", "path": "/var/scratch/gferreir/phd/neutrino-runs/exp-0007-39464/files.sha256", "sha256": "4943586ea4e345d076ada7b8ed24dbef9a7d502177b0a61acadef3d057e014d7"}, {"type": "probe-summary", "result_binaries": 0, "successful_callbacks": 0, "failed_probes": 4}, {"type": "slurm-stdout", "path": "/var/scratch/gferreir/phd/neutrino-runs/slurm-39464.out", "sha256": "f9defe1b28e532b682f4a3a8770df862bb5910ea2e80dd77940a541da4a32c2f"}],
+  "timing": {"started_at": "2026-08-16T14:33:50+02:00", "ended_at": "2026-08-16T14:34:17+02:00", "clock_domains": ["DAS-6 node wall clock", "GPU device cycles"]},
+  "observer_configuration": {"probe": "block_sched", "kernel_filter": "zero_kernel", "ptx_target": "sm_86"},
+  "validation": {"workload_exit_status": 0, "passed": false, "finding": "ptxas 12.3 rejected PTX version 8.4; no result binary or callback summary was produced."},
+  "status": "failed"
+}

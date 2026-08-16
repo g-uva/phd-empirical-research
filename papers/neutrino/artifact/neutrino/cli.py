@@ -160,6 +160,7 @@ def main():
     if len(command) > 0:
         proc = subprocess.Popen(command, env=env)
         proc.wait()
+        return proc.returncode
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

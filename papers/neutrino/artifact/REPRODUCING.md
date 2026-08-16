@@ -3,7 +3,9 @@
 The upstream artifact provides a CPU-only static evaluation over collected
 traces and a dynamic evaluation that collects new traces on an NVIDIA GPU. The
 Section 4.5 block-scheduling static analysis has been validated locally as
-`exp-0001`; the other static families and dynamic path remain unvalidated.
+`exp-0001`; the reduced DAS-6 dynamic path is validated in `exp-0013`, while
+the other static families and paper-identical dynamic evaluation remain
+unvalidated.
 
 ## Quick reproduction: validated CPU experiment
 
@@ -104,10 +106,10 @@ the environment on the same GPU/software stack used by the job:
 
 ```bash
 module load prun
-srun -N 1 -p defq -C A4000 --gres=gpu:1 --time=00:15:00 --pty bash
+srun -N 1 -p defq -C A6000 --gres=gpu:1 --time=00:15:00 --pty bash
 . /etc/bashrc
 . /etc/profile.d/lmod.sh
-module load cuda12.3/toolkit
+module load cuda12.6/toolkit
 cd /absolute/path/to/PhD-Repo-Repro-yr01/papers/neutrino/artifact
 experiments/exp-0007/prepare_gpu_env.sh /absolute/shared/path/neutrino-gpu-venv
 exit
@@ -121,33 +123,53 @@ experiments/exp-0007/submit_das6.sh /absolute/shared/path/neutrino-gpu-venv
 squeue --me
 ```
 
-The defaults follow the official DAS-6 A4000 example: partition `defq`, node
-constraint `A4000`, `--gres=gpu:1`, CUDA module `cuda12.3/toolkit`, and a
-15-minute limit. Override them without editing scientific commands:
+The defaults match the DAS-6 resources observed on 16 August 2026: partition
+`defq`, node constraint `A6000`, `--gres=gpu:1`, CUDA module
+`cuda12.6/toolkit`, and a 15-minute limit. The environment lock uses
+`numpy==2.1.2`, `torch==2.5.0`, its required `triton==3.1.0`, and
+`toml==0.10.2`; the rejected Triton 3.0.0 combination must not be
+reintroduced. The build source, virtual environment and pip downloads remain
+in the supplied scratch path, avoiding writes to the quota-constrained
+repository and home cache. The catalogue adaptation also
+resolves `cuda.h` from the active CUDA module variables before consulting
+upstream's hard-coded architecture paths and creates the native output
+directory before compilation. PyTorch's bundled CUDA libraries are prepended
+at validation and execution time so that the module's toolkit paths do not
+shadow the wheel-compatible runtime. Native assets are built before wheel
+assembly and verified in the installed package. Override cluster resources
+without editing scientific commands:
 
 ```bash
-NEUTRINO_GPU_CONSTRAINT=A2 \
-NEUTRINO_CUDA_MODULE=cuda12.3/toolkit \
+NEUTRINO_GPU_CONSTRAINT=A6000 \
+NEUTRINO_CUDA_MODULE=cuda12.6/toolkit \
 NEUTRINO_TIME_LIMIT=00:15:00 \
   experiments/exp-0007/submit_das6.sh /absolute/shared/path/neutrino-gpu-venv
 ```
 
-Local outputs go to ignored `local-runs/`: SLURM logs, environment, package
-versions, `nvidia-smi`, exact command, exit status, checksums, and Neutrino's
-event/kernel/result trace tree. A successful job ends with
-`dynamic_probe_ok`. Do not mark `exp-0007` validated until the binary trace and
-callback output have been inspected and registered.
+Outputs go to ignored `local-runs/` by default or to `NEUTRINO_RUN_ROOT`, which
+was set to `/var/scratch/gferreir/phd/neutrino-runs` for the registered DAS-6
+runs. Each directory contains SLURM logs, environment, package versions,
+`nvidia-smi`, the exact command, exit status, checksums, and Neutrino's
+event/kernel/result trace tree. A successful job ends with `dynamic_probe_ok`
+only after the selected `zero_kernel` has a generated `probed.bin` without a
+kernel-local traceback and the result-binary, successful-callback and valid
+summary counts are non-zero and equal. Failures from non-target packaged
+kernels are counted separately. The preparation and run history, including
+the CUDA 12.3 PTX incompatibility, is recorded in
+`exp-0007/preparation-notes.md`.
 
 ## 4. Catalogue the evidence
 
 The paper evaluation families are registered under `experiments/`; `exp-0001`
 is the validated block-scheduling static execution, `exp-0002`--`exp-0006`
-remain drafts, and `exp-0007` is the unexecuted DAS-6 dynamic smoke test.
+remain drafts, and `exp-0007` defines the reusable DAS-6 workflow. Jobs 39463,
+39464, 39470, 39473, 39474 and 39475 are preserved separately as `exp-0008`
+through `exp-0013`; the final record is the passed dynamic smoke test.
 After each additional real run, create a new experiment rather than combining
 results from different executions, register configuration/result checksums in
 `../metadata/provenance.json`, and update the content hash:
 
 ```bash
-python3 scripts/experiment_versions.py update --paper neutrino exp-0001 \
-  --reason "Record the Neutrino block-scheduling reproduction"
+python3 scripts/experiment_versions.py update --paper neutrino exp-0013 \
+  --reason "Register the validated DAS-6 dynamic probe"
 ```

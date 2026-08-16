@@ -51,8 +51,8 @@
       "observation_targets": ["GPU kernel", "block", "warp", "thread", "instruction", "device memory and timing"],
       "probe_mechanisms": ["assembly or ISA instrumentation", "PTX probe injection", "callback analysis"],
       "semantic_attribution": ["kernel", "block", "warp", "instruction"],
-      "evidence": ["papers/neutrino/metadata/paper.json", "papers/neutrino/artifact/README.md", "papers/neutrino/artifact/experiments/exp-0001/result.json"],
-      "metadata_gaps": ["Dynamic GPU trace collection and cross-layer semantic correlation remain unvalidated on DAS-6."]
+      "evidence": ["papers/neutrino/metadata/paper.json", "papers/neutrino/artifact/README.md", "papers/neutrino/artifact/experiments/exp-0001/result.json", "papers/neutrino/artifact/experiments/exp-0013/run.json"],
+      "metadata_gaps": ["Cross-layer semantic correlation, event-level validity and paper-identical A100 behaviour remain unvalidated."]
     },
     {
       "paper": "paper:xprof",

@@ -1,0 +1,53 @@
+{
+  "id": "exp-0008",
+  "uid": "4d4cc7d7",
+  "title": "DAS-6 batch-wrapper path failure (Slurm 39463)",
+  "status": "validated",
+  "parent": "exp-0007",
+  "created": "2026-08-16",
+  "last_modified": "2026-08-16",
+  "objective": "Execute the Neutrino dynamic block-scheduling smoke test in a DAS-6 GPU allocation.",
+  "description": "Immutable record of Slurm job 39463, which stopped in the copied batch wrapper before the workload because it resolved run_gpu.sh relative to the Slurm spool directory.",
+  "git_commit": null,
+  "paper_sections": [
+    "Section 4.5"
+  ],
+  "datasets": [
+    "dataset:neutrino-dynamic-trace"
+  ],
+  "software_components": [
+    "software:neutrino",
+    "software:cuda",
+    "software:pytorch",
+    "software:triton"
+  ],
+  "configuration_files": [
+    "experiments/exp-0007/das6.sbatch",
+    "experiments/exp-0007/submit_das6.sh"
+  ],
+  "configuration_entities": [
+    "configuration:neutrino-exp-0007-sbatch",
+    "configuration:neutrino-exp-0007-submit"
+  ],
+  "execution_commands": [
+    "experiments/exp-0007/submit_das6.sh /var/scratch/gferreir/phd/neutrino-gpu-py311-torch250-r6"
+  ],
+  "expected_outputs": [
+    "A Neutrino run directory with trace and provenance files"
+  ],
+  "actual_outputs": [
+    "Slurm wrapper error: run_gpu.sh was sought under /var/spool/slurm and not found"
+  ],
+  "result_entities": [
+    "result:neutrino-exp-0008-slurm-39463"
+  ],
+  "notes": [
+    "No workload or probe ran, and no run directory was created.",
+    "The exact Slurm standard-error log remains outside Git under the registered scratch path and checksum."
+  ],
+  "metadata_gaps": [
+    "The allocated node was not captured before the wrapper stopped.",
+    "The exact checksum of the uncommitted batch-wrapper version was not captured."
+  ],
+  "content_hash": "ff00abeff533f45fa3d2efe12b66dba28578009eda960e3f1bd619d3e332528c"
+}

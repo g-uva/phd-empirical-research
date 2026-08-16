@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-08-16T13:04:25Z",
+  "reason": "Clarify uncommitted workflow provenance for the DAS-6 execution records",
+  "base_git_commit": "a0e6af189d0fcee6b4ee85bd9b1e10e3afd9b44a",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0008",
+      "uid": "4d4cc7d7",
+      "previous_content_hash": "",
+      "content_hash": "ff00abeff533f45fa3d2efe12b66dba28578009eda960e3f1bd619d3e332528c",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0008/metadata.json"
+    },
+    {
+      "experiment_id": "exp-0009",
+      "uid": "38478be3",
+      "previous_content_hash": "",
+      "content_hash": "2b6f4cf7a8a0e3f583f7805ec48a029b4eb7b4c7146404756809ce965e799145",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0009/metadata.json"
+    },
+    {
+      "experiment_id": "exp-0010",
+      "uid": "4f154468",
+      "previous_content_hash": "",
+      "content_hash": "31cf7524ef37a857a7cd3a8b9a56acb94ce4aba5ee8ad14490bc8b4d5e6e29fb",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0010/metadata.json"
+    },
+    {
+      "experiment_id": "exp-0011",
+      "uid": "40a9db10",
+      "previous_content_hash": "",
+      "content_hash": "6a4f0646f5d012e86d32e6637bf6729fac6197b341bf170d3dd6a12e7f07679a",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0011/metadata.json"
+    },
+    {
+      "experiment_id": "exp-0012",
+      "uid": "e1c69ad0",
+      "previous_content_hash": "",
+      "content_hash": "c2aeec186888a01050cab6196050c9b8dd9032445ad120308d59b23fba6aec4a",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0012/metadata.json"
+    },
+    {
+      "experiment_id": "exp-0013",
+      "uid": "21dd8652",
+      "previous_content_hash": "",
+      "content_hash": "3ad5a690866c5e6fee53a95d91329c9f30da5ccd5f4d516dca2ba0ccf7b99e5f",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0013/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/neutrino/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/REPRODUCING.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/changes/20260816T120435Z-exp-0007.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/changes/20260816T121007Z-exp-0007.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/changes/20260816T123812Z-exp-0007.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/changes/20260816T130110Z-exp-0007-exp-0008-exp-0009-exp-0010-exp-0011-exp-0012-exp-0013.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/das6.sbatch",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/metadata.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/preparation-notes.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/prepare_gpu_env.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/run_gpu.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/submit_das6.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0008/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0008/run.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0009/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0009/run.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0010/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0010/run.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0011/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0011/run.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0012/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0012/run.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0013/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0013/run.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/index.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/neutrino/build.py",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/neutrino/cli.py",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/artifact.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/entities.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/metadata/provenance.json",
+      "status": "M"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "das6-slurm-39475",
+  "experiment": "experiment:neutrino-exp-0013",
+  "workload": {"task": "dynamic block-scheduling probe smoke test", "model": null, "inputs": {"elements": 16777216, "launches": 10}, "precision": "float32", "request_pattern": "one synthetic Triton workload", "concurrency": 1, "stopping_conditions": "ten measured launches after one warm-up"},
+  "environment": {"cluster": "DAS-6", "slurm_job_id": "39475", "node": "node410", "gpu": "NVIDIA RTX A6000", "compute_capability": "8.6", "driver": "580.95.05", "cuda_toolkit": "12.6", "cuda_driver_api_maximum": "13.0"},
+  "software_revisions": {"catalogue_base_git_commit": "a0e6af189d0fcee6b4ee85bd9b1e10e3afd9b44a", "catalogue_worktree": "modified; workflow files committed after execution", "neutrino_upstream": "4a82cd22f474c31ac2fecfa174d381a19bb3f469", "python": "3.11.9", "numpy": "2.1.2", "torch": "2.5.0+cu124", "triton": "3.1.0"},
+  "commands": ["neutrino -p block_sched --callback neutrino/tools/block_sched_callback.py --kernel zero_kernel --tracedir <run>/trace <venv>/bin/python workload.py"],
+  "inputs": [{"type": "workload", "path": "papers/neutrino/artifact/experiments/exp-0007/workload.py", "sha256": "f3f6c54bf911790806ddd016cbb12d46187848a29a50d593d1d08d42a2fa825f"}, {"type": "executed-runner", "path": "papers/neutrino/artifact/experiments/exp-0007/run_gpu.sh", "sha256": "52dc14c3831ca2b96f8fe674c472cded55ea4a855d290168e551fccbb57a6294"}],
+  "outputs": [{"type": "scratch-run-manifest", "path": "/var/scratch/gferreir/phd/neutrino-runs/exp-0007-39475/files.sha256", "sha256": "a9c3c857ce0835e4a0d014f0531d1be278fa508c6399914e142f0b0f1305a38e"}, {"type": "probe-summary", "result_binaries": 11, "bytes_per_result": 4194352, "successful_callbacks": 11, "callback_summaries": 11, "failed_non_target_probes": 3, "mean_running_cycles": 1031283, "mean_scheduling_cycles": 178648}, {"type": "slurm-stdout", "path": "/var/scratch/gferreir/phd/neutrino-runs/slurm-39475.out", "sha256": "6f96db4cb3e13fe573c822aa56334a72912e9d2db6eff54966831c0944fddf75"}, {"type": "slurm-stderr", "path": "/var/scratch/gferreir/phd/neutrino-runs/slurm-39475.err", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}],
+  "timing": {"started_at": "2026-08-16T14:49:21+02:00", "ended_at": "2026-08-16T14:50:01+02:00", "clock_domains": ["DAS-6 node wall clock", "GPU device cycles"]},
+  "observer_configuration": {"probe": "block_sched", "kernel_filter": "zero_kernel", "ptx_target": "sm_86", "result_callback": "block_sched_callback.py"},
+  "validation": {"workload_exit_status": 0, "wrapper_validation_status": 0, "target_probe_passed": true, "target_process_traceback": false, "result_callback_counts_match": true, "dynamic_probe_marker": true},
+  "status": "passed"
+}

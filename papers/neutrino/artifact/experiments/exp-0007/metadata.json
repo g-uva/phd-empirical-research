@@ -5,9 +5,9 @@
   "status": "draft",
   "parent": null,
   "created": "2026-07-31",
-  "last_modified": "2026-07-31",
+  "last_modified": "2026-08-16",
   "objective": "Run a simple Triton GPU workload under Neutrino's block-scheduling probe in a DAS-6 SLURM allocation.",
-  "description": "SLURM-integrated dynamic GPU experiment implemented but not executed; it remains draft until a scheduled run produces a verified trace.",
+  "description": "SLURM-integrated dynamic GPU workflow validated through a sequence of immutable DAS-6 executions culminating in a passed target-scoped run under CUDA 12.6.",
   "git_commit": null,
   "paper_sections": [
     "Section 4.5"
@@ -36,7 +36,7 @@
     "configuration:neutrino-exp-0007-submit"
   ],
   "execution_commands": [
-    "srun -N 1 -C A4000 --gres=gpu:1 --time=00:15:00 --pty bash",
+    "srun -N 1 -p defq -C A6000 --gres=gpu:1 --time=00:15:00 --pty bash",
     "experiments/exp-0007/prepare_gpu_env.sh /absolute/shared/path/neutrino-gpu-venv",
     "experiments/exp-0007/submit_das6.sh /absolute/shared/path/neutrino-gpu-venv"
   ],
@@ -46,15 +46,24 @@
     "Block-scheduling callback output",
     "SLURM, CUDA, package, command, exit-status, and checksum provenance"
   ],
-  "actual_outputs": [],
-  "result_entities": [],
+  "actual_outputs": [
+    "A clean CUDA 12.6 Neutrino environment for an NVIDIA RTX A6000",
+    "A passed dynamic zero_kernel probe in exp-0013",
+    "Eleven matched instrumented results, callback events and scheduling summaries"
+  ],
+  "result_entities": [
+    "result:neutrino-exp-0013-slurm-39475"
+  ],
   "notes": [
     "The workload and block_sched probe are upstream Neutrino concepts; the SLURM orchestration and provenance capture are catalogue adaptations.",
-    "Standard torch 2.5.0 is sufficient for this Triton-generated PTX workload; the authors' custom PTX-included PyTorch build is still required for probing PyTorch-packaged kernels."
+    "Standard torch 2.5.0 is sufficient for this Triton-generated PTX workload; the authors' custom PTX-included PyTorch build is still required for probing PyTorch-packaged kernels.",
+    "DAS-6 environment preparation exposed an incompatible torch/Triton lock, a home-quota build path, CUDA-header discovery, native-output, wheel-packaging, CUDA-library-order and batch-initialisation faults; the corrections are recorded in experiments/exp-0007/preparation-notes.md.",
+    "Slurm jobs 39463 and 39464 exposed batch-path and PTX-toolchain failures; jobs 39470, 39473 and 39474 refined target validation; job 39475 passed the final target-scoped criterion.",
+    "Every submitted job is registered separately as exp-0008 through exp-0013, while this record remains the reusable workflow definition."
   ],
   "metadata_gaps": [
-    "The current host exposes neither SLURM nor CUDA, so submission, environment preparation, probe injection, and trace creation are unvalidated.",
-    "DAS-6 module availability and Neutrino compatibility with the allocated GPU/driver must be confirmed by the first scheduled run."
+    "The paper-identical A100 environment and the authors' custom PTX-included PyTorch build remain unvalidated.",
+    "Observer effect, event-level validity and workload generality have not yet been measured."
   ],
-  "content_hash": "ba0f0d66ed9e7e2d9b456496b8fcf6ddbcc53c0e3a168ad747052714a3796008"
+  "content_hash": "81e5c7735b666e2babb21a4ee485d88873af9bb62fbfcc099f1308fd59d6ad64"
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2.0",
   "artifact": "artifact:neutrino",
-  "next_experiment_number": 8,
+  "next_experiment_number": 14,
   "experiments": [
     {
       "id": "exp-0001",
@@ -50,7 +50,49 @@
       "uid": "0fae3d41",
       "path": "exp-0007/metadata.json",
       "status": "draft",
-      "content_hash": "ba0f0d66ed9e7e2d9b456496b8fcf6ddbcc53c0e3a168ad747052714a3796008"
+      "content_hash": "81e5c7735b666e2babb21a4ee485d88873af9bb62fbfcc099f1308fd59d6ad64"
+    },
+    {
+      "id": "exp-0008",
+      "uid": "4d4cc7d7",
+      "path": "exp-0008/metadata.json",
+      "status": "validated",
+      "content_hash": "ff00abeff533f45fa3d2efe12b66dba28578009eda960e3f1bd619d3e332528c"
+    },
+    {
+      "id": "exp-0009",
+      "uid": "38478be3",
+      "path": "exp-0009/metadata.json",
+      "status": "validated",
+      "content_hash": "2b6f4cf7a8a0e3f583f7805ec48a029b4eb7b4c7146404756809ce965e799145"
+    },
+    {
+      "id": "exp-0010",
+      "uid": "4f154468",
+      "path": "exp-0010/metadata.json",
+      "status": "validated",
+      "content_hash": "31cf7524ef37a857a7cd3a8b9a56acb94ce4aba5ee8ad14490bc8b4d5e6e29fb"
+    },
+    {
+      "id": "exp-0011",
+      "uid": "40a9db10",
+      "path": "exp-0011/metadata.json",
+      "status": "validated",
+      "content_hash": "6a4f0646f5d012e86d32e6637bf6729fac6197b341bf170d3dd6a12e7f07679a"
+    },
+    {
+      "id": "exp-0012",
+      "uid": "e1c69ad0",
+      "path": "exp-0012/metadata.json",
+      "status": "validated",
+      "content_hash": "c2aeec186888a01050cab6196050c9b8dd9032445ad120308d59b23fba6aec4a"
+    },
+    {
+      "id": "exp-0013",
+      "uid": "21dd8652",
+      "path": "exp-0013/metadata.json",
+      "status": "validated",
+      "content_hash": "3ad5a690866c5e6fee53a95d91329c9f30da5ccd5f4d516dca2ba0ccf7b99e5f"
     }
   ]
 }

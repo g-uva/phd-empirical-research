@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Resource selection is supplied by submit_das6.sh so it remains configurable.
-# The defaults follow the official DAS-6 A4000 example.
-set -euo pipefail
+# The defaults match the A6000 nodes observed in the DAS-6 defq partition.
+set -eo pipefail
 
 . /etc/bashrc
 . /etc/profile.d/lmod.sh
-module load "${NEUTRINO_CUDA_MODULE:-cuda12.3/toolkit}"
+set -u
+module load "${NEUTRINO_CUDA_MODULE:-cuda12.6/toolkit}"
 
-experiment_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+experiment_dir=${NEUTRINO_EXPERIMENT_DIR:?Set NEUTRINO_EXPERIMENT_DIR to the repository experiment directory}
 "$experiment_dir/run_gpu.sh"

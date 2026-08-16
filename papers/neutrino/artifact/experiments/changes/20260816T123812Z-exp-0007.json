@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-08-16T12:38:12Z",
+  "reason": "Reject incomplete probe traces and align PTX assembly with CUDA 12.6.",
+  "base_git_commit": "a0e6af189d0fcee6b4ee85bd9b1e10e3afd9b44a",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0007",
+      "uid": "0fae3d41",
+      "previous_content_hash": "c357346b326ac76fcd8e2b0074ec692a9edad02221d104dc5990acd52ef26c46",
+      "content_hash": "fe9940eb30bf7f94c043c0c0ae7e3957fe9103bca7033d3e1f86e8f79643d276",
+      "metadata_path": "papers/neutrino/artifact/experiments/exp-0007/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/neutrino/artifact/REPRODUCING.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/changes/20260816T120435Z-exp-0007.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/changes/20260816T121007Z-exp-0007.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/das6.sbatch",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/metadata.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/preparation-notes.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/prepare_gpu_env.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/run_gpu.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/exp-0007/submit_das6.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/experiments/index.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/neutrino/build.py",
+      "status": "M"
+    },
+    {
+      "path": "papers/neutrino/artifact/neutrino/cli.py",
+      "status": "M"
+    }
+  ]
+}
