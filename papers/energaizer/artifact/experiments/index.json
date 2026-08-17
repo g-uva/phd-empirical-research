@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.2.0",
+  "artifact": "artifact:energaizer",
+  "next_experiment_number": 2,
+  "experiments": [
+    {
+      "id": "exp-0001",
+      "uid": "d7dfa37a",
+      "path": "exp-0001/metadata.json",
+      "status": "draft",
+      "content_hash": "b125b21241650b06479a5256d5d927c36c268554e4e10aeed82e9f7df4a15281"
+    }
+  ]
+}

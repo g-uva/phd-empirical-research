@@ -1,0 +1,1251 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-08-17T15:10:21Z",
+  "reason": "Register the EnergAIzer paper, artefact and initial figure-reproduction experiment",
+  "base_git_commit": "300db12262987c1511dcfe29549daec85e353d33",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0001",
+      "uid": "d7dfa37a",
+      "previous_content_hash": null,
+      "content_hash": "b125b21241650b06479a5256d5d927c36c268554e4e10aeed82e9f7df4a15281",
+      "metadata_path": "papers/energaizer/artifact/experiments/exp-0001/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/energaizer/README.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/.gitignore",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/.gitmodules",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/LICENSE",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/README.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/REPRODUCING.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/UPSTREAM_README.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/dvfs/h100/idle_power.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/dvfs/h100/supply_voltage.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/dvfs/netsres117/idle_power.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/dvfs/netsres117/supply_voltage.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/dvfs/yz8/idle_power.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/dvfs/yz8/supply_voltage.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/gpu/a10.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/gpu/h100pci.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/gpu/h100sxm.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/gpu/l40s.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/gpu/netsres117.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/gpu/yz8.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/multiple/gpu.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/multiple/idle_power.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/config/multiple/supply_voltage.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/README.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/CMakeLists.txt",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/app/CMakeLists.txt",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/app/gemm_bench.cpp",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/cmake/ExternalLibs.cmake",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/gemm/gemm_cublas.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/gemm/gemm_global.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/gemm/gemm_top.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/gemm/strided_batched_gemm_cublas.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/nvmlClass.h",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/util/gemm_util.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/util/gpucheck.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/util/gpuinfo.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/include/util/precision_select.cuh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/generate_bash_script.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/generate_lut.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/ncu_metrics_parser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/ncu_parser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/parse_folder.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/scripts/run_bf16_tensorcore_gemm.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/scripts/run_fp32_cudacore_gemm.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/test/bf16_tensorcore_gemm_workloads.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/utils.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/workloads/bf16_tensorcore_gemm_workloads.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/scripts/workloads/fp32_cudacore_gemm_workloads.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/src/CMakeLists.txt",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/src/gemm/CMakeLists.txt",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/src/gemm/gemm_cublas.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/src/gemm/gemm_top.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/cublas/src/gemm/strided_batched_gemm_cublas.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/misc/conda_env.yml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/misc/cublas.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/misc/install_conda.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/LICENSE.txt",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/Makefile",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/scripts/generate_bash_script.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/scripts/parse.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/scripts/parse_folder.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/scripts/scripts/run.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/scripts/test/nccl_workloads.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/scripts/workloads/nccl_workloads.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/Makefile",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/all_gather.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/all_reduce.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/alltoall.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/broadcast.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/common.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/common.h",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/gather.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/hypercube.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/nccl1_compat.h",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/nvml_monitor.h",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/reduce.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/reduce_scatter.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/scatter.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/sendrecv.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/timer.cc",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/src/timer.h",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/verifiable/Makefile",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/verifiable/inexact_regress.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/verifiable/verifiable.cu",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/verifiable/verifiable.h",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/nccl/verifiable/verifiable.mk",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/elementwise/generate_bash_script_elementwise.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/elementwise/generate_lut.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/elementwise/pytorch_elementwise_benchmark.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/elementwise/scripts/run.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/elementwise/test/elementwise_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/elementwise/test/test_gen_lut.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/elementwise/workloads/elementwise_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/flashattn/generate_bash_script_sdpa.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/flashattn/generate_lut.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/flashattn/pytorch_sdpa_benchmark.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/flashattn/scripts/run.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/flashattn/test/flashattn_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/flashattn/test/test_gen_lut.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/flashattn/workloads/flashattn_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/generate_bash_script_nn.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/generate_lut_activation.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/generate_lut_conv.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/generate_lut_nonlinear.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/pytorch_nn_benchmark.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/scripts/run_activation.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/scripts/run_conv.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/scripts/run_nonlinear.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/test/activation_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/test/conv_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/test/nonlinear_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/test/test_gen_lut.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/workloads/activation_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/workloads/conv_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/nn/workloads/nonlinear_workload.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/parse_folder.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/database/code/pytorch/parse_utils.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments/README.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/__init__.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/exp_config/a100_dvfs_lut_config.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/exp_config/a100_lut_config.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/exp_config/a10_lut_config.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/exp_config/extrapolation_lut_config.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/gee_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/limicro_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/neusight_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/neusight_pretrained/config/neusight_config_gemm.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/neusight_pretrained/config/neusight_config_nonlinear.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/neusight_pretrained/pretrained_torch/a10/pretrained.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/neusight_pretrained/pretrained_torch/a100/pretrained.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/report.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/report_dvfs.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/roofline_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_endtoend/run_estimators.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/bash/run_a10.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/bash/run_a100.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/gee_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/limicro_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/neusight_config/neusight_config_gemm.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/neusight_config/neusight_config_nonlinear.yaml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/neusight_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/neusight_util.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/run_empirical_models.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/experiments_single/throughput_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/figures/figures.ipynb",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/figures/scripts/all.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/figures/scripts/run_dvfs.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/figures/scripts/run_endtoend.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/figures/scripts/run_single.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/figures/utils.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/__init__.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/analytical_model/BaseAnalyticalModel.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/analytical_model/ElementwiseAnalyticalModel.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/analytical_model/FlashAttentionAnalyticalModel.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/analytical_model/GemmLikeAnalyticalModel.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/analytical_model/NonlinearAnalyticalModel.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/analytical_model/__init__.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/estimator/BaseEstimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/estimator/ElementwiseEstimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/estimator/FlashAttentionEstimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/estimator/GemmLikeEstimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/estimator/NcclEstimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/estimator/NonlinearEstimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/estimator/__init__.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/frontend_utils.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/gee_utils.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/gpu_energy_estimator.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/kernel_parser/BaseKernelParser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/kernel_parser/ConvParser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/kernel_parser/ElementwiseParser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/kernel_parser/FlashAttentionParser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/kernel_parser/GemmLikeParser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/kernel_parser/NonlinearParser.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/kernel_parser/__init__.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/optimization_utils/__init__.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/optimization_utils/cvxpy_qp.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/optimization_utils/scipy_qp.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/gee/optimization_utils/utils.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/misc/conda_env.yml",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/misc/download_files.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/misc/gdrive_download.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/misc/install_conda.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/README.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/get_supply_voltage.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/parse_result.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/parse_trace.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/parse_utils.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/run.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/run_model.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/parse.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_bert.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_gpt2.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_mobilevit.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_opt.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_opt_module.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_qwen2.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_resnet101.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_resnet50.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/code/scripts/run_vit.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/measurements/a10/nvml/nvml_parsed.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/measurements/a100/nvml/nvml_parsed.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/measurements/dvfs/nvml/nvml_parsed.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/measurements/h100/nvml/nvml_parsed.csv",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b16_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b16_s256_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b16_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b1_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b1_s256_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b1_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b2_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b2_s256_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b2_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b32_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b32_s256_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b32_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b8_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b8_s256_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/bertmodel_large_pbf16_b8_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b16_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b16_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b16_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b16_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b16_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b1_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b1_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b1_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b1_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b1_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b2_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b2_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b2_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b2_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b2_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b32_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b32_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b32_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b32_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b32_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b8_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b8_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b8_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b8_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/gpt2model_gpt2_pbf16_b8_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/mobilevitmodel_small_pbf16_b16_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/mobilevitmodel_small_pbf16_b32_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/mobilevitmodel_small_pbf16_b64_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/mobilevitmodel_small_pbf16_b8_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b16_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b1_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b1_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b1_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b1_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b1_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b2_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b2_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b2_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b2_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b2_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b4_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b4_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b4_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b8_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b8_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b8_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b8_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/optmodel_opt-1p3b_pbf16_b8_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b1_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b1_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b1_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b1_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b1_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b2_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b2_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b2_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b2_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b2_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b4_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b4_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b4_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b4_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b4_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b8_s1024_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b8_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b8_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b8_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/qwen2model_qwen2-1p5b_pbf16_b8_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/resnet101__pbf16_b16_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/resnet101__pbf16_b32_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/resnet101__pbf16_b64_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/resnet101__pbf16_b8_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/vitmodel_large_pbf16_b16_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/vitmodel_large_pbf16_b32_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/all/vitmodel_large_pbf16_b8_freq900.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/dvfs/gpt2model_gpt2_pbf16_b32_s512_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/dvfs/gpt2model_gpt2_pbf16_b8_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/dvfs/optmodel_opt-1p3b_pbf16_b2_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/dvfs/optmodel_opt-1p3b_pbf16_b8_s2048_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/dvfs/qwen2model_qwen2-1p5b_pbf16_b1_s128_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/artifact/test/data/workloads/dvfs/qwen2model_qwen2-1p5b_pbf16_b1_s4096_modeprefill.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/metadata/artifact.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/metadata/entities.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/metadata/paper.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/metadata/provenance.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/metadata/relationships.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/original/README.md",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/original/energaizer-ispass26-artifact-c816608e.zip",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/energaizer/paper/2026-energaizer-ispass.pdf",
+      "status": "untracked"
+    }
+  ]
+}

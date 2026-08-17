@@ -1,0 +1,66 @@
+{
+  "id": "exp-0001",
+  "uid": "d7dfa37a",
+  "title": "Reproduce EnergAIzer prediction figures from pre-collected data",
+  "status": "draft",
+  "parent": null,
+  "created": "2026-08-17",
+  "last_modified": "2026-08-17",
+  "objective": "Reproduce the EnergAIzer results for Figures 7, 9, 10(a) and 11 using the authors' pre-collected A100/A10 database and supplied prediction scripts.",
+  "description": "Initial DAS-6 experiment registration for the CPU-only artifact-evaluation path. No execution or result is claimed.",
+  "git_commit": null,
+  "paper_sections": [
+    "IV-C",
+    "VI-A",
+    "VI-B"
+  ],
+  "datasets": [
+    "dataset:energaizer-precollected-kernel-database",
+    "dataset:energaizer-workload-descriptions",
+    "dataset:energaizer-ground-truth-measurements",
+    "dataset:energaizer-neusight-pretrained"
+  ],
+  "software_components": [
+    "software:energaizer",
+    "software:energaizer-python-3.10",
+    "software:energaizer-pytorch-2.7.1",
+    "software:neusight"
+  ],
+  "configuration_files": [
+    "misc/conda_env.yml",
+    "figures/scripts/all.sh",
+    "figures/scripts/run_single.sh",
+    "figures/scripts/run_endtoend.sh",
+    "figures/scripts/run_dvfs.sh",
+    "experiments_single/bash/run_a100.sh",
+    "experiments_single/bash/run_a10.sh"
+  ],
+  "configuration_entities": [],
+  "execution_commands": [
+    "bash misc/download_files.sh",
+    "conda env create -f misc/conda_env.yml",
+    "conda activate energaizer_env",
+    "bash figures/scripts/all.sh",
+    "jupyter notebook figures/figures.ipynb"
+  ],
+  "expected_outputs": [
+    "Kernel-level prediction results supporting Figures 7 and 10(a)",
+    "A100 and A10 end-to-end latency and power reports supporting Figure 9",
+    "A100 DVFS prediction report over 510-1410 MHz supporting Figure 11",
+    "An executed figures notebook and regenerated plots",
+    "A comparison between reproduced and paper-reported error statistics"
+  ],
+  "actual_outputs": [],
+  "result_entities": [],
+  "notes": [
+    "The upstream README states that the result-reproduction path requires no GPU and takes approximately one to two hours.",
+    "The run must execute in a Slurm allocation rather than on the DAS-6 login node.",
+    "A fresh GPU database collection is outside this experiment's scope."
+  ],
+  "metadata_gaps": [
+    "The upstream Google Drive downloads have no published checksums.",
+    "The notebook plotting step is manual until a pinned non-interactive execution command is registered.",
+    "The clean-room Conda installation and DAS-6 compatibility have not yet been observed."
+  ],
+  "content_hash": "b125b21241650b06479a5256d5d927c36c268554e4e10aeed82e9f7df4a15281"
+}
