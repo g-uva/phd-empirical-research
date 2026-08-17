@@ -52,7 +52,7 @@ hashes and the full metadata catalogue pass validation.
 |---|---|---|---|---|
 | XProf | Completed | Partial | Completed | Empirical cross-layer core |
 | Neutrino | Completed | Completed | Completed | Conditional fine-grained pilot |
-| ProfInfer | Completed | Partial | Partial | Conditional bridge candidate |
+| ProfInfer | Completed | Completed (Linux CPU scope) | Completed (Linux CPU scope) | Conditional bridge candidate |
 | eGPU | Completed | Blocked | Blocked | Conditional GPU candidate |
 | eInfer | Completed | Not applicable | Not applicable | Paper-only comparator |
 | EnergAIzer | Completed | Not started | Not started | Conditional GPU power-and-energy estimation bridge |
@@ -102,22 +102,24 @@ evaluation, independently establish event-level validity or provide
 cross-layer request or operator correlation. Three later non-target PyTorch
 kernels lacked embedded PTX, and licensing remains unresolved.
 
-### ProfInfer: useful bridge, incomplete provenance
+### ProfInfer: validated Linux CPU bridge
 
 ProfInfer connects operator/runtime context with host-side probes and
 performance events, making it a promising bridge between upper-layer meaning
-and lower-layer execution. Existing Linux CPU outputs are registered, but the
-historical execution environment and revision are incomplete. Accelerator and
-OpenHarmony paths remain unvalidated, and no covering licence has been
-identified.
+and lower-layer execution. Experiment `exp-0016` now provides a fresh,
+revision-pinned GD5 run: the three configured uprobes produced a balanced
+3,788-event Qwen2.5 trace and runtime metrics. The precise environments of the
+older runs remain incomplete; accelerator and OpenHarmony paths remain
+unvalidated, and no covering licence has been identified.
 
 An additional unprivileged smoke test was completed in Slurm job `39487`. A
 deterministic synthetic fixture exercised the imported ProfDAG-style renderer
 and Perfetto trace converter, producing a valid 24,432-byte PNG and a
 ten-event JSON timeline with registered checksums. This establishes that the
 user-space visualisation code path can execute on DAS-6. It does not reproduce
-the paper's figures: the original trace bundles are absent, and fresh eBPF
-collection still requires privileges unavailable in the shared environment.
+the paper's figures: the original trace bundles are absent. Fresh eBPF
+collection is now validated on privileged GD5, while DAS-6 itself remains an
+unprivileged rendering environment.
 
 ### eGPU: conceptually relevant, empirically blocked
 

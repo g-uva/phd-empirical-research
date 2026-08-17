@@ -10,4 +10,4 @@ ProfInfer is presented by its authors as an eBPF-based, fine-grained LLM inferen
 - Entities and relationships: [`metadata/entities.json`](metadata/entities.json), [`metadata/relationships.json`](metadata/relationships.json)
 - Experiment lineage: [`artifact/experiments/index.json`](artifact/experiments/index.json)
 
-The Linux CPU/x86 path has local run outputs, but ARM PMU, OpenHarmony, RKNPU/RKNN, Mali/OpenCL, and paper-identical hardware results have not been reproduced in this workspace. Model weights and the external `llama.cpp` checkout are intentionally excluded from Git.
+The Linux x86_64 CPU installation and function-trace path passed in the pinned GD5 experiment [`exp-0016`](artifact/experiments/exp-0016/metadata.json). ARM PMU, OpenHarmony, RKNPU/RKNN, Mali/OpenCL, event-validity, overhead and paper-identical results have not been reproduced. Model weights, generated traces and the external `llama.cpp` checkout are intentionally excluded from Git; their checksums and revisions are recorded in the experiment manifest.

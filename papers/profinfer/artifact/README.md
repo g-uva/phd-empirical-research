@@ -36,11 +36,13 @@ The supported local layout keeps heavyweight inputs at the catalogue root:
 └── papers/profinfer/artifact/ # this repository
 ```
 
-Install/build the system dependencies and pinned `llama.cpp` revision as described in [`REPRODUCING.md`](REPRODUCING.md). From this artifact root, a single Linux trace is launched with:
+Install/build the system dependencies and pinned `llama.cpp` revision as
+described in [`REPRODUCING.md`](REPRODUCING.md). The validated GD5 configuration
+and launcher are registered as experiment `exp-0016`; launch it from this
+artifact root:
 
 ```bash
-cd Linux
-sudo /usr/bin/python3 run_llama.py --config jsons/config.json
+experiments/exp-0016/run_exp0016.sh
 ```
 
 Multi-model local traces use:
@@ -60,6 +62,6 @@ make -C OpenHarmony
 
 - Setup is not automated or containerised, and no automated test suite is present.
 - BCC must be available to system Python and execution generally needs elevated privileges.
-- Hardware, kernel, BCC, and OpenHarmony versions are incompletely recorded.
+- The GD5 `exp-0016` environment is recorded; historical runs and OpenHarmony environments remain incomplete.
 - Linux experiment results under `Linux/experiments/` are generated data and remain ignored; only their provenance metadata is versioned.
 - No artifact licence or citation file is present.

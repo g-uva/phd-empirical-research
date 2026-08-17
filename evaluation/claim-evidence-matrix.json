@@ -16,9 +16,9 @@
       "claim": "ProfInfer provides fine-grained, non-intrusive and lightweight eBPF profiling for mobile and edge inference without source modification.",
       "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 1-2, abstract and contributions"}],
       "reproduction_status": "partially-reproduced", "decision": "pending-prerequisite",
-      "evidence": ["papers/profinfer/artifact/REPRODUCING.md", "papers/profinfer/metadata/provenance.json"],
-      "boundary": "Historical Linux CPU traces support a subset, but the execution revision, complete environment and fresh privileged trace collection are unavailable.",
-      "next_action": "Recover a complete historical run or collect a new Linux CPU trace in an authorised privileged environment."
+      "evidence": ["papers/profinfer/artifact/REPRODUCING.md", "papers/profinfer/metadata/provenance.json", "papers/profinfer/artifact/experiments/exp-0016/run.json"],
+      "boundary": "Fresh GD5 evidence validates non-source-modifying eBPF attachment and trace collection for one Linux x86_64 CPU workload. It does not test lightweight overhead, mobile/edge accelerators or cross-platform support.",
+      "next_action": "Proceed to P4 controls for event identity, timing and loss before testing overhead in P7."
     },
     {
       "id": "claim:profinfer-02", "paper": "paper:profinfer", "artifact": "artifact:profinfer", "category": "functionality",
@@ -58,7 +58,7 @@
       "claim": "ProfInfer supports Linux CPU, OpenHarmony, ARM PMU and accelerator-related profiling paths across mobile and edge platforms.",
       "source_evidence": [{"path": "papers/profinfer/paper/2026-profinfer-eurosys.pdf", "locator": "PDF pp. 3-7, design and implementation"}],
       "reproduction_status": "not-reproducible-currently", "decision": "deferred-environment", "evidence": ["papers/profinfer/artifact/REPRODUCING.md"],
-      "boundary": "Only historical Linux CPU evidence is registered; the required OpenHarmony, RKNN, Mali/OpenCL and ARM PMU environments are unavailable.",
+      "boundary": "The Linux x86_64 CPU path now has a fresh validated trace; the required OpenHarmony, RKNN, Mali/OpenCL and ARM PMU environments remain unavailable.",
       "next_action": "Retain as a compatibility claim for P9 rather than treating it as complete."
     },
 

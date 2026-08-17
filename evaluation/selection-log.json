@@ -12,14 +12,14 @@
         "identity": {"status": "passed", "finding": "The imported directory is linked to a pinned upstream revision and manuscript."},
         "access": {"status": "passed", "finding": "Source is present in the catalogue and its upstream location is recorded."},
         "licence": {"status": "unresolved", "finding": "No licence covering the ProfInfer directory has been identified."},
-        "execution": {"status": "conditional", "finding": "A Linux CPU subset has outputs, while accelerator and OpenHarmony paths remain unvalidated."},
+        "execution": {"status": "conditional", "finding": "A fresh, pinned Linux x86_64 CPU trace passed on GD5; accelerator, ARM PMU and OpenHarmony paths remain unvalidated."},
         "evidence": {"status": "passed", "finding": "Configuration and result manifests are registered for existing runs."},
         "safety": {"status": "conditional", "finding": "eBPF and performance-event paths require explicit privilege containment."},
         "documentation": {"status": "passed", "finding": "Installation, execution and known limitations are documented."}
       },
       "rationale": "Retain as a bridge candidate, but do not treat the full artefact as reproducible until licence, privilege and accelerator-path questions are resolved.",
-      "evidence": ["papers/profinfer/metadata/artifact.json", "papers/profinfer/original/README.md", "papers/profinfer/artifact/REPRODUCING.md"],
-      "metadata_gaps": ["Covering licence", "Exact historical execution environments", "Validated accelerator output"]
+      "evidence": ["papers/profinfer/metadata/artifact.json", "papers/profinfer/original/README.md", "papers/profinfer/artifact/REPRODUCING.md", "papers/profinfer/artifact/experiments/exp-0016/run.json"],
+      "metadata_gaps": ["Covering licence", "Exact environments for historical experiments exp-0001 to exp-0014", "Validated accelerator output"]
     },
     {
       "paper": "paper:neutrino",

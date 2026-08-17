@@ -6,11 +6,11 @@
   "artifact": "artifact:profinfer",
   "profile_scope": "phase-status",
   "evaluated_revision": "210890a1f06cc837179d83e96fa0ea5327f9bf9d",
-  "evaluation_date": "2026-08-16",
+  "evaluation_date": "2026-08-17",
   "phases": [
     {"code": "P1", "status": "completed", "finding": "The manuscript, upstream directory, pinned revision, imported source and reproduction targets are registered.", "evidence": ["papers/profinfer/metadata/paper.json", "papers/profinfer/metadata/artifact.json", "papers/profinfer/original/README.md"], "limitations": ["The covering licence and final publication status remain unresolved."]},
-    {"code": "P2", "status": "partial", "finding": "The unprivileged user-space visualisation dependencies and deterministic fixture run cleanly in a DAS-6 Slurm allocation; the historical Linux trace environment remains incomplete.", "evidence": ["papers/profinfer/artifact/REPRODUCING.md", "papers/profinfer/artifact/experiments/exp-0015/metadata.json", "papers/profinfer/metadata/provenance.json"], "limitations": ["Fresh eBPF collection requires unavailable privileges; accelerator and OpenHarmony paths are unvalidated."]},
-    {"code": "P3", "status": "partial", "finding": "Slurm job 39487 validated the ProfDAG-style PNG and Perfetto timeline code paths with a synthetic four-operator fixture.", "evidence": ["papers/profinfer/artifact/experiments/exp-0015/run.json", "papers/profinfer/artifact/experiments/index.json"], "limitations": ["Synthetic data does not reproduce the paper's figures, trace fidelity, overhead or case-study results; historical trace bundles remain absent."]}
+    {"code": "P2", "status": "completed", "finding": "The GD5 Linux x86_64 CPU environment is installed and pinned for the scoped path: Ubuntu 24.04, BCC 0.29.1, bpftool 7.4.0, llama.cpp d04e7163 and a checksum-identified Qwen2.5 model.", "evidence": ["papers/profinfer/artifact/REPRODUCING.md", "papers/profinfer/artifact/experiments/exp-0016/run.json", "papers/profinfer/artifact/experiments/exp-0016/config/config.json"], "limitations": ["Completion applies only to the Linux x86_64 CPU path; accelerator, ARM PMU and OpenHarmony installations remain unvalidated."]},
+    {"code": "P3", "status": "completed", "finding": "Experiment exp-0016 attached the three configured uprobes during Qwen2.5 inference and validated a 3,788-event trace with balanced start/end pairs and runtime metrics.", "evidence": ["papers/profinfer/artifact/experiments/exp-0016/metadata.json", "papers/profinfer/artifact/experiments/exp-0016/run.json", "papers/profinfer/artifact/experiments/exp-0016/validate_trace.py"], "limitations": ["This functional result does not establish event identity, timing fidelity, loss, overhead, accelerator support or the paper's case-study findings; those belong to P4 and later phases."]}
   ],
   "quality_dimensions": [],
   "no_total_score": true,

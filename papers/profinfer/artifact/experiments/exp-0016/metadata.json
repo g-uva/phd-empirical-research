@@ -1,0 +1,60 @@
+{
+  "id": "exp-0016",
+  "uid": "25e04c89",
+  "title": "GD5 Qwen2.5 0.5B Linux CPU trace",
+  "status": "validated",
+  "parent": null,
+  "created": "2026-08-17",
+  "last_modified": "2026-08-17",
+  "objective": "Validate ProfInfer's privileged Linux CPU trace-collection path on GD5 with a pinned model and runtime.",
+  "description": "A fresh Qwen2.5 0.5B CPU inference run attached ProfInfer uprobes to llama.cpp and produced a non-empty, balanced function trace with runtime metrics.",
+  "git_commit": "46ad616f702686629b43f773cab16d62dbd86eab",
+  "paper_sections": [
+    "Sections 4.2-4.4"
+  ],
+  "datasets": [
+    "dataset:qwen2.5-0.5b-instruct-gguf"
+  ],
+  "software_components": [
+    "software:profinfer",
+    "software:llama-cpp",
+    "software:bcc",
+    "software:ebpf"
+  ],
+  "configuration_files": [
+    "experiments/exp-0016/config/config.json",
+    "experiments/exp-0016/run_exp0016.sh",
+    "experiments/exp-0016/validate_trace.py"
+  ],
+  "configuration_entities": [
+    "configuration:profinfer-exp-0016"
+  ],
+  "execution_commands": [
+    "papers/profinfer/artifact/experiments/exp-0016/run_exp0016.sh",
+    "python3 papers/profinfer/artifact/experiments/exp-0016/validate_trace.py papers/profinfer/artifact/Linux/experiments/2026-08-17-19-16-42_trace_qwen2.5-0.5B-exp-0016"
+  ],
+  "expected_outputs": [
+    "A non-empty function trace with balanced start/end events for the three configured functions",
+    "Runtime metrics for 100 generated tokens",
+    "A checksum-bearing run manifest"
+  ],
+  "actual_outputs": [
+    "A 3,788-event trace with balanced start/end counts for llama_decode, ggml_backend_graph_compute_async and ggml_compute_forward.",
+    "Metrics report 100 output tokens, 80.10 prefill tokens/s and 18.03 decode tokens/s.",
+    "run.json records the GD5 environment, source and model revisions, validation result and output checksums."
+  ],
+  "result_entities": [
+    "result:profinfer-exp-0016-outputs"
+  ],
+  "notes": [
+    "The first attempt at 19:14 used no LD_LIBRARY_PATH; llama-cli could not locate libllama.so and no trace events were produced.",
+    "The successful rerun sets LD_LIBRARY_PATH explicitly in the tracked launcher.",
+    "Generated traces remain excluded from Git; run.json preserves their checksums and validation summary.",
+    "The tracer's 120-second timeout terminates collection after inference and is expected for this imported implementation."
+  ],
+  "metadata_gaps": [
+    "This is a Linux x86_64 CPU-path validation, not a reproduction of ProfInfer's accelerator, OpenHarmony, PMU, overhead or case-study results.",
+    "The paper's original raw traces and exact evaluation hardware are not available."
+  ],
+  "content_hash": "deb0b48b693ec78fb93f08249029b8a8f40340c6d1412cba84f94132688e96ae"
+}

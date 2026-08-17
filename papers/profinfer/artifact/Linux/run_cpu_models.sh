@@ -42,7 +42,8 @@ with open(cfg_path, "w") as f:
 PY
 
   echo "Running $name"
-  sudo /usr/bin/python3 run_llama.py --config "$CFG"
+  sudo env LD_LIBRARY_PATH="$ROOT/llama.cpp/build/bin" \
+    /usr/bin/python3 run_llama.py --config "$CFG"
 }
 
 run_one qwen2.5-0.5B "$ROOT/models/qwen2.5-0.5b-instruct-q4_k_m.gguf"

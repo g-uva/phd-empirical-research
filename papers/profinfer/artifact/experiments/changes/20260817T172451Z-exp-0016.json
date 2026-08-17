@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-08-17T17:24:51Z",
+  "reason": "Register the pinned GD5 Linux CPU trace and validation evidence",
+  "base_git_commit": "46ad616f702686629b43f773cab16d62dbd86eab",
+  "hash_algorithm": "sha256",
+  "hash_format": "experiment-content-v1",
+  "experiments": [
+    {
+      "experiment_id": "exp-0016",
+      "uid": "25e04c89",
+      "previous_content_hash": "",
+      "content_hash": "deb0b48b693ec78fb93f08249029b8a8f40340c6d1412cba84f94132688e96ae",
+      "metadata_path": "papers/profinfer/artifact/experiments/exp-0016/metadata.json"
+    }
+  ],
+  "working_tree_changes": [
+    {
+      "path": "papers/profinfer/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/artifact/Linux/run_cpu_models.sh",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/artifact/README.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/artifact/REPRODUCING.md",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0016/config/config.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0016/metadata.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0016/run.json",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0016/run_exp0016.sh",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/exp-0016/validate_trace.py",
+      "status": "untracked"
+    },
+    {
+      "path": "papers/profinfer/artifact/experiments/index.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/metadata/entities.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/metadata/provenance.json",
+      "status": "M"
+    },
+    {
+      "path": "papers/profinfer/metadata/relationships.json",
+      "status": "M"
+    }
+  ]
+}

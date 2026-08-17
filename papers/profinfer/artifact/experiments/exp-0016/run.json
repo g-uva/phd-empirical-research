@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "gd5-20260817-191642",
+  "experiment": "experiment:profinfer-exp-0016",
+  "started_at": "2026-08-17T19:16:42+02:00",
+  "completed_at": "2026-08-17T19:19:00+02:00",
+  "environment": {
+    "host": "gd5",
+    "operating_system": "Ubuntu 24.04",
+    "kernel": "6.8.0-100-generic",
+    "architecture": "x86_64",
+    "cpu_model": "Intel Xeon Processor (Cascadelake)",
+    "logical_cpus_visible": 6,
+    "python": "3.12.3",
+    "bcc": "0.29.1",
+    "bpftool": "7.4.0"
+  },
+  "revisions": {
+    "repository_commit": "46ad616f702686629b43f773cab16d62dbd86eab",
+    "profinfer_evaluated_revision": "210890a1f06cc837179d83e96fa0ea5327f9bf9d",
+    "llama_cpp_commit": "d04e7163c85a847bc61d58c22f2c503596db7aa8"
+  },
+  "inputs": {
+    "model": "Qwen2.5 0.5B Instruct GGUF Q4_K_M",
+    "model_path": "models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_bytes": 491400032,
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "configuration_sha256": "b407877d4a276b8069ac6e76eb72047a6171a09e9c1d9201249a7677552bd716",
+    "threads": 2,
+    "gpu_layers": 0,
+    "requested_output_tokens": 100,
+    "pmu_counters_enabled": false,
+    "kernel_trace_enabled": false
+  },
+  "output_directory": "papers/profinfer/artifact/Linux/experiments/2026-08-17-19-16-42_trace_qwen2.5-0.5B-exp-0016",
+  "outputs": [
+    {"path": "bpftool_map.json", "bytes": 1219, "sha256": "12385d17e2176b384411173445c0c9c38568d58f63a3443e2e8a2c4786473a41"},
+    {"path": "bpftool_prog.json", "bytes": 4454, "sha256": "78fead9f32bcd383d18548e9e89689d045b9689b74456302fde1816c1316ad0b"},
+    {"path": "config/config.json", "bytes": 2936, "sha256": "99b4c72c595bd70b3825fad741b371a4282a51a56cbbf6288e25e57f8c48c893"},
+    {"path": "metrics.json", "bytes": 169, "sha256": "deddaf194903be1ac176b2119fac78444fbaf6575d59e8a584629f1b7f5dbbfe"},
+    {"path": "process.pid", "bytes": 7, "sha256": "32bae563240c0848f579220792dd04c760b737690abaf92789882ff2c154af8d"},
+    {"path": "trace_qwen2.5-0.5B_f16_t2_p100.csv", "bytes": 362460, "sha256": "68a160bd951c4ace2593d11a8cde4402d711bbaf7adc0a7724447ac7a1b2920f"}
+  ],
+  "metrics": {
+    "load_time_ms": 6043.14,
+    "sampling_tokens_per_second": 10474.34,
+    "prefill_tokens_per_second": 80.10,
+    "decode_tokens_per_second": 18.03,
+    "input_tokens": 110,
+    "output_tokens": 100
+  },
+  "validation": {
+    "trace_rows": 3788,
+    "event_type_counts": {"10": 101, "15": 101, "20": 1692, "25": 1692, "30": 101, "35": 101},
+    "matched_start_end_pairs": true,
+    "observed_pids": [2324582, 2324587],
+    "metrics_present": true,
+    "passed": true
+  },
+  "claim_boundary": "This validates ProfInfer's privileged Linux x86_64 CPU instrumentation path for one Qwen/llama.cpp configuration. It does not reproduce the paper's accelerator, OpenHarmony, PMU, overhead, accuracy or case-study findings.",
+  "status": "passed"
+}

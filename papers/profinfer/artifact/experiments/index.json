@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2.0",
   "artifact": "artifact:profinfer",
-  "next_experiment_number": 16,
+  "next_experiment_number": 17,
   "experiments": [
     {
       "id": "exp-0001",
@@ -122,6 +122,14 @@
       "status": "validated",
       "source_run": "synthetic ProfInfer visualisation fixture on DAS-6",
       "content_hash": "aa99b6485f22154a3cac78d37f95e8d13a29f6e192dc7a11cf69d118d3b562db"
+    },
+    {
+      "id": "exp-0016",
+      "uid": "25e04c89",
+      "path": "exp-0016/metadata.json",
+      "status": "validated",
+      "source_run": "Linux/experiments/2026-08-17-19-16-42_trace_qwen2.5-0.5B-exp-0016",
+      "content_hash": "deb0b48b693ec78fb93f08249029b8a8f40340c6d1412cba84f94132688e96ae"
     }
   ]
 }

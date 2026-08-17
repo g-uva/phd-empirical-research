@@ -111,6 +111,14 @@
       "path": "../artifact/Linux/experiments/2026-06-25-14-37-49_trace_gemma2-2B/config/config.json",
       "sha256": "1ac4dac7f3c2e330ac9003bff10767cfbed3c35835a772185f53beef17ab3a3d",
       "tracked_in_git": false
+    },
+    {
+      "id": "configuration:profinfer-exp-0016",
+      "type": "experiment-configuration",
+      "experiment": "experiment:profinfer-exp-0016",
+      "path": "../artifact/experiments/exp-0016/config/config.json",
+      "sha256": "b407877d4a276b8069ac6e76eb72047a6171a09e9c1d9201249a7677552bd716",
+      "tracked_in_git": true
     }
   ],
   "results": [
@@ -318,11 +326,28 @@
         "trace_gemma2-2B_f16_t2_p100.csv"
       ],
       "tracked_in_git": false
+    },
+    {
+      "id": "result:profinfer-exp-0016-outputs",
+      "type": "generated-output-bundle",
+      "experiment": "experiment:profinfer-exp-0016",
+      "path": "../artifact/Linux/experiments/2026-08-17-19-16-42_trace_qwen2.5-0.5B-exp-0016",
+      "manifest_sha256": "b24f584f3582da68dd867d40ca1e400d1d1a6598898cb8f6afcec00efd53ebad",
+      "manifest_algorithm": "SHA-256 over the sorted listed-file SHA-256 manifest",
+      "files": [
+        "bpftool_map.json",
+        "bpftool_prog.json",
+        "config/config.json",
+        "metrics.json",
+        "process.pid",
+        "trace_qwen2.5-0.5B_f16_t2_p100.csv"
+      ],
+      "tracked_in_git": false,
+      "run_manifest": "../artifact/experiments/exp-0016/run.json"
     }
   ],
   "metadata_gaps": [
-    "Execution hardware, kernel, BCC version, and the Git commit at run time are not known.",
+    "Execution hardware, kernel, BCC version, and Git commits are unknown for historical experiments exp-0001 to exp-0014; exp-0016 records them explicitly.",
     "Generated files are local-only and may be absent from another checkout; checksums identify the observed files without placing them in Git."
   ]
 }
-

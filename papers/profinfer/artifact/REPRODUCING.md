@@ -71,7 +71,8 @@ The checked-in `Linux/jsons/config.json` uses paths relative to `Linux/`. Select
 Test the external runtime independently:
 
 ```bash
-"$CATALOG_ROOT/llama.cpp/build/bin/llama-cli" \
+LD_LIBRARY_PATH="$CATALOG_ROOT/llama.cpp/build/bin" \
+  "$CATALOG_ROOT/llama.cpp/build/bin/llama-cli" \
   -m "$CATALOG_ROOT/models/qwen2.5-0.5b-instruct-q4_k_m.gguf" \
   -t 2 -p "Once upon a time" --ignore-eos -no-cnv -n 10
 ```
@@ -79,8 +80,8 @@ Test the external runtime independently:
 ## 4. Run ProfInfer
 
 ```bash
-cd "$CATALOG_ROOT/papers/profinfer/artifact/Linux"
-sudo /usr/bin/python3 run_llama.py --config jsons/config.json
+cd "$CATALOG_ROOT/papers/profinfer/artifact"
+experiments/exp-0016/run_exp0016.sh
 ```
 
 A successful run attaches `llama_decode`, `ggml_backend_graph_compute_async`, and `ggml_compute_forward`, then writes a timestamped directory under `Linux/experiments/`. `Timeout for tracing` is the script's normal stop condition.
@@ -115,9 +116,25 @@ The default DAS-6 runner expects its Python dependencies under
 run produces a DAG PNG, a Perfetto-compatible JSON trace and `run.json` under
 `/var/scratch/gferreir/phd/profinfer-viz-exp-0015`.
 
-Job 39487 passed this test. Fresh eBPF collection and paper-figure reproduction
-remain pending because the historical trace bundles are absent and DAS-6 does
-not grant the required tracing privileges.
+Job 39487 passed this test. DAS-6 does not grant the privileges required for
+fresh eBPF collection, but the privileged GD5 experiment `exp-0016` now covers
+the Linux x86_64 CPU collection path. Paper-figure reproduction remains pending
+because the original trace bundles and paper-identical platforms are absent.
+
+### Validated GD5 trace
+
+Experiment `exp-0016` pins the Qwen configuration, model checksum, llama.cpp
+revision and GD5 environment. To validate its generated output after running:
+
+```bash
+cd "$CATALOG_ROOT"
+python3 papers/profinfer/artifact/experiments/exp-0016/validate_trace.py \
+  papers/profinfer/artifact/Linux/experiments/<exp-0016-output-directory>
+```
+
+The validated 17 August run produced 3,788 events with balanced start/end
+pairs for all three configured functions. This is P2/P3 evidence only; P4 must
+still establish event identity, timing accuracy and loss against controls.
 
 ## 5. Capture the environment for every new reproduction
 

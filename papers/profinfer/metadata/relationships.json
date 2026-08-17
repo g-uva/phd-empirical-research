@@ -725,6 +725,55 @@
         "source_file": "papers/profinfer/artifact/experiments/exp-0015/metadata.json",
         "description": "The synthetic fixture exercises the imported ProfInfer user-space visualisation scripts."
       }
+    },
+    {
+      "source": "experiment:profinfer-exp-0016",
+      "predicate": "uses-software",
+      "target": "software:profinfer",
+      "evidence": {
+        "source_file": "papers/profinfer/artifact/experiments/exp-0016/metadata.json"
+      }
+    },
+    {
+      "source": "experiment:profinfer-exp-0016",
+      "predicate": "uses-software",
+      "target": "software:llama-cpp",
+      "evidence": {
+        "source_file": "papers/profinfer/artifact/experiments/exp-0016/run.json"
+      }
+    },
+    {
+      "source": "experiment:profinfer-exp-0016",
+      "predicate": "uses-dataset",
+      "target": "dataset:qwen2.5-0.5b-instruct-gguf",
+      "evidence": {
+        "source_file": "papers/profinfer/artifact/experiments/exp-0016/run.json"
+      }
+    },
+    {
+      "source": "experiment:profinfer-exp-0016",
+      "predicate": "uses-configuration",
+      "target": "configuration:profinfer-exp-0016",
+      "evidence": {
+        "source_file": "papers/profinfer/metadata/provenance.json"
+      }
+    },
+    {
+      "source": "experiment:profinfer-exp-0016",
+      "predicate": "produces-result",
+      "target": "result:profinfer-exp-0016-outputs",
+      "evidence": {
+        "source_file": "papers/profinfer/artifact/experiments/exp-0016/run.json"
+      }
+    },
+    {
+      "source": "result:profinfer-exp-0016-outputs",
+      "predicate": "derived-from",
+      "target": "configuration:profinfer-exp-0016",
+      "evidence": {
+        "source_file": "papers/profinfer/artifact/experiments/exp-0016/run.json",
+        "description": "The validated output bundle was generated using the tracked configuration."
+      }
     }
   ]
 }

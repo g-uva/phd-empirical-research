@@ -43,7 +43,7 @@ that scheduler adaptation does not silently alter the experiment.
 
 | Research work | Paper version | Artifact status | Artifact version | Paper | Artifact and installation | Metadata | Experiments |
 |---|---:|---|---:|---|---|---|---|
-| ProfInfer | MLSys 2026 manuscript | Working; Linux CPU subset reproduced locally | `0.1.0` / upstream `210890a1` | [PDF](papers/profinfer/paper/2026-profinfer-eurosys.pdf) | [README](papers/profinfer/artifact/README.md) | [Paper](papers/profinfer/metadata/paper.json) · [Artifact](papers/profinfer/metadata/artifact.json) | [Index](papers/profinfer/artifact/experiments/index.json) |
+| ProfInfer | MLSys 2026 manuscript | Linux x86_64 CPU install and trace smoke test validated on GD5 | `0.1.0` / upstream `210890a1` | [PDF](papers/profinfer/paper/2026-profinfer-eurosys.pdf) | [README](papers/profinfer/artifact/README.md) | [Paper](papers/profinfer/metadata/paper.json) · [Artifact](papers/profinfer/metadata/artifact.json) | [Index](papers/profinfer/artifact/experiments/index.json) |
 | Neutrino | OSDI 2025 | CPU static analysis and reduced DAS-6 GPU probe passed | `0.1.0` / main `4a82cd22` / AE `43182f30` | [PDF](papers/neutrino/paper/2025-neutrino-osdi.pdf) | [README](papers/neutrino/artifact/README.md) · [Reproducing](papers/neutrino/artifact/REPRODUCING.md) | [Paper](papers/neutrino/metadata/paper.json) · [Artifact](papers/neutrino/metadata/artifact.json) | [Index](papers/neutrino/artifact/experiments/index.json) |
 | XProf | MLSys 2026 | Demo-profile experiment passed, including manual UI inspection; pinned source not built | Upstream `713b05f0` | [PDF](papers/xprof/paper/2026-xprof-mlsys.pdf) | [README](papers/xprof/artifact/README.md) · [Reproducing](papers/xprof/artifact/REPRODUCING.md) | [Paper](papers/xprof/metadata/paper.json) · [Artifact](papers/xprof/metadata/artifact.json) | [Index](papers/xprof/artifact/experiments/index.json) |
 | eGPU | HCDS 2025 | Original paper artifact available; not yet built or evaluated locally | Upstream `166c175b` | [PDF](papers/egpu/paper/2025-egpu-hcds.pdf) | [README](papers/egpu/artifact/README.md) · [Reproducing](papers/egpu/artifact/REPRODUCING.md) | [Paper](papers/egpu/metadata/paper.json) · [Artifact](papers/egpu/metadata/artifact.json) | [Index](papers/egpu/artifact/experiments/index.json) |
@@ -93,7 +93,7 @@ completed. No aggregate quality score is calculated.
 | Original source snapshot and SHA-256 | ✅ | [`papers/profinfer/original/README.md`](papers/profinfer/original/README.md) |
 | Installation and reproduction instructions | ✅ | [`REPRODUCING.md`](papers/profinfer/artifact/REPRODUCING.md) |
 | Experiment IDs, lineage, and content hashes | ✅ | [`experiments/index.json`](papers/profinfer/artifact/experiments/index.json) |
-| Linux CPU subset reproduced | ✅ | Local traces and registered provenance |
+| Linux CPU subset reproduced | ✅ | Fresh pinned GD5 run [`exp-0016`](papers/profinfer/artifact/experiments/exp-0016/metadata.json) |
 | ARM/accelerator/OpenHarmony paths reproduced | ❌ | Procedures defined; hardware/vendor inputs remain missing |
 | Paper-identical results reproduced | ❌ | Exact hardware and full experiment mapping remain missing |
 | Automated metadata/hash validation | ✅ | Local Git hooks and GitHub Actions |
