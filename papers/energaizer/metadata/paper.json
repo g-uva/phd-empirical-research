@@ -1,0 +1,63 @@
+{
+  "id": "paper:energaizer",
+  "type": "research-paper",
+  "title": "EnergAIzer: Fast and Accurate GPU Power Estimation Framework for AI Workloads",
+  "short_name": "EnergAIzer",
+  "status": "published",
+  "version": "arXiv:2604.20105v1 / ISPASS 2026",
+  "publication": {
+    "venue": "venue:ispass",
+    "year": 2026,
+    "doi": null,
+    "url": "https://arxiv.org/abs/2604.20105"
+  },
+  "authors": [
+    "person:kyungmi-lee",
+    "person:zhiye-song",
+    "person:eun-kyung-lee",
+    "person:xin-zhang",
+    "person:tamar-eilam",
+    "person:anantha-p-chandrakasan"
+  ],
+  "abstract": null,
+  "research_questions": [
+    "Can GPU latency, power and energy for AI workloads be estimated rapidly and accurately without per-workload simulation or hardware profiling?"
+  ],
+  "contributions": [
+    "A lightweight analytical performance model that predicts module-level GPU utilisation for power estimation.",
+    "An empirically corrected power model for kernel-level and end-to-end latency, power and energy prediction.",
+    "Evaluation across A100 and A10 GPUs, DVFS settings and GPU-architecture design-space forecasts."
+  ],
+  "classification": {
+    "research_functions": ["performance-modelling", "prediction-inference", "optimisation", "benchmarking-evaluation"],
+    "technical_categories": ["gpu-and-accelerator-systems", "energy-and-carbon", "performance-modelling", "benchmarking", "ai-serving-and-inference"],
+    "system_layers": ["application", "model", "framework", "operator", "library", "accelerator-kernel", "accelerator"],
+    "resource_types": ["gpu", "accelerator", "memory", "power", "energy", "time"],
+    "workload_types": ["ai-inference", "benchmark"],
+    "infrastructure_contexts": ["bare-metal", "data-centre", "heterogeneous"],
+    "telemetry_sources": ["hardware-counter", "nvml"],
+    "methodologies": ["controlled-experiment", "benchmark", "comparative-evaluation", "sensitivity-analysis", "statistical-analysis"],
+    "sustainability_dimensions": ["energy-efficiency", "power-efficiency", "resource-efficiency", "hardware-utilisation"]
+  },
+  "classification_evidence": [
+    {
+      "source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf",
+      "description": "The paper develops analytical and empirical GPU latency, utilisation, power and energy models and evaluates them across AI inference workloads, GPU configurations and DVFS settings."
+    },
+    {
+      "source_file": "papers/energaizer/artifact/UPSTREAM_README.md",
+      "description": "The artifact exposes kernel-level, end-to-end, DVFS and architecture-exploration prediction workflows."
+    }
+  ],
+  "keywords": ["GPU power estimation", "energy estimation", "analytical modelling", "AI inference", "DVFS", "hardware utilisation"],
+  "artifact": "artifact:energaizer",
+  "source_path": "../paper",
+  "metadata_gaps": [
+    "No proceedings DOI was identified in the supplied PDF or artifact repository.",
+    "The supplied PDF is arXiv version 1; differences from the final proceedings version have not been checked."
+  ],
+  "evidence": {
+    "source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf",
+    "description": "The supplied PDF provides the title, authors, affiliations, arXiv identifier, methods, evaluation settings and reported results; the artifact README identifies ISPASS 2026."
+  }
+}

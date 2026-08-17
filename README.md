@@ -4,10 +4,11 @@ This repository is a versioned catalogue for research papers, their software art
 
 ## Current research direction
 
-As of **2026-07-30**, the research direction is building a reproducible
-taxonomy around **observability, profiling, characterisation, and telemetry**
-for GPU-accelerated AI workloads. The current catalogue-development phase
-focuses on **profiling**. See
+As of **2026-08-17**, the research direction is building a reproducible
+taxonomy around **observability, profiling, characterisation, telemetry, and
+estimation** for GPU-accelerated AI workloads. The current
+catalogue-development phase focuses on **profiling** and **GPU power and energy
+estimation**. See
 [`docs/research-direction.md`](docs/research-direction.md) for the living scope
 statement and definitions.
 
@@ -47,6 +48,7 @@ that scheduler adaptation does not silently alter the experiment.
 | XProf | MLSys 2026 | Demo-profile experiment passed, including manual UI inspection; pinned source not built | Upstream `713b05f0` | [PDF](papers/xprof/paper/2026-xprof-mlsys.pdf) | [README](papers/xprof/artifact/README.md) · [Reproducing](papers/xprof/artifact/REPRODUCING.md) | [Paper](papers/xprof/metadata/paper.json) · [Artifact](papers/xprof/metadata/artifact.json) | [Index](papers/xprof/artifact/experiments/index.json) |
 | eGPU | HCDS 2025 | Original paper artifact available; not yet built or evaluated locally | Upstream `166c175b` | [PDF](papers/egpu/paper/2025-egpu-hcds.pdf) | [README](papers/egpu/artifact/README.md) · [Reproducing](papers/egpu/artifact/REPRODUCING.md) | [Paper](papers/egpu/metadata/paper.json) · [Artifact](papers/egpu/metadata/artifact.json) | [Index](papers/egpu/artifact/experiments/index.json) |
 | eInfer | eBPF 2025 | Public artifact unavailable; review due 2026-09-08 | Not available | [PDF](papers/einfer/paper/2025-einfer.pdf) | [Status](papers/einfer/artifact/README.md) · [Reminder](papers/einfer/REMINDER.md) | [Paper](papers/einfer/metadata/paper.json) · [Artifact](papers/einfer/metadata/artifact.json) | [Empty index](papers/einfer/artifact/experiments/index.json) |
+| EnergAIzer | ISPASS 2026 / arXiv v1 | Source and initial CPU-only figure-reproduction experiment registered; not yet executed | Upstream `c816608e` | [PDF](papers/energaizer/paper/2026-energaizer-ispass.pdf) | [README](papers/energaizer/artifact/README.md) · [Reproducing](papers/energaizer/artifact/REPRODUCING.md) | [Paper](papers/energaizer/metadata/paper.json) · [Artifact](papers/energaizer/metadata/artifact.json) | [Index](papers/energaizer/artifact/experiments/index.json) |
 
 External repositories used by the current artifact are pinned or marked unknown explicitly:
 
@@ -59,6 +61,7 @@ External repositories used by the current artifact are pinned or marked unknown 
 | XProf | Modern ML profiling system | Demo profiles served and inspected in the UI | `713b05f09e30` | [openxla/xprof](https://github.com/openxla/xprof) |
 | eGPU | GPU eBPF runtime and original paper artifact | Snapshot pinned; not run locally | `166c175bdc6c` | [eunomia-bpf/eGPU](https://github.com/eunomia-bpf/eGPU) |
 | eInfer | Distributed LLM tracing artifact | Unavailable; reminder open | Unknown | No verified source; review on 2026-09-08 |
+| EnergAIzer | GPU latency, power and energy estimator for AI workloads | Snapshot pinned; CPU-only reproduction path registered but not run | `c816608e154c` | [kyungmi-lee/energaizer-ispass26-artifact](https://github.com/kyungmi-lee/energaizer-ispass26-artifact) |
 
 The machine-readable entry point is [`catalog.json`](catalog.json). Its metadata
 model is documented in [`docs/metadata-model.md`](docs/metadata-model.md). The
@@ -165,6 +168,24 @@ completed. No aggregate quality score is calculated.
 | Local or paper-identical results reproduced | ❌ | No executable artifact exists |
 | Artifact licence and citation | ❌ | Blocked until an official release |
 | Availability reminder | ⏰ | Review on **2026-09-08**; see [`docs/reminders.md`](docs/reminders.md) |
+
+### EnergAIzer
+
+| Item | Status | Evidence or remaining work |
+|---|:---:|---|
+| Paper PDF | ✅ | [`papers/energaizer/paper/`](papers/energaizer/paper/) |
+| Artifact source tracked directly | ✅ | [`papers/energaizer/artifact/`](papers/energaizer/artifact/) |
+| Canonical upstream URL | ✅ | [kyungmi-lee/energaizer-ispass26-artifact](https://github.com/kyungmi-lee/energaizer-ispass26-artifact) |
+| Pinned upstream revision | ✅ | `c816608e154cbdb441d4ab5a78242f5350021476` |
+| Original source snapshot and SHA-256 | ✅ | [`papers/energaizer/original/README.md`](papers/energaizer/original/README.md) |
+| Installation and SLURM-aware reproduction guide | ✅ | [`REPRODUCING.md`](papers/energaizer/artifact/REPRODUCING.md) |
+| Experiment ID, lineage and content hash | ✅ | [`experiments/index.json`](papers/energaizer/artifact/experiments/index.json) |
+| Pre-collected data and NeuSight weights | ⚠️ | Downloadable externally, but the upstream repository publishes no checksums |
+| CPU-only prediction and figure path | ❌ | `exp-0001` is registered but has not been installed or run |
+| Fresh A100/A10 database collection | ❌ | Requires CUDA 12.4+, Nsight Compute and elevated GPU controls |
+| Paper-identical results reproduced | ❌ | Figures 7, 9, 10(a) and 11 remain initial reproduction targets |
+| Artifact licence | ✅ | MIT; see [`artifact/LICENSE`](papers/energaizer/artifact/LICENSE) |
+| Citation metadata | ❌ | No upstream citation file is present |
 
 ## Interactive graph
 

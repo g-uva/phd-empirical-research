@@ -1,0 +1,82 @@
+{
+  "id": "artifact:energaizer",
+  "type": "research-artifact",
+  "name": "EnergAIzer ISPASS 2026 Artifact",
+  "version": null,
+  "status": "available-unvalidated",
+  "artifact_available": true,
+  "supports_paper": "paper:energaizer",
+  "source_path": "../artifact",
+  "repository": {
+    "url": "https://github.com/kyungmi-lee/energaizer-ispass26-artifact",
+    "revision": "c816608e154cbdb441d4ab5a78242f5350021476",
+    "tracking": "Files are tracked directly by the catalogue; upstream Git history and submodule contents are not embedded."
+  },
+  "original_source_snapshots": [
+    {
+      "path": "papers/energaizer/original/energaizer-ispass26-artifact-c816608e.zip",
+      "revision": "c816608e154cbdb441d4ab5a78242f5350021476",
+      "sha256": "f4a57c6588e072adbc2e498adaec213355ba25f19efcd8cf734866371a0cce72"
+    }
+  ],
+  "components": [
+    {"name": "GPU energy estimator", "path": "../artifact/gee"},
+    {"name": "Single-kernel experiments", "path": "../artifact/experiments_single"},
+    {"name": "End-to-end and DVFS experiments", "path": "../artifact/experiments_endtoend"},
+    {"name": "Figure scripts and notebook", "path": "../artifact/figures"},
+    {"name": "Workload descriptions and ground-truth measurements", "path": "../artifact/test/data"},
+    {"name": "Fresh-database collection code", "path": "../artifact/database/code"},
+    {"name": "Experiment catalogue", "path": "../artifact/experiments/index.json"}
+  ],
+  "provenance_path": "provenance.json",
+  "software": [
+    "software:energaizer",
+    "software:energaizer-python-3.10",
+    "software:energaizer-pytorch-2.7.1",
+    "software:nvidia-nvml",
+    "software:nvidia-nsight-compute",
+    "software:neusight"
+  ],
+  "datasets": [
+    "dataset:energaizer-precollected-kernel-database",
+    "dataset:energaizer-workload-descriptions",
+    "dataset:energaizer-ground-truth-measurements",
+    "dataset:energaizer-neusight-pretrained"
+  ],
+  "experiments": ["experiment:energaizer-exp-0001"],
+  "environments": [
+    "CPU-only prediction from pre-collected A100/A10 data",
+    "Ubuntu 22.04.4 with CUDA 12.4 for fresh database collection",
+    "DAS-6 Slurm CPU or GPU allocation"
+  ],
+  "reproducibility": {
+    "documentation_available": true,
+    "automated_setup": true,
+    "containerised": false,
+    "tests_available": false,
+    "sample_data_available": true,
+    "expected_outputs_documented": true,
+    "licence_available": true,
+    "citation_metadata_available": false
+  },
+  "execution": {
+    "entry_points": ["figures/scripts/all.sh", "figures/figures.ipynb", "experiments_endtoend/run_estimators.py", "gee/gpu_energy_estimator.py"],
+    "requirements": ["misc/conda_env.yml", "Python 3.10", "External pre-collected database", "External NeuSight weights"],
+    "commands": ["bash misc/download_files.sh", "bash figures/scripts/all.sh", "jupyter notebook figures/figures.ipynb"]
+  },
+  "external_repositories": [
+    {
+      "id": "dependency:energaizer-argparse",
+      "url": "https://github.com/p-ranav/argparse.git",
+      "revision": "d924b84eba1f0f0adf38b20b7b4829f6f65b6570"
+    }
+  ],
+  "metadata_gaps": [
+    "The externally hosted pre-collected database and NeuSight weights have no published checksums.",
+    "Most Python dependency versions are unpinned in the Conda environment file.",
+    "No non-interactive notebook execution or Slurm wrapper has been validated.",
+    "Fresh database collection requires Nsight Compute and elevated GPU controls whose DAS-6 compatibility is untested.",
+    "No clean-room, smoke-test or paper-identical result has yet been registered.",
+    "No citation metadata file is present in the upstream repository."
+  ]
+}

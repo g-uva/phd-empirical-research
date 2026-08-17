@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/selection-log.schema.json",
   "schema_version": "0.1.0",
-  "as_of": "2026-08-16",
+  "as_of": "2026-08-17",
   "records": [
     {
       "paper": "paper:profinfer",
@@ -92,6 +92,24 @@
       "rationale": "Retain for architectural and vocabulary comparison, and recheck availability on the recorded review date; exclude it only from the implementation-reproduction arm.",
       "evidence": ["papers/einfer/metadata/paper.json", "papers/einfer/metadata/artifact.json", "papers/einfer/original/README.md"],
       "metadata_gaps": ["Official source", "Revision", "Licence", "Installation instructions", "Inspectable outputs"]
+    },
+    {
+      "paper": "paper:energaizer",
+      "artifact": "artifact:energaizer",
+      "stratum": "bridge",
+      "disposition": "conditional-empirical",
+      "gates": {
+        "identity": {"status": "passed", "finding": "The supplied paper, ISPASS 2026 artifact repository and immutable upstream revision are linked and recorded."},
+        "access": {"status": "passed", "finding": "The flattened source, paper, deterministic snapshot, workload descriptions and ground-truth measurements are present."},
+        "licence": {"status": "passed", "finding": "The upstream repository contains an MIT licence."},
+        "execution": {"status": "conditional", "finding": "A CPU-only prediction path is documented, but neither installation nor output has yet been observed on DAS-6."},
+        "evidence": {"status": "conditional", "finding": "Tracked workloads and measurements are inspectable; external pre-collected databases lack published checksums and no generated result is registered."},
+        "safety": {"status": "conditional", "finding": "The initial prediction path is unprivileged, while fresh database collection requires Nsight Compute, GPU clock controls and sudo."},
+        "documentation": {"status": "passed", "finding": "Upstream and catalogue guidance separate CPU-only reproduction from fresh GPU data collection."}
+      },
+      "rationale": "Retain as the bridge from workload and operator descriptions to inferred GPU utilisation, power and energy; treat reported accuracy and exploration results as pending until the CPU-only reproduction is executed with checksummed inputs.",
+      "evidence": ["papers/energaizer/metadata/paper.json", "papers/energaizer/metadata/artifact.json", "papers/energaizer/original/README.md", "papers/energaizer/artifact/REPRODUCING.md"],
+      "metadata_gaps": ["External input checksums", "Clean-room DAS-6 installation", "Non-interactive figure generation", "Fresh GPU collection permissions"]
     }
   ]
 }

@@ -1,13 +1,13 @@
 # First exploratory phases: presentation summary
 
-**Evaluation date:** 16 August 2026
+**Evaluation date:** 17 August 2026
 
 **Repository branch:** `exploration`
 
 **Scope:** P1 paper-to-artefact audit, P2 clean-room installation and P3
 functional smoke test
 
-**Artefacts:** ProfInfer, Neutrino, XProf, eGPU and eInfer
+**Artefacts:** ProfInfer, Neutrino, XProf, eGPU, eInfer and EnergAIzer
 
 ## 1. Purpose
 
@@ -34,16 +34,16 @@ experiment runs and evidence findings. Every catalogue artefact has one
 selection record, one E0–E5 capability record and one P1–P3 profile. XProf and
 Neutrino additionally have preliminary Q1–Q18 profiles.
 
-The claim-to-evidence matrix covers 29 material contribution, functionality and
+The claim-to-evidence matrix covers 34 material contribution, functionality and
 empirical claim families. It records two reproduced, five partially reproduced,
-nine not reproduced, seven currently unreproducible and six paper-only claims.
-Four claim families are eligible for controlled next-phase work; twelve remain
-pending prerequisites, seven are environment-deferred and six are excluded from
-the implementation arm while retained as literature evidence.
+fourteen not reproduced, seven currently unreproducible and six paper-only
+claims. Five claim families are eligible for controlled next-phase work;
+sixteen remain pending prerequisites, seven are environment-deferred and six
+are excluded from the implementation arm while retained as literature evidence.
 
 The validators enforce identifier integrity, complete profile and paper-claim
 coverage, evidence-path resolution, the exact P/Q/B code sets and the
-prohibition on a total quality score. All 34 registered experiment content
+prohibition on a total quality score. All 35 registered experiment content
 hashes and the full metadata catalogue pass validation.
 
 ## 3. P1–P3 status
@@ -55,6 +55,7 @@ hashes and the full metadata catalogue pass validation.
 | ProfInfer | Completed | Partial | Partial | Conditional bridge candidate |
 | eGPU | Completed | Blocked | Blocked | Conditional GPU candidate |
 | eInfer | Completed | Not applicable | Not applicable | Paper-only comparator |
+| EnergAIzer | Completed | Not started | Not started | Conditional GPU power-and-energy estimation bridge |
 
 These states are evidence outcomes rather than success labels. `Partial`
 identifies a validated subset with an explicit boundary; `Blocked` records an
@@ -135,14 +136,29 @@ implementation-reproduction arm until a source release can be identified.
 This distinction preserves literature coverage without fabricating artefact
 evidence.
 
+### EnergAIzer: registered estimation branch, execution pending
+
+EnergAIzer adds workload-level GPU latency, utilisation, power and energy
+estimation to the ontology. The paper, MIT-licensed source at a pinned revision,
+tracked workloads and measurements, and a CPU-only figure-reproduction
+experiment are registered. The initial target is the artefact's stated path for
+Figures 7, 9, 10(a) and 11 using pre-collected data.
+
+No clean-room installation or prediction has yet been observed. External model
+and database downloads do not have published checksums, and the separate fresh
+GPU database workflow has privilege and hardware requirements. Reported
+accuracy, speed, DVFS and architecture-transfer results therefore remain
+paper-reported rather than independently reproduced.
+
 ## 5. Cross-artefact interpretation
 
 No artefact currently provides complete E0–E5 observability with independently
 validated semantic correlation. XProf offers the broadest executable
 cross-layer view, while Neutrino and eGPU target finer device-level evidence.
 ProfInfer is the clearest prospective bridge across runtime and host layers.
-eInfer contributes paper-reported request-centred structure but no executable
-verification.
+EnergAIzer introduces an inference-based bridge from workload and operator
+descriptions to GPU power and energy. eInfer contributes paper-reported
+request-centred structure but no executable verification.
 
 This supports a compositional research direction: observation mechanisms and
 correlation mechanisms should be evaluated separately, then studied as a
@@ -170,6 +186,8 @@ The first phases reveal four requirements for the later evaluation:
 With the Neutrino dynamic P3 gate completed, the next protocol stages should
 prioritise:
 
+- P2–P3 clean-room execution of EnergAIzer's CPU-only figure-reproduction path,
+  with checksummed external inputs and non-interactive outputs;
 - P4 controlled validity workloads for event identity, order, timing and loss;
 - P5 a fixed representative inference workload for XProf and the viable
   device-level pilot;
@@ -187,10 +205,10 @@ scalability claim or a claim of end-to-end semantic correctness.
    artefacts.
 2. Evaluation design: P1–P10, Q1–Q18 and B1–B7 without a league table.
 3. Evidence model: E0–E5 plus observation and correlation planes.
-4. First-phase status: the five-artefact P1–P3 table.
+4. First-phase status: the six-artefact P1–P3 table.
 5. Empirical anchors: XProf's cross-layer demo and Neutrino's static and dynamic E5 results.
-6. Boundary cases: ProfInfer's provenance gaps, eGPU's environment gate and
-   eInfer's paper-only status.
+6. Boundary cases: ProfInfer's provenance gaps, eGPU's environment gate,
+   eInfer's paper-only status and EnergAIzer's unchecked external inputs.
 7. Main conclusion: no single artefact yet establishes validated end-to-end
    observability; compositional evaluation is required.
 8. Next work: controlled validity, cost, failure, compatibility and

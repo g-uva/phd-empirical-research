@@ -1,6 +1,6 @@
 # Claim reproduction scope
 
-**Decision date:** 16 August 2026
+**Decision date:** 17 August 2026
 
 The claim-to-evidence matrix is the authoritative boundary between a paper's
 reported claims and results independently reproduced in this repository. A
@@ -11,8 +11,8 @@ in that paper have been reproduced.
 
 | Decision | Meaning | Current application |
 |---|---|---|
-| Eligible next phase | An executable subset has sufficient evidence for controlled P4 testing. | XProf's demonstration UI and cross-layer subset; Neutrino's block-scheduling and reduced dynamic-injection subsets. |
-| Pending prerequisite | The claim remains in the implementation arm, but requires missing traces, a clean capture, a comparison baseline or another defined prerequisite. | Most ProfInfer, XProf and Neutrino empirical claims. |
+| Eligible next phase | An executable subset has sufficient evidence for its defined next controlled phase. | XProf's demonstration UI and cross-layer subset; Neutrino's block-scheduling and reduced dynamic-injection subsets; EnergAIzer's CPU-only figure-reproduction path. |
+| Pending prerequisite | The claim remains in the implementation arm, but requires missing traces, a clean capture, verified external inputs, a comparison baseline or another defined prerequisite. | Most ProfInfer, XProf and Neutrino empirical claims, and EnergAIzer's reported accuracy, speed and transfer claims. |
 | Deferred environment | The claim requires privileges, hardware, scale or platforms that DAS-6 cannot currently provide. It is not treated as failed or reproduced. | eGPU runtime claims, ProfInfer mobile/accelerator cases and XProf fleet-scale claims. |
 | Excluded implementation arm | No executable artefact exists, so implementation reproduction is not attempted. | eInfer as a whole. |
 | Retain paper-only | The claim remains in the literature and architectural comparison, explicitly without empirical reproduction evidence. | Used when a claim is outside the implementation arm but its artefact is otherwise executable. |

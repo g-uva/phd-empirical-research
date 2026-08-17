@@ -119,6 +119,28 @@
       "semantic_attribution": ["request", "process", "node", "runtime stage"],
       "evidence": ["papers/einfer/metadata/paper.json", "papers/einfer/metadata/artifact.json"],
       "metadata_gaps": ["No official public artefact is available; every implementation relationship remains paper-reported rather than repository-validated."]
+    },
+    {
+      "paper": "paper:energaizer",
+      "artifact": "artifact:energaizer",
+      "evidence_basis": "paper-and-artifact",
+      "coverage": {
+        "E0": {"status": "covered", "relation": "direct", "finding": "Model, workload, batch, sequence and operator descriptions are explicit estimator inputs."},
+        "E1": {"status": "not-covered", "relation": "none", "finding": "Serving queues, routing and control-plane decisions are outside the current single-GPU estimator."},
+        "E2": {"status": "partial", "relation": "direct", "finding": "Framework-level operator types and tensor shapes are represented, but compiler graphs and passes are not modelled generally."},
+        "E3": {"status": "partial", "relation": "reconstructed", "finding": "Library and kernel choices are inferred from operator types, configurations and trained predictors."},
+        "E4": {"status": "not-covered", "relation": "none", "finding": "Host processes, threads and operating-system execution are not observation targets."},
+        "E5": {"status": "partial", "relation": "inferred", "finding": "Kernel latency, GPU module utilisation, power and energy are predicted from analytical and empirical models; offline training measurements use NVML and NCU."}
+      },
+      "planes": {
+        "observation": {"status": "partial", "relation": "direct", "finding": "Offline databases contain direct latency, power and profiling measurements, while target inference produces estimates rather than observations."},
+        "correlation": {"status": "covered", "relation": "inferred", "finding": "The model maps workload and operator descriptions through kernel configurations and module utilisation to latency, power and energy predictions."}
+      },
+      "observation_targets": ["AI workload", "operator", "GPU kernel", "GPU module utilisation", "latency", "power", "energy", "DVFS point"],
+      "probe_mechanisms": ["NVML power measurement", "Nsight Compute hardware profiling", "analytical utilisation model", "empirical correction", "decision-tree kernel configuration prediction"],
+      "semantic_attribution": ["model", "workload", "operator type", "tensor shape", "kernel configuration", "GPU architecture", "frequency and voltage"],
+      "evidence": ["papers/energaizer/metadata/paper.json", "papers/energaizer/artifact/UPSTREAM_README.md", "papers/energaizer/artifact/gee", "papers/energaizer/artifact/test/data"],
+      "metadata_gaps": ["No clean-room output has validated the estimator's mappings, input downloads or paper-reported error statistics in this catalogue."]
     }
   ]
 }

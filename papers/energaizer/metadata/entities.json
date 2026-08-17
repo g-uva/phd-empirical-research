@@ -1,0 +1,37 @@
+{
+  "people": [
+    {"id": "person:kyungmi-lee", "name": "Kyungmi Lee", "affiliations": ["organisation:mit"]},
+    {"id": "person:zhiye-song", "name": "Zhiye Song", "affiliations": ["organisation:mit"]},
+    {"id": "person:eun-kyung-lee", "name": "Eun Kyung Lee", "affiliations": ["organisation:ibm-research"]},
+    {"id": "person:xin-zhang", "name": "Xin Zhang", "affiliations": ["organisation:ibm-research"]},
+    {"id": "person:tamar-eilam", "name": "Tamar Eilam", "affiliations": ["organisation:ibm-research"]},
+    {"id": "person:anantha-p-chandrakasan", "name": "Anantha P. Chandrakasan", "affiliations": ["organisation:mit"]}
+  ],
+  "organisations": [
+    {"id": "organisation:mit", "name": "Massachusetts Institute of Technology", "type": "university"},
+    {"id": "organisation:ibm-research", "name": "IBM Research", "type": "research-organisation"}
+  ],
+  "software": [
+    {"id": "software:energaizer", "name": "EnergAIzer", "type": "gpu-power-and-energy-estimator", "version": "c816608e154cbdb441d4ab5a78242f5350021476", "url": "https://github.com/kyungmi-lee/energaizer-ispass26-artifact"},
+    {"id": "software:energaizer-python-3.10", "name": "Python", "type": "language-runtime", "version": "3.10", "url": "https://www.python.org"},
+    {"id": "software:energaizer-pytorch-2.7.1", "name": "PyTorch", "type": "machine-learning-framework", "version": "2.7.1", "url": "https://pytorch.org"},
+    {"id": "software:nvidia-nvml", "name": "NVIDIA Management Library", "type": "gpu-telemetry-interface", "version": null, "url": "https://developer.nvidia.com/management-library-nvml"},
+    {"id": "software:nvidia-nsight-compute", "name": "NVIDIA Nsight Compute", "type": "gpu-profiler", "version": null, "url": "https://developer.nvidia.com/nsight-compute"},
+    {"id": "software:neusight", "name": "NeuSight", "type": "gpu-performance-model", "version": null, "url": null}
+  ],
+  "datasets": [
+    {"id": "dataset:energaizer-precollected-kernel-database", "name": "EnergAIzer pre-collected A100/A10 kernel database", "type": "kernel-latency-power-database", "url": "https://drive.google.com/file/d/1krvqRFDnaqrJUT06V2psIua0wQr6ETAE/view"},
+    {"id": "dataset:energaizer-workload-descriptions", "name": "EnergAIzer AI workload operator descriptions", "type": "workload-description-corpus", "path": "../artifact/test/data/workloads"},
+    {"id": "dataset:energaizer-ground-truth-measurements", "name": "EnergAIzer A100/A10 ground-truth measurements", "type": "latency-power-measurements", "path": "../artifact/test/data/measurements"},
+    {"id": "dataset:energaizer-neusight-pretrained", "name": "NeuSight pre-trained comparison weights", "type": "model-weights", "url": "https://drive.google.com/file/d/1XfPy67a69dZfraB3cTYY_Ac_uIGbK-a_/view"}
+  ],
+  "experiments": [
+    {"id": "experiment:energaizer-exp-0001", "name": "exp-0001", "metadata_path": "../artifact/experiments/exp-0001/metadata.json"}
+  ],
+  "venues": [
+    {"id": "venue:ispass", "name": "IEEE International Symposium on Performance Analysis of Systems and Software", "type": "conference", "url": null}
+  ],
+  "funding_projects": [
+    {"id": "funding:mit-ibm-watson-ai-lab", "name": "MIT-IBM Watson AI Laboratory"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "configurations": [],
+  "results": [],
+  "notes": [
+    "No EnergAIzer experiment has been executed in this catalogue.",
+    "Tracked workload descriptions and ground-truth measurements are preserved with the flattened source.",
+    "The pre-collected kernel database and NeuSight weights remain external and require checksums at first download."
+  ]
+}

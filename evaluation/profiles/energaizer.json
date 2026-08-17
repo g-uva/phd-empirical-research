@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/evaluation-profile.schema.json",
+  "schema_version": "0.1.0",
+  "id": "evaluation:energaizer-exploratory",
+  "paper": "paper:energaizer",
+  "artifact": "artifact:energaizer",
+  "profile_scope": "phase-status",
+  "evaluated_revision": "c816608e154c",
+  "evaluation_date": "2026-08-17",
+  "phases": [
+    {
+      "code": "P1",
+      "status": "completed",
+      "finding": "The supplied paper, canonical source, pinned revision, MIT licence, source snapshot, external inputs and initial reproduction target are registered.",
+      "evidence": ["papers/energaizer/metadata/paper.json", "papers/energaizer/metadata/artifact.json", "papers/energaizer/original/README.md", "papers/energaizer/artifact/REPRODUCING.md"],
+      "limitations": ["The external pre-collected database and NeuSight weights lack published checksums."]
+    },
+    {
+      "code": "P2",
+      "status": "not-started",
+      "finding": "The CPU-only Conda environment and external input downloads have not yet been installed in a clean DAS-6 allocation.",
+      "evidence": ["papers/energaizer/artifact/REPRODUCING.md", "papers/energaizer/artifact/misc/conda_env.yml"],
+      "limitations": ["Most Python dependencies are unpinned and clean-room compatibility is unknown."]
+    },
+    {
+      "code": "P3",
+      "status": "not-started",
+      "finding": "No prediction result, report, executed notebook or regenerated paper figure has been observed in this catalogue.",
+      "evidence": ["papers/energaizer/artifact/experiments/exp-0001/metadata.json", "papers/energaizer/metadata/provenance.json"],
+      "limitations": ["The fresh GPU database path is a separate, privilege-sensitive experiment and is not part of the initial smoke test."]
+    }
+  ],
+  "quality_dimensions": [],
+  "no_total_score": true,
+  "limitations": ["This is a P1 registration only; no reported accuracy, speed or exploration result is independently reproduced."]
+}

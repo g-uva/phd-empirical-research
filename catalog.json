@@ -1,6 +1,6 @@
 {
   "$schema": "./schemas/research-catalogue.schema.json",
-  "catalogue_version": "0.5.0",
+  "catalogue_version": "0.6.0",
   "project": {
     "id": "project:phd-research",
     "title": "PhD Research Papers and Reproducibility Artifacts"
@@ -25,6 +25,10 @@
     {
       "id": "paper:einfer",
       "path": "papers/einfer/metadata/paper.json"
+    },
+    {
+      "id": "paper:energaizer",
+      "path": "papers/energaizer/metadata/paper.json"
     }
   ],
   "artifacts": [
@@ -47,6 +51,10 @@
     {
       "id": "artifact:einfer",
       "path": "papers/einfer/metadata/artifact.json"
+    },
+    {
+      "id": "artifact:energaizer",
+      "path": "papers/energaizer/metadata/artifact.json"
     }
   ],
   "evaluation": {
@@ -74,6 +82,10 @@
       {
         "id": "evaluation:einfer-exploratory",
         "path": "evaluation/profiles/einfer.json"
+      },
+      {
+        "id": "evaluation:energaizer-exploratory",
+        "path": "evaluation/profiles/energaizer.json"
       }
     ]
   }

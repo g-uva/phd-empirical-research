@@ -1,0 +1,24 @@
+{
+  "relationships": [
+    {"source": "paper:energaizer", "predicate": "has-artifact", "target": "artifact:energaizer", "evidence": {"source_file": "papers/energaizer/artifact/UPSTREAM_README.md"}},
+    {"source": "artifact:energaizer", "predicate": "supports-paper", "target": "paper:energaizer", "evidence": {"source_file": "papers/energaizer/artifact/UPSTREAM_README.md"}},
+    {"source": "paper:energaizer", "predicate": "published-at", "target": "venue:ispass", "evidence": {"source_file": "papers/energaizer/artifact/UPSTREAM_README.md"}},
+    {"source": "paper:energaizer", "predicate": "authored-by", "target": "person:kyungmi-lee", "evidence": {"source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf"}},
+    {"source": "paper:energaizer", "predicate": "authored-by", "target": "person:zhiye-song", "evidence": {"source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf"}},
+    {"source": "paper:energaizer", "predicate": "authored-by", "target": "person:eun-kyung-lee", "evidence": {"source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf"}},
+    {"source": "paper:energaizer", "predicate": "authored-by", "target": "person:xin-zhang", "evidence": {"source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf"}},
+    {"source": "paper:energaizer", "predicate": "authored-by", "target": "person:tamar-eilam", "evidence": {"source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf"}},
+    {"source": "paper:energaizer", "predicate": "authored-by", "target": "person:anantha-p-chandrakasan", "evidence": {"source_file": "papers/energaizer/paper/2026-energaizer-ispass.pdf"}},
+    {"source": "artifact:energaizer", "predicate": "implements-software", "target": "software:energaizer", "evidence": {"source_file": "papers/energaizer/artifact/UPSTREAM_README.md"}},
+    {"source": "software:energaizer", "predicate": "uses-software", "target": "software:energaizer-python-3.10", "evidence": {"source_file": "papers/energaizer/artifact/misc/conda_env.yml"}},
+    {"source": "software:energaizer", "predicate": "uses-software", "target": "software:energaizer-pytorch-2.7.1", "evidence": {"source_file": "papers/energaizer/artifact/misc/conda_env.yml"}},
+    {"source": "software:energaizer", "predicate": "uses-software", "target": "software:nvidia-nvml", "evidence": {"source_file": "papers/energaizer/artifact/database/code/README.md"}},
+    {"source": "software:energaizer", "predicate": "uses-software", "target": "software:nvidia-nsight-compute", "evidence": {"source_file": "papers/energaizer/artifact/database/code/README.md"}},
+    {"source": "experiment:energaizer-exp-0001", "predicate": "uses-software", "target": "software:energaizer", "evidence": {"source_file": "papers/energaizer/artifact/experiments/exp-0001/metadata.json"}},
+    {"source": "experiment:energaizer-exp-0001", "predicate": "uses-software", "target": "software:neusight", "evidence": {"source_file": "papers/energaizer/artifact/experiments/exp-0001/metadata.json"}},
+    {"source": "experiment:energaizer-exp-0001", "predicate": "uses-dataset", "target": "dataset:energaizer-precollected-kernel-database", "evidence": {"source_file": "papers/energaizer/artifact/experiments/exp-0001/metadata.json"}},
+    {"source": "experiment:energaizer-exp-0001", "predicate": "uses-dataset", "target": "dataset:energaizer-workload-descriptions", "evidence": {"source_file": "papers/energaizer/artifact/experiments/exp-0001/metadata.json"}},
+    {"source": "experiment:energaizer-exp-0001", "predicate": "uses-dataset", "target": "dataset:energaizer-ground-truth-measurements", "evidence": {"source_file": "papers/energaizer/artifact/experiments/exp-0001/metadata.json"}},
+    {"source": "experiment:energaizer-exp-0001", "predicate": "uses-dataset", "target": "dataset:energaizer-neusight-pretrained", "evidence": {"source_file": "papers/energaizer/artifact/experiments/exp-0001/metadata.json"}}
+  ]
+}

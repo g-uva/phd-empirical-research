@@ -2,7 +2,7 @@
   "$schema": "../schemas/claim-evidence-matrix.schema.json",
   "schema_version": "0.1.0",
   "scope": {
-    "definition": "The matrix covers every material contribution, functionality and empirical claim used to motivate or evaluate the five included studies. Closely coupled numerical results from one figure or table are grouped as one claim family.",
+    "definition": "The matrix covers every material contribution, functionality and empirical claim used to motivate or evaluate the six included studies. Closely coupled numerical results from one figure or table are grouped as one claim family.",
     "exclusions": [
       "Background statements and claims attributed only to cited prior work.",
       "Future-work proposals and speculative applications that the paper does not evaluate.",
@@ -248,6 +248,47 @@
       "source_evidence": [{"path": "papers/einfer/paper/2025-einfer.pdf", "locator": "PDF p. 5, Section 3.2"}],
       "reproduction_status": "paper-only", "decision": "excluded-implementation-arm", "evidence": [],
       "boundary": "No implementation or heterogeneous-platform evaluation is available.", "next_action": "Retain as an unverified design claim."
+    },
+
+    {
+      "id": "claim:energaizer-01", "paper": "paper:energaizer", "artifact": "artifact:energaizer", "category": "contribution",
+      "claim": "EnergAIzer predicts GPU latency, module utilisation, power and energy for AI workloads without per-target simulation or hardware profiling.",
+      "source_evidence": [{"path": "papers/energaizer/paper/2026-energaizer-ispass.pdf", "locator": "PDF pp. 1 and 7, abstract and Figure 8"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": ["papers/energaizer/artifact/experiments/exp-0001/metadata.json"],
+      "boundary": "Source and inputs are registered, but no prediction output or independent comparison has been produced on DAS-6.",
+      "next_action": "Execute exp-0001 with checksummed external inputs and inspect kernel-level and end-to-end reports."
+    },
+    {
+      "id": "claim:energaizer-02", "paper": "paper:energaizer", "artifact": "artifact:energaizer", "category": "accuracy",
+      "claim": "EnergAIzer reports 3.1-3.8% kernel-level power error and approximately 8% end-to-end power error across A100 and A10 AI workloads.",
+      "source_evidence": [{"path": "papers/energaizer/paper/2026-energaizer-ispass.pdf", "locator": "PDF pp. 7-8, Figures 7 and 9 and Section VI-A"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "The supplied ground-truth measurements are tracked, but the external training database and generated estimates have not been validated.",
+      "next_action": "Regenerate Figures 7 and 9 and compute absolute and relative differences from the paper's reported averages."
+    },
+    {
+      "id": "claim:energaizer-03", "paper": "paper:energaizer", "artifact": "artifact:energaizer", "category": "scalability",
+      "claim": "End-to-end latency and power estimation completes in 1.8 seconds per workload on average and is reported as 317-3856 times faster than NCU profiling.",
+      "source_evidence": [{"path": "papers/energaizer/paper/2026-energaizer-ispass.pdf", "locator": "PDF p. 8, Section VI-A"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "No timed prediction run or matched NCU baseline is registered; the initial CPU-only experiment can test walltime but not the complete profiling comparison.",
+      "next_action": "Record per-workload walltime in exp-0001 and design a separately registered NCU comparison only if an equivalent GPU environment is available."
+    },
+    {
+      "id": "claim:energaizer-04", "paper": "paper:energaizer", "artifact": "artifact:energaizer", "category": "case-study",
+      "claim": "EnergAIzer reports 6-9% power error across A100 DVFS settings and forecasts A100-SXM, H100 and L40S power with 9.1%, 6.7% and 12.7% average error, respectively.",
+      "source_evidence": [{"path": "papers/energaizer/paper/2026-energaizer-ispass.pdf", "locator": "PDF p. 9, Figures 11-12 and Sections VI-B-VI-C"}],
+      "reproduction_status": "not-reproduced", "decision": "pending-prerequisite", "evidence": [],
+      "boundary": "The registered initial experiment covers the supplied A100 DVFS reproduction but not a fresh validation on the target GPU architectures.",
+      "next_action": "Reproduce Figure 11 from supplied data first; register architecture-forecast validation separately."
+    },
+    {
+      "id": "claim:energaizer-05", "paper": "paper:energaizer", "artifact": "artifact:energaizer", "category": "artifact-reproducibility",
+      "claim": "The ISPASS 2026 artifact provides a CPU-only path to reproduce Figures 7, 9, 10(a) and 11 from pre-collected data.",
+      "source_evidence": [{"path": "papers/energaizer/artifact/UPSTREAM_README.md", "locator": "Quick start and per-figure reproduction sections"}],
+      "reproduction_status": "not-reproduced", "decision": "eligible-next-phase", "evidence": ["papers/energaizer/artifact/REPRODUCING.md", "papers/energaizer/artifact/experiments/exp-0001/metadata.json"],
+      "boundary": "The source and commands are present, but external inputs are unchecked and the one-to-two-hour workflow has not run in a clean allocation.",
+      "next_action": "Run exp-0001 in a Slurm CPU allocation, checksum downloads, execute the notebook non-interactively and register outputs."
     }
   ]
 }
