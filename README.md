@@ -203,6 +203,22 @@ Open [`docs/research-graph.html`](docs/research-graph.html) in a browser. The de
 
 Model weights and external source checkouts are deliberately not versioned. The root `.gitignore` excludes `models/`, `llama.cpp/`, and the common misspelling `llama.cp/`. Each artifact documents the exact external revision and expected local layout needed for reproduction.
 
+The representative P5 workload weights are addressed through
+`$P5_MODEL_DIR`. Their repository-local convention is `models/p5/`, but DAS-6
+users with limited home-directory quota should set:
+
+```bash
+export P5_MODEL_DIR="/tmp/${USER}/p5-workloads/models"
+export HF_HOME="/tmp/${USER}/huggingface"
+```
+
+This location keeps multi-gigabyte, recoverable model inputs and the Hugging
+Face cache outside both Git and the home-directory quota. DAS-6 `/tmp` is
+node-local and temporary, so downloading and running must occur on the same
+allocated node. Use `/var/scratch/$USER/phd/p5-workloads/models` instead when
+the inputs must persist between jobs. Record the pinned model revision and
+checksums with each experiment; do not commit the weights themselves.
+
 ## Adding another paper
 
 Follow the complete layout, provenance, metadata, snapshot, experiment, and
