@@ -1,0 +1,16 @@
+#!/usr/bin/env bpftrace
+// Run from this directory with: sudo bpftrace -c './mlp 128 100' trace.bt
+uprobe:./mlp:measurement_begin /pid == cpid/ { @active[pid] = 1; }
+uprobe:./mlp:measurement_end /pid == cpid/ { delete(@active[pid]); }
+
+uprobe:./mlp:stage_* /pid == cpid && @active[pid]/ {
+  @start[tid] = nsecs;
+  @name[tid] = func;
+}
+uretprobe:./mlp:stage_* /pid == cpid && @start[tid]/ {
+  @calls[@name[tid]] = count();
+  @host_ns[@name[tid]] = hist(nsecs - @start[tid]);
+  delete(@start[tid]);
+  delete(@name[tid]);
+}
+

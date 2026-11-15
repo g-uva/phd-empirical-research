@@ -1,0 +1,36 @@
+#!/usr/bin/env bpftrace
+
+// 1. Track host-side kernel launch overhead
+uprobe:/usr/local/cuda/lib64/libcudart.so:cudaLaunchKernel
+/comm == "ops"/
+{
+    @launch_start[tid] = nsecs;
+}
+
+uretprobe:/usr/local/cuda/lib64/libcudart.so:cudaLaunchKernel
+/comm == "ops" && @launch_start[tid]/
+{
+    @launch_latency_us = hist((nsecs - @launch_start[tid]) / 1000);
+    delete(@launch_start[tid]);
+}
+
+// 2. Track how long the CPU blocks waiting for GPU execution to finish
+uprobe:/usr/local/cuda/lib64/libcudart.so:cudaDeviceSynchronize
+/comm == "ops"/
+{
+    @sync_start[tid] = nsecs;
+}
+
+uretprobe:/usr/local/cuda/lib64/libcudart.so:cudaDeviceSynchronize
+/comm == "ops" && @sync_start[tid]/
+{
+    printf("cudaDeviceSynchronize blocked for: %d ms\n", (nsecs - @sync_start[tid]) / 1000000);
+    delete(@sync_start[tid]);
+}
+
+// 3. Count driver ioctl submissions to /dev/nvidia*
+tracepoint:syscalls:sys_enter_ioctl
+/comm == "ops"/
+{
+    @driver_ioctls = count();
+}
