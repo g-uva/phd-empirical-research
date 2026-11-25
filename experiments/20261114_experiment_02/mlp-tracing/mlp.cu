@@ -4,6 +4,18 @@
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
+#include <nvml.h>
+
+#define NVML(call)                                       \
+  do                                                     \
+  {                                                      \
+    nvmlReturn_t r = (call);                             \
+    if (r != NVML_SUCCESS)                               \
+    {                                                    \
+      fprintf(stderr, "NVML: %s\n", nvmlErrorString(r)); \
+      exit(1);                                           \
+    }                                                    \
+  } while (0)
 
 #define CUDA(call)                                                               \
   do                                                                             \
@@ -102,6 +114,20 @@ int main(int argc, char **argv)
   CUDA(cudaEventCreate(&start));
   CUDA(cudaEventCreate(&end));
   double total_ms = 0;
+
+  NVML(nvmlInit_v2());
+  // Match NVML to the CUDA device actually in use.
+  int device;
+  char pci[32];
+  CUDA(cudaGetDevice(&device));
+  CUDA(cudaDeviceGetPCIBusId(pci, sizeof(pci), device));
+
+  nvmlDevice_t gpu;
+  NVML(nvmlDeviceGetHandleByPciBusId_v2(pci, &gpu));
+
+  unsigned long long energy_start, energy_end;
+  NVML(nvmlDeviceGetTotalEnergyConsumption(gpu, &energy_start));
+
   measurement_begin();
   for (int i = 0; i < iterations; ++i)
   {
@@ -113,6 +139,21 @@ int main(int argc, char **argv)
     CUDA(cudaEventElapsedTime(&ms, start, end));
     total_ms += ms;
   }
+
+  // stage_wait() already synchronized the final iteration.
+  NVML(nvmlDeviceGetTotalEnergyConsumption(gpu, &energy_end));
+
+  if (energy_end < energy_start) {
+    fprintf(stderr, "Energy counter reset\n");
+    exit(1);
+  }
+
+  double joules = (energy_end - energy_start) / 1000.0;
+  printf("GPU energy: %.3f J; mean: %.6f J/iteration\n",
+        joules, joules / iterations);
+
+  NVML(nvmlShutdown());
+  
   measurement_end();
   std::vector<float> result(size_t(m) * D);
   CUDA(cudaMemcpy(result.data(), y, result.size() * sizeof(float), cudaMemcpyDeviceToHost));
